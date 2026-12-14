@@ -1,6 +1,6 @@
-# Laporan Impor Korpus Beta TAMSR
+# Laporan Impor Korpus Beta TAMSURA
 
-Versi korpus: `tamsr-legacy-2026-12-11.1` · Status: **belum terverifikasi**
+Versi korpus: `tamsura-legacy-2026-12-14.1` · Status: **belum terverifikasi**
 
 Sumber: `docs/main.apk` → `assets/Hery.sqlite` (3735552 byte,
 SHA-256 `3627ee07925606e5d50b9ec4dd96b1adfdde5bf60c6361a4fab0aa8fc70f2637`). Database sumber tidak diubah.
@@ -32,8 +32,8 @@ SHA-256 `3627ee07925606e5d50b9ec4dd96b1adfdde5bf60c6361a4fab0aa8fc70f2637`). Dat
 
 ## Berkas keluaran
 
-- `public/data/corpus/manifest.json` (31421 byte)
-- `public/data/corpus/surah-XXX.json` per surah beta, total 3681422 byte
-- `public/data/corpus/search-index.json` (1988854 byte)
-- `public/data/corpus/footnotes.json` (600938 byte)
+- `public/data/corpus/manifest.json` (31427 byte)
+- `public/data/corpus/surah-XXX.json` per surah beta, total 3689504 byte
+- `public/data/corpus/search-index.json` (1988856 byte)
+- `public/data/corpus/footnotes.json` (600940 byte)
 - `docs/corpus/audit-per-surah.csv`, `docs/corpus/ayat-terjemahan-kosong.csv`, `docs/corpus/import-report.json`

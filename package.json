@@ -1,8 +1,8 @@
 {
-  "name": "tamsr-react",
+  "name": "tamsura-react",
   "version": "0.1.0",
   "private": true,
-  "description": "TAMSR (Terjemahan Alquran Menurut Sunnah Rasul) — remake web untuk pembaca 40+ dan lansia; korpus beta dari database legacy, belum terverifikasi.",
+  "description": "TAMSURA (Terjemahan Alquran Menurut Sunnah Rasul) — remake web untuk pembaca 40+ dan lansia; korpus beta dari database legacy, belum terverifikasi.",
   "license": "MIT",
   "author": "Arkan",
   "type": "module",

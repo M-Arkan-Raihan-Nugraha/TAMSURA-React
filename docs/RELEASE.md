@@ -1,6 +1,6 @@
-# Checklist Rilis dan Rollback TAMSR
+# Checklist Rilis dan Rollback TAMSURA
 
-Deployment TAMSR adalah situs statis: hasil `npm run build` berupa folder
+Deployment TAMSURA adalah situs statis: hasil `npm run build` berupa folder
 `dist/` (HTML kecil + aset JS/CSS/font ber-hash + data korpus JSON +
 service worker). Tidak ada server aplikasi dan tidak ada CI; quality gate
 dijalankan lokal.
@@ -77,7 +77,7 @@ Bila versi baru bermasalah (bug kritis reader/audio/penyimpanan/offline):
 
 - Data korpus beta ±6,3 MB JSON dimuat per surah, bukan sekaligus.
 - Streaming murottal memakai bandwidth CDN AlQuran Cloud, bukan hosting
-  TAMSR. Kontak tertulis ke AlQuran Cloud diperlukan sebelum skala publik
+  TAMSURA. Kontak tertulis ke AlQuran Cloud diperlukan sebelum skala publik
   besar (draf: `docs/ALQURAN-CLOUD-CONTACT.md`).
 - Tanpa analitik, jumlah pengguna tidak terukur dari aplikasi; gunakan
   catatan hosting seperlunya dan nyatakan di kebijakan privasi bila

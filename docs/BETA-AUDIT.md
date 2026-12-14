@@ -1,4 +1,4 @@
-# Audit Kesiapan Beta dan Rilis TAMSR (Fase 7)
+# Audit Kesiapan Beta dan Rilis TAMSURA (Fase 7)
 
 Tanggal audit: 11 Desember 2026. Commit terakhir yang sudah di-push:
 `ee2dbe8` (Fase 6). Audit ini menilai gerbang di `docs/ROADMAP.md` Fase 7
@@ -25,7 +25,7 @@ disiapkan; sisanya menunggu Kan/keluarga dan penguji nyata.
 | Kebijakan privasi tersedia dan sesuai perilaku | **Terpenuhi (Fase 7)** | Halaman `#/privasi` di aplikasi + `docs/PRIVACY.md`, ditulis dari pemeriksaan kode: tanpa akun/analitik, data lokal, CDN audio pihak ketiga dinyatakan | — |
 | Quality gate lokal, test, validasi, build rilis lolos | **Terpenuhi lokal** | `npm run quality` dijalankan tiap fase; hasil Fase 7 dicatat di laporan pengerjaan | — |
 | Rencana rollback | **Terpenuhi sebagai dokumen (Fase 7)** | `docs/RELEASE.md`: checklist rilis deployment statis dan cara kembali ke versi sebelumnya. Belum pernah dipraktikkan di hosting nyata | Kan (hosting) |
-| Nama dan klaim konsisten | **Sebagian** | UI/README/manifest memakai TAMSR dan status beta jujur; materi promosi belum ada dan belum boleh mengklaim lengkap/final | Kan |
+| Nama dan klaim konsisten | **Sebagian** | UI/README/manifest memakai TAMSURA dan status beta jujur; materi promosi belum ada dan belum boleh mengklaim lengkap/final | Kan |
 
 ## Yang sudah disiapkan teknis di Fase 7
 

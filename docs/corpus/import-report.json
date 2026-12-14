@@ -1,5 +1,5 @@
 {
-  "corpusVersion": "tamsr-legacy-2026-12-11.1",
+  "corpusVersion": "tamsura-legacy-2026-12-14.1",
   "source": {
     "apk": "docs/main.apk",
     "apkSha256": "69683a3fa2c39a334bdd6de5c866c15ba4d917ac2de8364c816810e29a5e34e2",
@@ -7671,9 +7671,9 @@
     "Seluruh korpus beta berstatus belum terverifikasi sampai peninjauan Kan/keluarga selesai."
   ],
   "outputBytes": {
-    "manifest": 31421,
-    "surahFilesTotal": 3681422,
-    "searchIndex": 1988854,
-    "footnotesIndex": 600938
+    "manifest": 31427,
+    "surahFilesTotal": 3689504,
+    "searchIndex": 1988856,
+    "footnotesIndex": 600940
   }
 }

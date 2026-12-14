@@ -12,12 +12,12 @@ komersial.
 
 ---
 
-Subject: Permission enquiry — TAMSR beta web app streaming and per-surah
+Subject: Permission enquiry — TAMSURA beta web app streaming and per-surah
 caching of Mishary Rashid Alafasy recitation via Islamic Network CDN
 
 Assalamu alaikum,
 
-My name is [Arkan — isi nama dan peran], and I am developing TAMSR
+My name is [Arkan — isi nama dan peran], and I am developing TAMSURA
 (Terjemahan Alquran Menurut Sunnah Rasul), a free, non-commercial web
 application that presents an Indonesian Qur'an translation for readers
 aged 40 and above, including elderly users. The beta is available at
@@ -63,5 +63,5 @@ or remove the audio if you or the qari prefer.
 
 Wassalamu alaikum,
 [isi nama]
-[isi peran, misalnya: pengembang TAMSR]
+[isi peran, misalnya: pengembang TAMSURA]
 [isi alamat email balasan]

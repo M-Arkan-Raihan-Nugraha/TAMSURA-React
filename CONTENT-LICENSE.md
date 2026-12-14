@@ -1,11 +1,11 @@
-# Lisensi Isi dan Atribusi TAMSR
+# Lisensi Isi dan Atribusi TAMSURA
 
 Dokumen ini membedakan lisensi **kode** dari lisensi **isi**. Lisensi kode
 berada di [`LICENSE`](LICENSE) (MIT, atas nama Arkan).
 
-## Isi TAMSR
+## Isi TAMSURA
 
-Terjemahan TAMSR, catatan kaki TAMSR, dan database TAMSR yang dimiliki
+Terjemahan TAMSURA, catatan kaki TAMSURA, dan database TAMSURA yang dimiliki
 Arkan/keluarga/yayasan dilisensikan dengan
 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.id).
 
@@ -15,8 +15,8 @@ perubahan yang dilakukan ditandai.
 
 Contoh atribusi:
 
-> Terjemahan Alquran Menurut Sunnah Rasul (TAMSR) oleh Arkan, dilisensikan
-> dengan CC BY 4.0. Sumber: https://github.com/M-Arkan-Raihan-Nugraha/TAMSR-React
+> Terjemahan Alquran Menurut Sunnah Rasul (TAMSURA) oleh Arkan, dilisensikan
+> dengan CC BY 4.0. Sumber: https://github.com/M-Arkan-Raihan-Nugraha/TAMSURA-React
 
 Atribusi tidak boleh memberi kesan bahwa Arkan mendukung penggunaan atau
 perubahan yang dilakukan pihak lain.
@@ -24,7 +24,7 @@ perubahan yang dilakukan pihak lain.
 ## APK lama
 
 APK lama tetap berada di `docs/main.apk` sebagai arsip legacy dan sumber
-database. Isi TAMSR di dalamnya mengikuti ketentuan CC BY 4.0 di atas sejauh
+database. Isi TAMSURA di dalamnya mengikuti ketentuan CC BY 4.0 di atas sejauh
 isi tersebut dimiliki Arkan/keluarga/yayasan. Komponen pihak ketiga yang
 mungkin terbundel di dalam APK tetap mengikuti lisensi pemiliknya masing-masing.
 
@@ -33,7 +33,7 @@ mungkin terbundel di dalam APK tetap mengikuti lisensi pemiliknya masing-masing.
 Data di `public/data/corpus/` adalah hasil impor deterministik dari database
 APK legacy (`docs/main.apk` → `assets/Hery.sqlite`): 78 surah yang
 terjemahannya lengkap, berstatus **belum terverifikasi**. Jangan mengutipnya
-sebagai terjemahan TAMSR final sebelum peninjauan Kan/keluarga selesai.
+sebagai terjemahan TAMSURA final sebelum peninjauan Kan/keluarga selesai.
 
 Surah yang terjemahannya belum lengkap tidak ditampilkan di beta dan
 kekosongannya tidak diisi terjemahan umum atau buatan AI. Teks Arab yang

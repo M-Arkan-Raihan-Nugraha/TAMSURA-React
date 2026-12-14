@@ -1,18 +1,18 @@
-# Panduan Kontribusi TAMSR
+# Panduan Kontribusi TAMSURA
 
-Terima kasih sudah membantu TAMSR (Terjemahan Alquran Menurut Sunnah Rasul).
+Terima kasih sudah membantu TAMSURA (Terjemahan Alquran Menurut Sunnah Rasul).
 Project ini mengutamakan ketepatan teks, keterbacaan untuk pengguna 40+ dan
 lansia, serta kejujuran status korpus.
 
 ## Prinsip penting
 
-- Nama produk dan terjemahannya adalah **TAMSR saja**.
-- Database APK legacy di `docs/main.apk` adalah sumber utama terjemahan TAMSR.
+- Nama produk dan terjemahannya adalah **TAMSURA saja**.
+- Database APK legacy di `docs/main.apk` adalah sumber utama terjemahan TAMSURA.
 - Korpus beta saat ini berisi 78 surah lengkap dari database legacy dan
-  berstatus **belum terverifikasi**, bukan TAMSR final. Al-A'raf ditahan
+  berstatus **belum terverifikasi**, bukan TAMSURA final. Al-A'raf ditahan
   karena catatan kaki 7:135 hilang; 35 surah belum lengkap.
 - Kekosongan terjemahan tidak boleh diisi teks umum, karangan, atau hasil AI
-  lalu disebut TAMSR.
+  lalu disebut TAMSURA.
 - Beta hanya memakai surah yang terjemahannya lengkap; status verifikasi
   dinyatakan terbuka sampai peninjauan Kan/keluarga selesai.
 - Keputusan akhir peninjauan teks Arab, terjemahan, dan footnote berada pada
@@ -65,7 +65,7 @@ Sertakan:
    tampilan.
 3. **Teks yang tampil saat ini**: salin bagian yang bermasalah.
 4. **Usulan koreksi**: bila ada.
-5. **Sumber pembanding**: mushaf, naskah TAMSR, database legacy, atau rujukan
+5. **Sumber pembanding**: mushaf, naskah TAMSURA, database legacy, atau rujukan
    lain yang dapat diperiksa. Cantumkan edisi/halaman bila relevan.
 6. **Alasan**: jelaskan perbedaan makna, ejaan, harakat, tanda waqaf, atau
    penomoran ayat.
@@ -88,7 +88,7 @@ disetujui peninjau.
 
 ## Lisensi kontribusi
 
-Kontribusi kode diajukan di bawah lisensi MIT project. Kontribusi isi TAMSR
+Kontribusi kode diajukan di bawah lisensi MIT project. Kontribusi isi TAMSURA
 yang diterima diajukan di bawah CC BY 4.0 dengan atribusi kepada Arkan,
 kecuali dinyatakan lain secara tertulis sebelum kontribusi diterima. Lihat
 [`LICENSE`](LICENSE) dan [`CONTENT-LICENSE.md`](CONTENT-LICENSE.md).

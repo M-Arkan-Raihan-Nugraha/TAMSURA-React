@@ -1,4 +1,4 @@
-# Kebijakan Privasi TAMSR
+# Kebijakan Privasi TAMSURA
 
 Terakhir diperbarui: 11 Desember 2026 (Fase 7, versi beta korpus belum
 terverifikasi). Halaman yang sama tampil di aplikasi pada rute `#/privasi`
@@ -7,9 +7,9 @@ aplikasi nyata; periksa kode sebelum mengubah klaimnya.
 
 ## Ringkasnya
 
-TAMSR tidak memiliki akun, tidak memakai analitik atau pelacakan, dan tidak
-mengirim data bacaan pengguna ke server TAMSR — karena memang tidak ada
-server TAMSR. Hampir semua data tinggal di perangkat pengguna.
+TAMSURA tidak memiliki akun, tidak memakai analitik atau pelacakan, dan tidak
+mengirim data bacaan pengguna ke server TAMSURA — karena memang tidak ada
+server TAMSURA. Hampir semua data tinggal di perangkat pengguna.
 
 Satu-satunya layanan pihak ketiga yang dihubungi aplikasi adalah CDN audio
 AlQuran Cloud / Islamic Network, dan itu hanya saat pengguna memutar atau
@@ -17,7 +17,7 @@ mengunduh murottal.
 
 ## Data yang disimpan di perangkat
 
-- **localStorage** (`tamsr-quran-state-v1`, dengan migrasi dari kunci lama
+- **localStorage** (`tamsura-quran-state-v1`, dengan migrasi dari kunci lama
   `bayan-quran-state-v1`): posisi terakhir baca, ayat tersimpan, catatan
   pribadi, kemajuan dan hari bacaan, sasaran harian, pengaturan tampilan
   dan huruf. Posisi terakhir murottal per surah dan pilihan kecepatan

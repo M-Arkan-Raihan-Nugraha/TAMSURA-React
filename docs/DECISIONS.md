@@ -1,4 +1,4 @@
-# Keputusan Fase 0 TAMSR
+# Keputusan Fase 0 TAMSURA
 
 Dokumen ini mencatat keputusan produk, data, audio, dan lisensi yang harus jelas sebelum korpus lengkap dan audio MVP dibangun.
 
@@ -10,7 +10,7 @@ Pemeriksaan dilakukan terhadap repository dan APK lama `docs/main.apk` pada 11 D
 
 ### Identitas
 
-- PRD dan nama repository memakai **TAMSR — Terjemahan Alquran Menurut Sunnah Rasul**.
+- PRD dan nama repository memakai **TAMSR — Terjemahan Alquran Menurut Sunnah Rasul** (nama pada saat pemeriksaan awal).
 - Aplikasi React saat ini memakai nama **Bayan** di judul, manifest, logo, halaman, nama edisi, dan kunci penyimpanan.
 - Package APK lama adalah `com.quran.holy.terjemahan`.
 - Di dalam APK terdapat database `assets/Hery.sqlite`.
@@ -39,12 +39,12 @@ Artinya, database APK lama adalah sumber legacy yang sangat penting, tetapi **be
 
 ### Perbedaan terjemahan React saat ini
 
-Terjemahan 146 ayat pada aplikasi React saat ini bergaya komunikatif umum dan diberi nama Edisi Bayan. Gaya itu berbeda nyata dari terjemahan khas TAMSR di database APK lama.
+Terjemahan 146 ayat pada aplikasi React saat ini bergaya komunikatif umum dan diberi nama Edisi Bayan. Gaya itu berbeda nyata dari terjemahan khas TAMSURA di database APK lama.
 
 Karena itu perlu diputuskan apakah project ini:
 
-1. remake setia aplikasi TAMSR lama;
-2. produk baru Bayan yang terinspirasi TAMSR; atau
+1. remake setia aplikasi TAMSURA lama;
+2. produk baru Bayan yang terinspirasi TAMSURA; atau
 3. kombinasi dengan batas yang dijelaskan secara eksplisit.
 
 Keputusan ini menentukan sumber teks, nama produk, proses verifikasi, dan janji kepada pengguna.
@@ -55,38 +55,38 @@ Keputusan ini menentukan sumber teks, nama produk, proses verifikasi, dan janji 
 
 ### Pilihan
 
-A. **TAMSR sebagai nama produk dan terjemahan; Bayan dihapus dari antarmuka.**
+A. **TAMSURA sebagai nama produk dan terjemahan; Bayan dihapus dari antarmuka.**
 
 - Paling jelas bila tujuan project adalah remake APK lama.
 - Menghindari kesan ada dua edisi terjemahan.
 - Membutuhkan penggantian branding React yang sekarang dominan Bayan.
 
-B. **TAMSR sebagai nama produk; Bayan sebagai nama edisi/tampilan.**
+B. **TAMSURA sebagai nama produk; Bayan sebagai nama edisi/tampilan.**
 
 - Mempertahankan sebagian branding yang sudah dibuat.
 - Tetap berisiko membingungkan karena Bayan saat ini juga dipakai sebagai nama terjemahan.
 - Hanya masuk akal bila Bayan memang merek resmi yang ingin dipertahankan.
 
-C. **Bayan sebagai nama produk baru; TAMSR hanya disebut sebagai asal inspirasi.**
+C. **Bayan sebagai nama produk baru; TAMSURA hanya disebut sebagai asal inspirasi.**
 
 - Cocok bila terjemahan akan ditulis ulang sebagai edisi baru.
-- Bukan lagi remake setia TAMSR.
+- Bukan lagi remake setia TAMSURA.
 - Membutuhkan penerjemah, peninjau, dan pertanggungjawaban edisi baru.
 
 ### Rekomendasi awal
 
-Pilihan **A**, kecuali pemilik project memang memiliki rencana merek Bayan yang disengaja. PRD, repository, APK, dan nilai khas project semuanya berpusat pada TAMSR.
+Pilihan **A**, kecuali pemilik project memang memiliki rencana merek Bayan yang disengaja. PRD, repository, APK, dan nilai khas project semuanya berpusat pada TAMSURA.
 
-- Keputusan: **Pilihan A — TAMSR sebagai nama produk dan terjemahan; Bayan dihapus dari antarmuka.**
+- Keputusan: **Pilihan A — TAMSURA sebagai nama produk dan terjemahan; Bayan dihapus dari antarmuka.**
 - Diputuskan oleh: Kan
 - Tanggal: 11 Desember 2026
-- Alasan: Project diarahkan sebagai TAMSR saja, bukan produk atau edisi Bayan.
+- Alasan: Project diarahkan sebagai TAMSURA saja, bukan produk atau edisi Bayan.
 
 Konsekuensi implementasi:
 
-- Seluruh teks antarmuka, judul halaman, manifest PWA, logo, metadata, dan nama edisi diganti menjadi TAMSR.
+- Seluruh teks antarmuka, judul halaman, manifest PWA, logo, metadata, dan nama edisi diganti menjadi TAMSURA.
 - Kunci penyimpanan `bayan-quran-state-v1` perlu dimigrasikan dengan aman agar data pengguna lama tidak hilang.
-- Nama file backup dan teks salinan ayat diganti menjadi TAMSR.
+- Nama file backup dan teks salinan ayat diganti menjadi TAMSURA.
 - Istilah “Edisi Bayan” tidak dipakai lagi.
 
 ---
@@ -95,20 +95,20 @@ Konsekuensi implementasi:
 
 ### Pilihan
 
-A. **Database APK lama sebagai sumber legacy utama, lalu dibersihkan dan dilengkapi dari sumber TAMSR yang sah.**
+A. **Database APK lama sebagai sumber legacy utama, lalu dibersihkan dan dilengkapi dari sumber TAMSURA yang sah.**
 
-- Mempertahankan karakter terjemahan TAMSR.
+- Mempertahankan karakter terjemahan TAMSURA.
 - Membutuhkan pekerjaan pembersihan duplikasi, footnote, dan 1.833 terjemahan kosong.
 - Kekosongan tidak boleh diisi dengan karangan atau terjemahan umum tanpa persetujuan editorial.
 
-B. **Naskah/sumber TAMSR resmi di luar APK sebagai sumber utama; database APK hanya pembanding.**
+B. **Naskah/sumber TAMSURA resmi di luar APK sebagai sumber utama; database APK hanya pembanding.**
 
 - Terbaik bila naskah resmi yang lebih lengkap tersedia.
 - Membutuhkan akses, izin, dan proses digitalisasi/verifikasi.
 
 C. **Terjemahan baru Edisi Bayan sebagai sumber utama.**
 
-- Berarti membuat edisi baru, bukan memigrasi TAMSR.
+- Berarti membuat edisi baru, bukan memigrasi TAMSURA.
 - Membutuhkan penerjemah dan peninjau ahli untuk seluruh korpus.
 
 ### Rekomendasi awal
@@ -120,14 +120,14 @@ Pilihan **B bila naskah resmi tersedia**, selain itu **A** dengan status korpus 
 - Tanggal: 11 Desember 2026
 - Sumber persis: `docs/main.apk` → `assets/Hery.sqlite`
 - Pemilik sumber: Kan/keluarga/yayasan, berdasarkan keterangan Kan pada 11 Desember 2026
-- Izin penggunaan: penggunaan untuk project TAMSR berada dalam lingkup pemilik; nama pemegang hak persis dan bentuk atribusi masih perlu dicatat sebelum rilis publik
+- Izin penggunaan: penggunaan untuk project TAMSURA berada dalam lingkup pemilik; nama pemegang hak persis dan bentuk atribusi masih perlu dicatat sebelum rilis publik
 - Penanggung jawab verifikasi: Kan/keluarga
 
 Konsekuensi implementasi:
 
 - Database APK diperlakukan sebagai sumber mentah legacy, bukan korpus final.
 - Proses impor harus membersihkan duplikasi, memperbaiki relasi footnote, dan melaporkan seluruh kekosongan.
-- Terjemahan yang kosong tidak boleh diisi dengan teks umum atau buatan AI lalu disebut TAMSR.
+- Terjemahan yang kosong tidak boleh diisi dengan teks umum atau buatan AI lalu disebut TAMSURA.
 - Hasil pemeriksaan awal menunjukkan 73 surah bersih dan terjemahannya penuh, 35 surah memiliki kekosongan, dan 10 surah seluruh terjemahannya kosong.
 
 ---
@@ -136,7 +136,7 @@ Konsekuensi implementasi:
 
 Pertanyaan yang harus dijawab:
 
-- Apakah ada naskah cetak/digital TAMSR yang lengkap?
+- Apakah ada naskah cetak/digital TAMSURA yang lengkap?
 - Siapa yang berhak melengkapi atau menyunting bagian yang kosong?
 - Apakah bagian kosong memang belum diterjemahkan pada edisi lama, atau hilang karena proses pembuatan APK?
 - Apakah pengguna boleh melihat status “terjemahan belum tersedia” selama masa beta?
@@ -144,7 +144,7 @@ Pertanyaan yang harus dijawab:
 
 ### Rekomendasi awal
 
-Jangan mengisi kekosongan dengan teks buatan AI atau terjemahan umum lalu menyebutnya TAMSR. Selama sumber resmi belum tersedia, tampilkan status belum tersedia secara jujur atau batasi rilis pada surah yang lengkap dan terverifikasi.
+Jangan mengisi kekosongan dengan teks buatan AI atau terjemahan umum lalu menyebutnya TAMSURA. Selama sumber resmi belum tersedia, tampilkan status belum tersedia secara jujur atau batasi rilis pada surah yang lengkap dan terverifikasi.
 
 - Keputusan: **Beta hanya memakai surah yang terjemahannya lengkap.**
 - Diputuskan oleh: Kan
@@ -154,10 +154,10 @@ Jangan mengisi kekosongan dengan teks buatan AI atau terjemahan umum lalu menyeb
 
 Konsekuensi implementasi:
 
-- Surah yang terjemahannya belum lengkap tidak dimasukkan ke beta sebagai surah TAMSR yang siap dibaca.
+- Surah yang terjemahannya belum lengkap tidak dimasukkan ke beta sebagai surah TAMSURA yang siap dibaca.
 - Kekosongan tidak diisi dengan terjemahan umum atau buatan AI.
 - Pencarian sumber resmi untuk melengkapi 1.833 terjemahan kosong tetap berjalan.
-- Rilis publik yang mengklaim TAMSR lengkap menunggu seluruh korpus selesai dan terverifikasi.
+- Rilis publik yang mengklaim TAMSURA lengkap menunggu seluruh korpus selesai dan terverifikasi.
 
 ---
 
@@ -244,7 +244,7 @@ Konsekuensi implementasi:
    - Audio mudah diakses, tetapi lisensi rekaman yang jelas tidak ditemukan.
    - Tidak direkomendasikan sebagai sumber utama hanya karena file-nya tersedia publik.
 
-Rekomendasi awal: **AlQuran Cloud / Islamic Network untuk beta/MVP**, dengan satu qari, atribusi jelas, cache/unduhan atas permintaan pengguna, dan kontak tertulis sebelum mirror atau rilis publik berskala besar. Quran Foundation menjadi alternatif bila TAMSR membutuhkan jalur komersial dan sanggup memenuhi kewajiban teknisnya.
+Rekomendasi awal: **AlQuran Cloud / Islamic Network untuk beta/MVP**, dengan satu qari, atribusi jelas, cache/unduhan atas permintaan pengguna, dan kontak tertulis sebelum mirror atau rilis publik berskala besar. Quran Foundation menjadi alternatif bila TAMSURA membutuhkan jalur komersial dan sanggup memenuhi kewajiban teknisnya.
 
 ---
 
@@ -254,7 +254,7 @@ Aset yang perlu diputuskan:
 
 - kode aplikasi React;
 - teks Arab;
-- terjemahan dan footnote TAMSR;
+- terjemahan dan footnote TAMSURA;
 - database `Hery.sqlite`;
 - APK lama;
 - font;
@@ -272,18 +272,18 @@ Pertanyaan penting:
 
 Pisahkan lisensi kode dari lisensi isi. Repository publik tidak otomatis berarti teks terjemahan, database, APK, dan audio boleh dipakai ulang oleh orang lain.
 
-- Kepemilikan: **Terjemahan TAMSR, database APK, dan APK lama adalah milik Kan/keluarga/yayasan**, berdasarkan keterangan Kan pada 11 Desember 2026.
+- Kepemilikan: **Terjemahan TAMSURA, database APK, dan APK lama adalah milik Kan/keluarga/yayasan**, berdasarkan keterangan Kan pada 11 Desember 2026.
 - Nama pemegang hak untuk atribusi publik: **Arkan**
 - Keputusan distribusi: **Semua terbuka untuk publik.**
 - Diputuskan oleh: Kan
 - Tanggal: 11 Desember 2026
 - Lisensi kode: **MIT** — bebas dipakai, disalin, diubah, dan didistribusikan dengan mempertahankan pemberitahuan hak cipta dan lisensi.
-- Lisensi isi: **Creative Commons Attribution 4.0 International (CC BY 4.0)** untuk terjemahan, footnote, dan database TAMSR yang dimiliki Kan/keluarga/yayasan — bebas dipakai dan diubah, termasuk komersial, dengan atribusi yang layak.
+- Lisensi isi: **Creative Commons Attribution 4.0 International (CC BY 4.0)** untuk terjemahan, footnote, dan database TAMSURA yang dimiliki Kan/keluarga/yayasan — bebas dipakai dan diubah, termasuk komersial, dengan atribusi yang layak.
 - Nasib APK lama: **tetap berada di repository publik** pada `docs/main.apk`.
 - Ukuran APK lama: 2.402.830 byte.
 - SHA-256 APK lama: `69683a3fa2c39a334bdd6de5c866c15ba4d917ac2de8364c816810e29a5e34e2`
 
-Catatan: aset pihak ketiga seperti font dan audio murottal tetap mengikuti lisensi pemiliknya masing-masing dan tidak otomatis menjadi terbuka hanya karena project TAMSR dibuka untuk publik.
+Catatan: aset pihak ketiga seperti font dan audio murottal tetap mengikuti lisensi pemiliknya masing-masing dan tidak otomatis menjadi terbuka hanya karena project TAMSURA dibuka untuk publik.
 
 ---
 
@@ -308,13 +308,13 @@ C. **Rilis pembaca Arab lengkap dengan terjemahan sebagian berlabel jelas.**
 
 ### Rekomendasi awal
 
-Pilihan **A untuk beta tertutup**, lalu **B untuk rilis publik** yang mengklaim TAMSR lengkap.
+Pilihan **A untuk beta tertutup**, lalu **B untuk rilis publik** yang mengklaim TAMSURA lengkap.
 
 - Keputusan: **Pilihan A untuk beta — hanya surah yang lengkap dan terverifikasi.**
 - Diputuskan oleh: Kan
 - Tanggal: 11 Desember 2026
 - Target beta: surah lengkap dari database legacy setelah dibersihkan dan diverifikasi
-- Target rilis publik: menunggu korpus TAMSR lengkap dan terverifikasi
+- Target rilis publik: menunggu korpus TAMSURA lengkap dan terverifikasi
 
 ---
 
@@ -336,14 +336,14 @@ Keputusan 1 dan 2 adalah gerbang utama. Tanpa keduanya, pekerjaan korpus dan bra
 
 Diputuskan Kan pada 11 Desember 2026:
 
-1. Nama produk dan terjemahan adalah **TAMSR saja**; Bayan dihapus dari antarmuka.
+1. Nama produk dan terjemahan adalah **TAMSR saja**; Bayan dihapus dari antarmuka. (Nama ini kemudian diganti menjadi **TAMSURA** pada 14 Desember 2026; lihat bagian terakhir dokumen ini.)
 2. Database APK lama (`assets/Hery.sqlite`) menjadi **sumber legacy utama**.
 3. Beta hanya memakai **surah yang terjemahannya lengkap**; kekosongan tidak diisi terjemahan umum atau buatan AI.
 4. Teks Arab dicocokkan dengan **mushaf standar Indonesia**; teks legacy menjadi pembanding dan perbedaan dicatat.
 5. Murottal per surah dapat **di-streaming dan diunduh/cache per surah** untuk offline.
 6. Sumber audio beta/MVP adalah **AlQuran Cloud / Islamic Network** dengan qari **Mishary Rashid Alafasy**.
 7. Terjemahan, database, dan APK lama adalah milik Kan/keluarga/yayasan; atribusi publik atas nama **Arkan**.
-8. Project terbuka untuk publik: **kode MIT** dan **isi TAMSR CC BY 4.0**; aset pihak ketiga mengikuti lisensinya masing-masing.
+8. Project terbuka untuk publik: **kode MIT** dan **isi TAMSURA CC BY 4.0**; aset pihak ketiga mengikuti lisensinya masing-masing.
 9. Peninjauan, verifikasi, dan pelengkapan korpus menjadi tanggung jawab **Kan/keluarga**.
 10. APK lama **tetap di repository publik** pada `docs/main.apk`.
 
@@ -352,3 +352,41 @@ Tindak lanjut yang belum diputuskan:
 - tenggat pelengkapan 1.833 terjemahan kosong;
 - kontak tertulis ke AlQuran Cloud sebelum mirror atau rilis publik berskala besar;
 - target tanggal beta.
+
+---
+
+## Keputusan penggantian nama — TAMSR menjadi TAMSURA
+
+Diputuskan Kan pada 14 Desember 2026: seluruh penggunaan nama produk dan
+terjemahan **TAMSR** diganti menjadi **TAMSURA**. TAMSR adalah nama lama;
+rujukan kepadanya yang masih ada di kode dan dokumen hanya untuk
+kompatibilitas data pengguna (kunci penyimpanan, cadangan, dan cache lama),
+URL repository GitHub yang belum diganti namanya, dan catatan sejarah
+keputusan ini.
+
+Frasa "Terjemahan Alquran Menurut Sunnah Rasul" dipertahankan sebagai nama
+asal terjemahan dan keterangan asal-usul produk, bukan sebagai kepanjangan
+huruf demi huruf dari TAMSURA. Tidak ada kepanjangan baru yang dikarang.
+
+Kompatibilitas yang dijaga:
+
+- Data bacaan lama pada kunci `tamsr-quran-state-v1` (dan yang lebih lama
+  `bayan-quran-state-v1`) dimigrasikan ke `tamsura-quran-state-v1`; kunci
+  lama hanya dihapus setelah penulisan baru berhasil.
+- Cadangan lama `app: "tamsr"` dan `app: "bayan"` tetap diterima saat impor;
+  cadangan baru memakai `app: "tamsura"`.
+- Posisi murottal, kecepatan TTS, dan perkiraan ukuran audio lama dibaca
+  dari kunci `tamsr-*` lalu disalin ke kunci `tamsura-*`.
+- Cache data korpus dan audio lama (`tamsr-data-v1`, `tamsr-audio-v1`)
+  disalin ke cache `tamsura-*` saat service worker baru aktif, agar surah
+  dan murottal tersimpan pengguna tidak hilang.
+- Versi korpus menjadi `tamsura-legacy-2026-12-14.1`. Isi ayat tidak
+  berubah; checksum per ayat berubah karena versi korpus termasuk dalam
+  payload yang di-hash.
+- APK legacy `docs/main.apk` dan isi database tidak diubah.
+
+Repository GitHub juga diganti namanya oleh Kan pada 14 Desember 2026 dari
+`M-Arkan-Raihan-Nugraha/TAMSR-React` menjadi
+`M-Arkan-Raihan-Nugraha/TAMSURA-React`; tautan laporan kesalahan dan
+atribusi lisensi kini menunjuk ke alamat baru. Yang belum diganti hanya nama
+folder lokal project.

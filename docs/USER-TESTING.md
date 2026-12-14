@@ -1,4 +1,4 @@
-# Panduan Pengujian Pengguna TAMSR (40+ dan Lansia)
+# Panduan Pengujian Pengguna TAMSURA (40+ dan Lansia)
 
 Siap pakai untuk beta. Tujuan: membuktikan tugas inti dapat diselesaikan
 pengguna sebenarnya tanpa bantuan berarti, dan menemukan titik

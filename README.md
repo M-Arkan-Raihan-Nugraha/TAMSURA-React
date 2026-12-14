@@ -1,6 +1,6 @@
-# TAMSR — Terjemahan Alquran Menurut Sunnah Rasul
+# TAMSURA — Terjemahan Alquran Menurut Sunnah Rasul
 
-Remake web aplikasi Al-Qur'an dan terjemahan TAMSR dari APK Android lama,
+Remake web aplikasi Al-Qur'an dan terjemahan TAMSURA dari APK Android lama,
 dibangun dengan React, TypeScript, Vite, dan Tailwind CSS 4. Target utamanya
 adalah pembaca usia 40 tahun ke atas hingga lansia: huruf besar, kontrol jelas,
 dan posisi baca yang mudah dilanjutkan.
@@ -11,13 +11,13 @@ Project ini berada pada tahap **persiapan beta (Fase 7)**: korpus beta,
 audio MVP, reader/pencarian skala penuh, laporan kesalahan per ayat, dan
 kebijakan privasi sudah disiapkan, tetapi gerbang beta dan rilis publik
 belum terpenuhi (lihat [`docs/BETA-AUDIT.md`](docs/BETA-AUDIT.md)) dan belum
-siap disebut rilis TAMSR lengkap.
+siap disebut rilis TAMSURA lengkap.
 
 - Metadata 114 surah tersedia.
 - Korpus beta berisi **78 surah, 3.963 ayat, dan 3.310 catatan kaki** dari
   database APK legacy (`docs/main.apk` → `assets/Hery.sqlite`) setelah
   pembersihan deterministik yang disetujui Kan. Statusnya **belum
-  terverifikasi** dan tidak boleh dikutip sebagai TAMSR final.
+  terverifikasi** dan tidak boleh dikutip sebagai TAMSURA final.
 - Dari 79 surah yang terjemahannya terisi penuh, Al-A'raf ditahan dari beta
   karena satu grup catatan kaki (ayat 135) hilang dari sumber.
 - 35 surah belum lengkap; antrean pelengkapannya 1.831 referensi ayat.
@@ -125,8 +125,8 @@ Project ini tidak memakai CI; quality gate dijalankan lokal sebelum commit atau 
 - Ekspor/impor cadangan JSON dengan validasi ketat dan batas ukuran 1 MB.
 - Data korpus per surah yang dimuat saat dibutuhkan dan disimpan untuk
   bacaan tanpa internet berikutnya.
-- Migrasi aman data lokal dari kunci lama `bayan-quran-state-v1` ke
-  `tamsr-quran-state-v1`; kunci lama hanya dihapus setelah penulisan baru
+- Migrasi aman data lokal dari kunci lama `tamsr-quran-state-v1` dan `bayan-quran-state-v1` ke
+  `tamsura-quran-state-v1`; kunci lama hanya dihapus setelah penulisan baru
   berhasil.
 
 - Murottal per surah (putar/jeda/berhenti, posisi terakhir, unduhan tanpa internet
@@ -160,7 +160,7 @@ docs/               PRD, roadmap, keputusan, dan APK legacy
 ## Data lokal
 
 Data bacaan disimpan di `localStorage` perangkat dengan kunci
-`tamsr-quran-state-v1`. Tidak ada akun dan tidak ada pengiriman data bacaan ke
+`tamsura-quran-state-v1`. Tidak ada akun dan tidak ada pengiriman data bacaan ke
 server oleh aplikasi ini.
 
 Impor cadangan menolak berkas yang terlalu besar, JSON rusak, referensi ayat
@@ -188,7 +188,7 @@ dan draf kontak AlQuran Cloud (belum dikirim) di
 - **Kode:** MIT atas nama Arkan. Lihat [`LICENSE`](LICENSE).
   `package.json` memakai `"private": true` hanya untuk mencegah publikasi
   paket npm yang tidak disengaja; itu tidak mengubah lisensi MIT kode.
-- **Isi TAMSR:** terjemahan, catatan kaki, dan database TAMSR milik
+- **Isi TAMSURA:** terjemahan, catatan kaki, dan database TAMSURA milik
   Arkan/keluarga/yayasan memakai CC BY 4.0 dengan atribusi kepada Arkan.
   Lihat [`CONTENT-LICENSE.md`](CONTENT-LICENSE.md).
 - **Audio murottal:** rekaman Mishary Rashid Alafasy melalui AlQuran Cloud /

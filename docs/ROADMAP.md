@@ -1,6 +1,6 @@
-# Roadmap Perbaikan TAMSR
+# Roadmap Perbaikan TAMSURA
 
-Dokumen ini adalah rencana perbaikan TAMSR dari kondisi fondasi/prototipe saat ini menjadi MVP yang sesuai PRD, aman diuji pengguna usia 40 tahun ke atas dan lansia, lalu siap dirilis publik.
+Dokumen ini adalah rencana perbaikan TAMSURA dari kondisi fondasi/prototipe saat ini menjadi MVP yang sesuai PRD, aman diuji pengguna usia 40 tahun ke atas dan lansia, lalu siap dirilis publik.
 
 ## 1. Kondisi awal
 
@@ -9,7 +9,7 @@ Berdasarkan pemeriksaan repository pada 11 Desember 2026:
 - Aplikasi sudah memiliki reader, daftar 114 surah, tiga tema, pengaturan huruf, bookmark, catatan, progres, pencarian lokal, ekspor/impor, dan fondasi PWA.
 - Korpus baru mencakup 18 surah dan 146 ayat; sebagian surah panjang hanya berisi potongan awal.
 - Fitur murottal dan Text-to-Speech (TTS) terjemahan yang menjadi inti PRD belum diimplementasikan.
-- Nama produk belum konsisten: PRD/repository memakai **TAMSR**, sedangkan aplikasi memakai **Bayan**.
+- Nama produk belum konsisten: PRD/repository memakai **TAMSURA**, sedangkan aplikasi memakai **Bayan**.
 - Aksesibilitas lansia belum memenuhi target PRD, terutama ukuran tombol, ukuran teks antarmuka, dan kontras.
 - Build dan type-check berhasil, tetapi belum ada automated test, lint, dan quality gate.
 - Arsitektur single-file dan pemuatan seluruh korpus di awal belum siap untuk 6.236 ayat.
@@ -55,10 +55,10 @@ Estimasi di atas adalah waktu kerja fokus untuk satu pengembang. Waktu kalender 
 
 ### Tugas
 
-- [ ] Putuskan nama produk akhir: TAMSR, Bayan, atau kombinasi yang jelas.
+- [ ] Putuskan nama produk akhir: TAMSURA, Bayan, atau kombinasi yang jelas.
 - [ ] Putuskan nama edisi terjemahan dan cara menuliskannya di aplikasi.
 - [ ] Tentukan sumber resmi teks Arab dan standar mushaf yang dipakai.
-- [ ] Tentukan sumber terjemahan TAMSR yang sebenarnya; bedakan teks migrasi APK lama dari teks contoh.
+- [ ] Tentukan sumber terjemahan TAMSURA yang sebenarnya; bedakan teks migrasi APK lama dari teks contoh.
 - [ ] Tentukan peninjau ahli dan proses persetujuan koreksi terjemahan.
 - [ ] Tentukan sumber murottal, qari awal, format audio, dan izin distribusinya.
 - [ ] Putuskan apakah audio di-streaming, diunduh per surah, atau dibundel sebagian.
@@ -120,7 +120,7 @@ Fase 3 dan 4 tidak dimulai sebelum sumber korpus dan audio cukup jelas. Fase 1 d
 ### Status pengerjaan
 
 Fase 1 selesai di salinan lokal pada 11 Desember 2026: branding UI diganti
-menjadi TAMSR dengan migrasi storage lama yang aman, korpus yang dibundel
+menjadi TAMSURA dengan migrasi storage lama yang aman, korpus yang dibundel
 dilabeli jujur sebagai contoh pengembangan, quality gate lokal lulus, dan
 quality gate dijalankan lokal tanpa CI.
 
@@ -160,7 +160,7 @@ Kan memutuskan project ini tidak memakai CI; pemeriksaan dilakukan lokal sebelum
 
 ## Fase 3 — Pipeline korpus lengkap dan terverifikasi
 
-**Tujuan:** mengganti korpus contoh menjadi data Al-Qur’an dan terjemahan TAMSR yang lengkap serta dapat diaudit.
+**Tujuan:** mengganti korpus contoh menjadi data Al-Qur’an dan terjemahan TAMSURA yang lengkap serta dapat diaudit.
 
 ### Model data
 
@@ -168,7 +168,7 @@ Setiap ayat minimal memiliki:
 
 - nomor surah dan ayat;
 - teks Arab;
-- terjemahan TAMSR;
+- terjemahan TAMSURA;
 - catatan kaki bila ada;
 - sumber teks Arab;
 - sumber terjemahan;
@@ -202,7 +202,7 @@ berstatus **belum terverifikasi**.
 
 - [ ] 114 surah dan 6.236 ayat tersedia. Baru 78 surah tampil di beta; sisanya menunggu pelengkapan dan keputusan catatan kaki.
 - [x] Seluruh validasi korpus beta lolos pada quality gate lokal.
-- [x] Setiap perubahan teks dapat ditelusuri ke sumber dan versi korpus (`tamsr-legacy-2026-12-11.1`, checksum per ayat dan per surah).
+- [x] Setiap perubahan teks dapat ditelusuri ke sumber dan versi korpus (`tamsura-legacy-2026-12-11.1`, checksum per ayat dan per surah).
 - [x] Aplikasi tidak lagi menyebut korpus contoh sebagai edisi final; status beta dan belum terverifikasi dinyatakan terbuka.
 
 ### Sisa pekerjaan Fase 3
@@ -434,7 +434,7 @@ dan tanggal beta belum diputuskan, dan kontak AlQuran Cloud belum dikirim.
 
 Sprint pertama sebaiknya tidak langsung mengejar korpus lengkap atau audio. Fokusnya adalah keputusan dan fondasi yang membuat pekerjaan berikutnya tidak sia-sia.
 
-1. Putuskan nama TAMSR/Bayan.
+1. Putuskan nama TAMSURA/Bayan.
 2. Tentukan sumber korpus dan peninjau.
 3. Tentukan sumber murottal dan lisensinya.
 4. Lengkapi `.gitignore` dan identitas package.
@@ -474,9 +474,9 @@ Agar MVP tidak melebar, fitur berikut ditunda sampai gerbang beta terpenuhi:
 
 ## 8. Definisi selesai untuk MVP
 
-TAMSR dapat disebut MVP bila seluruh pernyataan berikut benar:
+TAMSURA dapat disebut MVP bila seluruh pernyataan berikut benar:
 
-- Pengguna dapat membuka 114 surah dan membaca 6.236 ayat beserta terjemahan TAMSR.
+- Pengguna dapat membuka 114 surah dan membaca 6.236 ayat beserta terjemahan TAMSURA.
 - Teks dan terjemahan berasal dari sumber yang jelas dan telah melalui proses verifikasi.
 - Pengguna dapat memutar murottal per surah.
 - Pengguna dapat mendengarkan TTS terjemahan dengan kontrol pelan/normal.
@@ -495,7 +495,7 @@ Gunakan tabel ini atau pindahkan ke `docs/DECISIONS.md` setelah keputusan diambi
 |---|---|---|---|---|
 | Nama produk akhir |  |  |  | Belum diputuskan |
 | Sumber teks Arab |  |  |  | Belum diputuskan |
-| Sumber terjemahan TAMSR |  |  |  | Belum diputuskan |
+| Sumber terjemahan TAMSURA |  |  |  | Belum diputuskan |
 | Peninjau ahli |  |  |  | Belum diputuskan |
 | Sumber dan lisensi murottal |  |  |  | Belum diputuskan |
 | Strategi audio offline |  |  |  | Belum diputuskan |
