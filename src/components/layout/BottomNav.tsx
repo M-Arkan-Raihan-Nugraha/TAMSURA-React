@@ -7,7 +7,7 @@ import { cn } from "@/utils/cn";
 const ITEMS = [
   { label: "Beranda", path: "/", icon: Home, match: ["home"] },
   { label: "Qur'an", path: "/surah", icon: BookOpen, match: ["surah", "reader"] },
-  { label: "Ayat tersimpan", path: "/bookmark", icon: BookMarked, match: ["bookmark"] },
+  { label: "Tersimpan", path: "/bookmark", icon: BookMarked, match: ["bookmark"] },
   { label: "Catatan", path: "/catatan", icon: NotebookPen, match: ["notes"] },
   { label: "Pengaturan", path: "/pengaturan", icon: Settings, match: ["settings"] },
 ];
@@ -30,7 +30,7 @@ export function BottomNav({ route }: { route: Route }) {
               type="button"
               onClick={() => navigate(item.path)}
               aria-current={active ? "page" : undefined}
-              className="group relative flex min-h-16 flex-col items-center justify-center gap-1 px-0.5 py-2"
+              className="group relative flex h-[68px] flex-col items-center justify-center gap-1 px-0.5 py-1.5"
             >
               {active ? (
                 <span className="absolute top-0 h-[2px] w-7 rounded-b-full bg-gold" aria-hidden="true" />
@@ -54,7 +54,7 @@ export function BottomNav({ route }: { route: Route }) {
               </span>
               <span
                 className={cn(
-                  "max-w-full break-words text-center text-[12.5px] font-medium leading-tight tracking-tight transition-colors",
+                  "max-w-full whitespace-nowrap text-center text-[13.5px] font-medium leading-tight tracking-tight transition-colors",
                   active ? "font-semibold text-brand" : "text-faint"
                 )}
               >

@@ -58,7 +58,7 @@ export function HomePage() {
     <div className="space-y-6 lg:space-y-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.2em] text-gold">
+          <div className="mb-2 flex items-center gap-2 text-[13.5px] font-bold uppercase tracking-[0.2em] text-gold">
             <span className="h-px w-6 bg-gold/50" />
             {greeting()}, sahabat
           </div>
@@ -72,9 +72,9 @@ export function HomePage() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="hidden rounded-xl border border-line bg-surface/70 px-3.5 py-2 sm:block">
-            <div className="text-[13px] font-semibold leading-none text-ink">{formatHijri()} H</div>
-            <div className="mt-1 text-[13px] leading-none text-muted">{formatGregorian()}</div>
+          <div className="hidden rounded-xl border border-line bg-surface/70 px-3.5 py-2 sm:block lg:hidden">
+            <div className="text-[13.5px] font-semibold leading-none text-ink">{formatHijri()} H</div>
+            <div className="mt-1 text-[13.5px] leading-none text-muted">{formatGregorian()}</div>
           </div>
         </div>
       </header>
@@ -99,11 +99,11 @@ export function HomePage() {
 
           <div className="relative flex h-full flex-col p-5 sm:p-6">
             <div className="flex items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-1 text-[13px] font-semibold uppercase tracking-[0.14em] text-sidebar-muted">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-1 text-[13.5px] font-semibold uppercase tracking-[0.14em] text-sidebar-muted">
                 <BookOpen size={10} className="text-[#E5C795]" />
                 {state.lastRead ? "Terakhir dibaca" : "Mulai bacaan"}
               </span>
-              <span className="text-[13px] text-sidebar-muted">
+              <span className="text-[13.5px] text-sidebar-muted">
                 {state.lastRead ? relativeTime(state.lastRead.updatedAt) : "Bismillah"}
               </span>
             </div>
@@ -113,7 +113,7 @@ export function HomePage() {
                 <div className="flex items-center gap-3">
                   <SurahStar number={meta.number} size={38} tone="light" />
                   <div className="min-w-0">
-                    <div className="text-[13px] font-medium uppercase tracking-[0.16em] text-[#E5C795]">
+                    <div className="text-[13.5px] font-medium uppercase tracking-[0.16em] text-[#E5C795]">
                       Surah {meta.number} · {meta.revelation}
                     </div>
                     <h2 className="mt-0.5 truncate font-serif text-[23px] font-semibold text-white">
@@ -133,7 +133,7 @@ export function HomePage() {
             </div>
 
             <div className="mt-5">
-              <div className="mb-1.5 flex items-center justify-between text-[13px] text-sidebar-muted">
+              <div className="mb-1.5 flex items-center justify-between text-[13.5px] text-sidebar-muted">
                 <span>Kemajuan bacaan surah</span>
                 <span className="font-mono text-[#E5C795]">{progress}%</span>
               </div>
@@ -169,7 +169,7 @@ export function HomePage() {
           <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-5">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <div className="flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.16em] text-gold">
+                <div className="flex items-center gap-1.5 text-[13.5px] font-bold uppercase tracking-[0.16em] text-gold">
                   <Target size={11} /> Bacaan hari ini
                 </div>
                 <h3 className="mt-1.5 font-serif text-[17px] font-semibold text-ink">
@@ -180,14 +180,14 @@ export function HomePage() {
                     ? "Alhamdulillah. Lanjutkan jika hatimu masih lapang."
                     : `${Math.max(0, preferences.dailyTarget - dailyCount)} ayat lagi dari sasaran bacaan hari ini.`}
                 </p>
-                <p className="mt-2 flex items-center gap-1.5 text-[13px] text-muted">
+                <p className="mt-2 flex items-center gap-1.5 text-[13.5px] text-muted">
                   <Flame size={14} aria-hidden="true" className="text-gold" />
                   {streak > 0 ? `Sudah membaca ${streak} hari berturut-turut.` : "Mulai bacaan hari ini."}
                 </p>
               </div>
               <ProgressRing value={targetPercent} size={78} stroke={6}>
                 <span className="font-mono text-[15px] font-bold leading-none text-ink">{dailyCount}</span>
-                <span className="mt-0.5 text-[13px] text-faint">dari {preferences.dailyTarget}</span>
+                <span className="mt-0.5 text-[13.5px] text-faint">dari {preferences.dailyTarget}</span>
               </ProgressRing>
             </div>
             <button
@@ -210,7 +210,7 @@ export function HomePage() {
               <div className="mt-2.5 font-serif text-[19px] font-semibold leading-none text-ink">
                 {bookmarks.length}
               </div>
-              <div className="mt-1 text-[13px] text-muted">Ayat tersimpan</div>
+              <div className="mt-1 text-[13.5px] text-muted">Ayat tersimpan</div>
             </button>
             <button
               type="button"
@@ -221,13 +221,13 @@ export function HomePage() {
               <div className="mt-2.5 font-serif text-[19px] font-semibold leading-none text-ink">
                 {notes.length}
               </div>
-              <div className="mt-1 text-[13px] text-muted">Catatan pribadi</div>
+              <div className="mt-1 text-[13.5px] text-muted">Catatan pribadi</div>
             </button>
             <div className="col-span-2 flex items-center gap-2.5 rounded-xl border border-line/70 bg-sunken/50 px-3.5 py-2.5">
               <span className="flex h-6 w-6 items-center justify-center rounded-md bg-surface text-brand">
                 <Languages size={12} />
               </span>
-              <p className="text-[13px] leading-snug text-muted">
+              <p className="text-[13.5px] leading-snug text-muted">
                 <span className="font-semibold text-ink">{CORPUS_STATS.betaSurahs} surah beta</span> ·{" "}
                 {CORPUS_STATS.betaVerses} ayat terjemahan lengkap
               </p>
@@ -241,7 +241,7 @@ export function HomePage() {
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-2">
               <Sparkles size={14} className="text-gold" />
-              <span className="text-[13px] font-bold uppercase tracking-[0.16em] text-gold">
+              <span className="text-[13.5px] font-bold uppercase tracking-[0.16em] text-gold">
                 Ayat hari ini
               </span>
             </div>
@@ -342,7 +342,7 @@ export function HomePage() {
             </button>
           }
         />
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+        <div className="mt-4 grid gap-3 min-[520px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
           {FEATURED_SURAH_NUMBERS.map((number) => {
             const surah = getSurahMeta(number);
             if (!surah) return null;

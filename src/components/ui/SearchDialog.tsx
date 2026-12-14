@@ -116,9 +116,9 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             data-autofocus
             value={query}
             onChange={(event) => updateQuery(event.target.value)}
-            placeholder="Cari surah, ayat (mis. 2:255), atau makna…"
+            placeholder="Cari surah atau ayat…"
             aria-label="Kata kunci pencarian"
-            className="min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-faint focus:outline-none"
+            className="min-h-12 min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-faint focus:outline-none"
           />
           {query ? (
             <button
@@ -142,7 +142,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
         <div className="no-scrollbar max-h-[58vh] overflow-y-auto p-2">
           {showSuggestions ? (
             <div className="p-3">
-              <div className="mb-2 flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.14em] text-faint">
+              <div className="mb-2 flex items-center gap-1.5 text-[13.5px] font-bold uppercase tracking-[0.14em] text-faint">
                 <Sparkles size={12} className="text-gold" />
                 Mulai dari surah favorit
               </div>
@@ -182,7 +182,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             <div>
               <div
                 role="status"
-                className="px-3 pb-1 pt-2 text-[13px] font-bold uppercase tracking-[0.14em] text-faint"
+                className="px-3 pb-1 pt-2 text-[13.5px] font-bold uppercase tracking-[0.14em] text-faint"
               >
                 {results.length} hasil ditemukan
               </div>
@@ -207,7 +207,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                     {hit.kind === "surah" ? (
                       <BookOpen size={14} />
                     ) : (
-                      <span className="font-mono text-[13px] font-bold">{hit.verse}</span>
+                      <span className="font-mono text-[13.5px] font-bold">{hit.verse}</span>
                     )}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -252,7 +252,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-line bg-canvas/60 px-4 py-2.5 text-[13px] text-faint">
+        <div className="hidden items-center justify-between gap-3 border-t border-line bg-canvas/60 px-4 py-2.5 text-[13.5px] text-faint sm:flex">
           <span className="flex items-center gap-1.5">
             <span className="rounded border border-line px-1 py-0.5">↑</span>
             <span className="rounded border border-line px-1 py-0.5">↓</span>

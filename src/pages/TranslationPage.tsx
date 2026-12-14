@@ -58,7 +58,7 @@ export function TranslationPage() {
               >
                 القرآن
               </div>
-              <p className="mt-2 text-[13px] uppercase tracking-[0.2em] text-faint">Al-Qur'an</p>
+              <p className="mt-2 text-[13.5px] uppercase tracking-[0.2em] text-faint">Al-Qur'an</p>
             </div>
           </div>
           <div className="mt-7 grid grid-cols-2 gap-2.5 border-t border-line/80 pt-5 sm:grid-cols-4">
@@ -70,7 +70,7 @@ export function TranslationPage() {
             ].map((stat) => (
               <div key={stat.label}>
                 <div className="font-serif text-[24px] font-semibold leading-none text-ink">{stat.value}</div>
-                <div className="mt-1 text-[13px] uppercase tracking-[0.1em] text-muted">{stat.label}</div>
+                <div className="mt-1 text-[13.5px] uppercase tracking-[0.1em] text-muted">{stat.label}</div>
               </div>
             ))}
           </div>

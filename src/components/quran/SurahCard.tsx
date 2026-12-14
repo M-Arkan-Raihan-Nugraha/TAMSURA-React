@@ -32,7 +32,7 @@ export function SurahCard({
         <SurahStar number={surah.number} size={36} tone={available ? "brand" : "gold"} />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
-            <span className="truncate text-[14.5px] font-semibold text-ink">{surah.name}</span>
+            <span className="text-[15px] font-semibold leading-snug text-ink">{surah.name}</span>
             {available ? (
               <span
                 className="h-1 w-1 shrink-0 rounded-full bg-emerald-500"
@@ -40,8 +40,9 @@ export function SurahCard({
               />
             ) : null}
           </div>
-          <div className="mt-0.5 truncate text-[13px] text-muted">
-            {surah.meaning} · {surah.verseCount} ayat · {statusLabel}
+          <div className="mt-0.5 text-[13.5px] leading-snug text-muted">
+            {surah.meaning} · {surah.verseCount} ayat
+            <span className="sr-only"> · {statusLabel}</span>
           </div>
         </div>
         <span className="arabic shrink-0 text-[20px] leading-none text-muted transition-colors group-hover:text-gold">
@@ -67,7 +68,7 @@ export function SurahCard({
       />
       <div className="relative flex items-start justify-between">
         <SurahStar number={surah.number} size={40} tone={available ? "brand" : "gold"} />
-        <span className="flex items-center gap-1 rounded-full border border-line/80 bg-canvas/80 px-2 py-0.5 text-[13px] font-medium uppercase tracking-[0.08em] text-muted">
+        <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-line/80 bg-canvas/80 px-2.5 py-1 text-[12.5px] font-semibold uppercase tracking-[0.04em] text-muted">
           {available ? (
             <BookOpen size={9} className="text-emerald-600 dark:text-emerald-400" />
           ) : (
@@ -79,20 +80,20 @@ export function SurahCard({
 
       <div className="relative mt-4 flex items-end justify-between gap-2">
         <div className="min-w-0">
-          <h3 className="truncate font-serif text-[17px] font-semibold tracking-tight text-ink transition-colors group-hover:text-brand">
+          <h3 className="font-serif text-[18px] font-semibold leading-snug tracking-tight text-ink transition-colors group-hover:text-brand">
             {surah.name}
           </h3>
-          <p className="mt-0.5 truncate text-[13.5px] text-muted">{surah.meaning}</p>
+          <p className="mt-0.5 text-[14px] leading-snug text-muted">{surah.meaning}</p>
         </div>
         <span className="arabic shrink-0 text-[26px] leading-none text-gold/90">{surah.arabicName}</span>
       </div>
 
       <div className="relative mt-4 flex items-center justify-between border-t border-line/70 pt-3">
-        <span className="text-[13px] uppercase tracking-[0.1em] text-faint">
+        <span className="whitespace-nowrap text-[13.5px] font-medium uppercase tracking-[0.06em] text-faint">
           {surah.revelation} · {surah.verseCount} ayat
         </span>
         {typeof progress === "number" && progress > 0 ? (
-          <span className="flex items-center gap-1.5 text-[13px] font-semibold text-brand">
+          <span className="flex items-center gap-1.5 text-[13.5px] font-semibold text-brand">
             <span className="h-1 w-8 overflow-hidden rounded-full bg-line">
               <span className="block h-full rounded-full bg-brand" style={{ width: `${progress}%` }} />
             </span>

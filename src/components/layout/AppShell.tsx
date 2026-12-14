@@ -72,10 +72,12 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
         {!online ? (
           <div className="border-b border-gold/25 bg-gold-soft/70 px-4 py-2 sm:px-6 lg:px-9">
             <div className="mx-auto flex max-w-[1260px] items-center gap-2 text-[14.5px] font-medium leading-relaxed text-ink">
-              <WifiOff size={13} className="text-gold" />
-              Kamu sedang tanpa internet. Surah yang pernah dibuka, ayat tersimpan, catatan, dan murottal yang
-              sudah diunduh tetap dapat dipakai. Surah yang belum pernah dibuka dan streaming murottal butuh
-              internet.
+              <WifiOff size={18} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
+              <span>
+                Kamu sedang tanpa internet. Surah yang pernah dibuka, ayat tersimpan, catatan, dan murottal
+                yang sudah diunduh tetap dapat dipakai. Surah yang belum pernah dibuka dan streaming murottal
+                butuh internet.
+              </span>
             </div>
           </div>
         ) : null}
@@ -85,15 +87,15 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
           tabIndex={-1}
           className={cn(
             "mx-auto w-full max-w-[1260px] flex-1 px-4 pt-6 sm:px-6 lg:px-9 lg:pt-8",
-            audioBarVisible ? "pb-64 lg:pb-44" : "pb-32 lg:pb-16"
+            audioBarVisible ? "pb-72 lg:pb-44" : "pb-32 lg:pb-16"
           )}
         >
           {children}
         </main>
 
-        <footer className="mx-auto hidden w-full max-w-[1260px] flex-wrap items-center justify-between gap-2 px-9 pb-8 text-[13px] text-faint lg:flex no-print">
+        <footer className="mx-auto hidden w-full max-w-[1260px] flex-wrap items-center justify-between gap-2 px-9 pb-8 text-[13.5px] text-faint lg:flex no-print">
           <span>TAMSURA · Terjemahan Alquran Menurut Sunnah Rasul</span>
-          <span>Data tersimpan di perangkat ini di perangkatmu · 1447 H</span>
+          <span>Data tersimpan di perangkatmu, tanpa akun dan tanpa pelacakan</span>
         </footer>
       </div>
 
@@ -103,7 +105,7 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
         aria-label="Kembali ke atas"
         className={cn(
           "no-print touch-target-lg fixed right-4 z-30 flex items-center justify-center rounded-full border border-line bg-surface/95 text-ink shadow-lg backdrop-blur transition-all duration-300 hover:border-gold/60 lg:right-8",
-          audioBarVisible ? "bottom-64 lg:bottom-44" : "bottom-28 lg:bottom-8",
+          audioBarVisible ? "bottom-72 lg:bottom-44" : "bottom-24 lg:bottom-8",
           scrolled ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
         )}
       >

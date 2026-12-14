@@ -163,7 +163,7 @@ export const VerseCard = memo(function VerseCard({
         {verse.arabic}{" "}
         <span
           aria-hidden="true"
-          className="mx-1 inline-flex h-7 w-7 -translate-y-0.5 items-center justify-center rounded-full border border-gold/35 bg-gold-soft/60 align-middle font-sans text-[13px] font-semibold text-gold"
+          className="mx-1 inline-flex h-7 w-7 -translate-y-0.5 items-center justify-center rounded-full border border-gold/35 bg-gold-soft/60 align-middle font-sans text-[13.5px] font-semibold text-gold"
         >
           {verse.number}
         </span>
@@ -172,12 +172,12 @@ export const VerseCard = memo(function VerseCard({
       {showTranslation ? (
         <div className="mt-4 border-t border-dashed border-line pt-4">
           <div className="mb-2 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.14em] text-gold">
+            <span className="inline-flex items-center gap-1.5 text-[13.5px] font-bold uppercase tracking-[0.14em] text-gold">
               <span className="h-1 w-1 rounded-full bg-gold" />
               Terjemahan TAMSURA (beta)
             </span>
             {personal ? (
-              <span className="ml-auto inline-flex items-center gap-1 text-[13px] text-brand">
+              <span className="ml-auto inline-flex items-center gap-1 text-[13.5px] text-brand">
                 <NotebookPen size={10} /> catatan pribadi
               </span>
             ) : null}
@@ -196,7 +196,7 @@ export const VerseCard = memo(function VerseCard({
                 className="flex min-h-14 w-full items-center gap-2 rounded-xl border border-gold/25 bg-gold-soft/25 px-3 py-2 text-left transition-colors hover:border-gold/45 hover:bg-gold-soft/40"
               >
                 <Sparkles size={18} aria-hidden="true" className="shrink-0 text-gold" />
-                <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-ink">
+                <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium text-ink">
                   <span className="font-semibold text-gold">{notes.length} catatan kaki:</span> nomor{" "}
                   {notes.map((note) => note.marker).join(", ")}
                 </span>
@@ -211,7 +211,7 @@ export const VerseCard = memo(function VerseCard({
                 <div className="mt-2 space-y-2 rounded-xl border border-gold/25 bg-gold-soft/30 p-3.5">
                   {notes.map((note, index) => (
                     <div key={`${note.groupId}-${note.marker}-${index}`} className="flex gap-2.5">
-                      <span className="mt-0.5 flex min-h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-full bg-gold/15 px-1 font-mono text-[13px] font-bold text-gold">
+                      <span className="mt-0.5 flex min-h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-full bg-gold/15 px-1 font-mono text-[13.5px] font-bold text-gold">
                         {note.marker}
                       </span>
                       <p className="text-[13.5px] leading-relaxed text-muted">
@@ -229,7 +229,7 @@ export const VerseCard = memo(function VerseCard({
           {personal && !editingNote ? (
             <div className="mt-3.5 rounded-xl border border-brand/20 bg-brand-soft/30 p-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-brand">
+                <span className="flex items-center gap-1.5 text-[13.5px] font-bold uppercase tracking-[0.12em] text-brand">
                   <NotebookPen size={11} /> Catatan pribadiku
                 </span>
                 <button
@@ -254,7 +254,7 @@ export const VerseCard = memo(function VerseCard({
             <div className="mt-3.5 rounded-xl border border-line bg-canvas/70 p-3">
               <label
                 htmlFor={`note-${verse.surah}-${verse.number}`}
-                className="mb-1.5 flex items-center gap-1.5 text-[13px] font-semibold uppercase tracking-[0.1em] text-muted"
+                className="mb-1.5 flex items-center gap-1.5 text-[13.5px] font-semibold uppercase tracking-[0.1em] text-muted"
               >
                 <NotebookPen size={11} className="text-gold" />
                 Catatan untuk {surahName} {verse.number}
@@ -268,7 +268,7 @@ export const VerseCard = memo(function VerseCard({
                 className="w-full resize-none rounded-lg border border-line bg-surface px-3 py-3 text-base leading-relaxed text-ink placeholder:text-faint focus:border-gold focus:outline-none"
               />
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[13px] text-faint">
+                <span className="text-[13.5px] text-faint">
                   {draft.length}/1000 · tersimpan di perangkat ini
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -391,7 +391,7 @@ export const VerseCard = memo(function VerseCard({
       />
 
       {focusMode ? null : (
-        <div className="mt-4 flex items-center justify-between text-[13px] uppercase tracking-[0.1em] text-faint">
+        <div className="mt-4 flex items-center justify-between text-[13.5px] uppercase tracking-[0.1em] text-faint">
           <span>
             {surahName} · {verse.number}
           </span>

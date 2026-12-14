@@ -335,7 +335,7 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
   }
 
   const topBar = (
-    <div className="no-print mb-4 flex flex-wrap items-center justify-between gap-2">
+    <div className="no-print mb-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
       <button
         type="button"
         onClick={() => navigate("/surah")}
@@ -343,11 +343,11 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
       >
         <ChevronLeft size={14} /> Semua surah
       </button>
-      <div className="flex items-center gap-1.5">
+      <div className="grid grid-cols-3 gap-1.5 sm:flex sm:items-center">
         <button
           type="button"
           onClick={markCurrent}
-          className="touch-target inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-3 text-[14.5px] font-semibold text-ink transition-colors hover:border-gold/50"
+          className="touch-target inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-2 text-[14.5px] font-semibold text-ink transition-colors hover:border-gold/50 sm:px-3"
         >
           <BookmarkCheck size={12} className="text-gold" />
           <span className="hidden sm:inline">Tandai terakhir dibaca</span>
@@ -357,17 +357,24 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
           type="button"
           onClick={handleShare}
           aria-label="Salin tautan bacaan"
-          className="touch-target inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-3 text-[14.5px] font-semibold text-ink transition-colors hover:border-gold/50"
+          className="touch-target inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-2 text-[14.5px] font-semibold text-ink transition-colors hover:border-gold/50 sm:px-3"
         >
-          <Share2 size={17} aria-hidden="true" /> Salin tautan
+          <Share2 size={17} aria-hidden="true" className="shrink-0" />
+          <span className="whitespace-nowrap">
+            Salin<span className="hidden sm:inline"> tautan</span>
+          </span>
         </button>
         <button
           type="button"
           onClick={() => setSettingsOpen(true)}
           aria-label="Pengaturan tampilan"
-          className="touch-target inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-3 text-[14.5px] font-semibold text-ink transition-colors hover:border-gold/50"
+          className="touch-target inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-2 text-[14.5px] font-semibold text-ink transition-colors hover:border-gold/50 sm:px-3"
         >
-          <SlidersHorizontal size={17} aria-hidden="true" /> Atur tampilan
+          <SlidersHorizontal size={17} aria-hidden="true" className="shrink-0" />
+          <span className="whitespace-nowrap">
+            <span className="sm:hidden">Tampilan</span>
+            <span className="hidden sm:inline">Atur tampilan</span>
+          </span>
         </button>
       </div>
     </div>
@@ -497,7 +504,7 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
           >
             بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
           </p>
-          <p className="mt-0.5 text-[13px] text-muted">
+          <p className="mt-0.5 text-[13.5px] text-muted">
             Dengan nama Allah, Yang Maha Pengasih, lagi Maha Penyayang
           </p>
           <OrnamentDivider className="mx-auto mt-3 max-w-[220px]" />
@@ -588,7 +595,7 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
         >
           <SlidersHorizontal size={18} aria-hidden="true" /> Atur
         </button>
-        <span className="hidden items-center gap-1.5 text-[13px] text-faint sm:flex">
+        <span className="hidden items-center gap-1.5 text-[13.5px] text-faint sm:flex">
           <span className="h-1 w-1 rounded-full bg-gold" />
           {progress}% surah terbaca
         </span>
@@ -644,10 +651,10 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
 
           <div className="no-print mt-6 rounded-2xl border border-line bg-surface p-4 sm:p-5">
             <div className="mb-3 flex items-center justify-between">
-              <span className="text-[13px] font-bold uppercase tracking-[0.16em] text-faint">
+              <span className="text-[13.5px] font-bold uppercase tracking-[0.16em] text-faint">
                 Lanjut jelajah
               </span>
-              <span className="text-[13px] text-muted">{content.verses.length} ayat dalam surah ini</span>
+              <span className="text-[13.5px] text-muted">{content.verses.length} ayat dalam surah ini</span>
             </div>
             <div className="grid gap-2.5 sm:grid-cols-2">
               {previous ? (
@@ -661,7 +668,7 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
                     className="text-faint transition-transform group-hover:-translate-x-0.5"
                   />
                   <div className="min-w-0">
-                    <div className="text-[13px] uppercase tracking-[0.1em] text-faint">Sebelumnya</div>
+                    <div className="text-[13.5px] uppercase tracking-[0.1em] text-faint">Sebelumnya</div>
                     <div className="truncate text-[14px] font-semibold text-ink">
                       {getSurahMeta(previous)?.name}
                     </div>
@@ -677,7 +684,7 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
                   className="group flex min-h-14 items-center justify-end gap-3 rounded-xl border border-line px-3 py-2.5 text-right transition-colors hover:border-gold/40"
                 >
                   <div className="min-w-0">
-                    <div className="text-[13px] uppercase tracking-[0.1em] text-faint">Berikutnya</div>
+                    <div className="text-[13.5px] uppercase tracking-[0.1em] text-faint">Berikutnya</div>
                     <div className="truncate text-[14px] font-semibold text-ink">
                       {getSurahMeta(next)?.name}
                     </div>
@@ -712,7 +719,7 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
           <aside className="no-print space-y-3.5 xl:sticky xl:top-[152px] xl:h-fit">
             <div className="rounded-2xl border border-line bg-surface p-4">
               <div className="flex items-center justify-between">
-                <span className="text-[13px] font-bold uppercase tracking-[0.14em] text-faint">
+                <span className="text-[13.5px] font-bold uppercase tracking-[0.14em] text-faint">
                   Kemajuan bacaan surah
                 </span>
                 <Badge tone="brand">{meta.revelation}</Badge>
@@ -726,29 +733,29 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
                     {state.readVerses.filter((key) => key.startsWith(`${surahNumber}:`)).length} /{" "}
                     {meta.verseCount} ayat
                   </div>
-                  <p className="mt-1 text-[13px] leading-relaxed text-muted">
+                  <p className="mt-1 text-[13.5px] leading-relaxed text-muted">
                     Kemajuan bacaan dihitung terhadap total ayat surah menurut metadata mushaf.
                   </p>
                 </div>
               </div>
               <div className="mt-3.5 grid grid-cols-2 gap-2 text-center">
                 <div className="rounded-lg bg-canvas/70 px-2 py-1.5">
-                  <div className="font-mono text-[13px] font-bold text-ink">{surahBookmarks.length}</div>
-                  <div className="text-[13px] text-muted">ayat tersimpan</div>
+                  <div className="font-mono text-[13.5px] font-bold text-ink">{surahBookmarks.length}</div>
+                  <div className="text-[13.5px] text-muted">ayat tersimpan</div>
                 </div>
                 <div className="rounded-lg bg-canvas/70 px-2 py-1.5">
-                  <div className="font-mono text-[13px] font-bold text-ink">{surahNotes.length}</div>
-                  <div className="text-[13px] text-muted">catatan</div>
+                  <div className="font-mono text-[13.5px] font-bold text-ink">{surahNotes.length}</div>
+                  <div className="text-[13.5px] text-muted">catatan</div>
                 </div>
               </div>
             </div>
 
             <div className="rounded-2xl border border-line bg-surface p-4">
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.14em] text-faint">
+                <span className="flex items-center gap-1.5 text-[13.5px] font-bold uppercase tracking-[0.14em] text-faint">
                   <Sparkles size={11} className="text-gold" /> Catatan kaki TAMSURA
                 </span>
-                <span className="font-mono text-[13px] text-gold">{footnoteCount}</span>
+                <span className="font-mono text-[13.5px] text-gold">{footnoteCount}</span>
               </div>
               {footnotes.length > 0 ? (
                 <div className="mt-3 space-y-2">
@@ -760,19 +767,19 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
                       className="group min-h-12 w-full rounded-lg border border-transparent px-2 py-2 text-left transition-colors hover:border-line hover:bg-canvas/70"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[13px] font-semibold text-ink group-hover:text-brand">
+                        <span className="text-[13.5px] font-semibold text-ink group-hover:text-brand">
                           Catatan {note.marker}
                         </span>
-                        <span className="shrink-0 font-mono text-[13px] text-gold">:{note.verse}</span>
+                        <span className="shrink-0 font-mono text-[13.5px] text-gold">:{note.verse}</span>
                       </div>
-                      <p className="mt-0.5 line-clamp-2 text-[13px] leading-relaxed text-muted">
+                      <p className="mt-0.5 line-clamp-2 text-[13.5px] leading-relaxed text-muted">
                         {note.body.trim() || "Belum tersedia di sumber legacy."}
                       </p>
                     </button>
                   ))}
                 </div>
               ) : (
-                <p className="mt-3 text-[13px] leading-relaxed text-muted">
+                <p className="mt-3 text-[13.5px] leading-relaxed text-muted">
                   Surah ini tidak memiliki catatan kaki pada korpus beta.
                 </p>
               )}
@@ -787,7 +794,7 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
 
             {surahBookmarks.length > 0 ? (
               <div className="rounded-2xl border border-line bg-surface p-4">
-                <span className="text-[13px] font-bold uppercase tracking-[0.14em] text-faint">
+                <span className="text-[13.5px] font-bold uppercase tracking-[0.14em] text-faint">
                   Ayat tersimpan di surah ini
                 </span>
                 <div className="mt-2.5 space-y-1">
@@ -807,10 +814,10 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
             ) : null}
 
             <div className="rounded-2xl border border-gold/25 bg-gold-soft/35 p-4">
-              <div className="flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.14em] text-gold">
+              <div className="flex items-center gap-1.5 text-[13.5px] font-bold uppercase tracking-[0.14em] text-gold">
                 <Check size={11} /> Privasi baca
               </div>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+              <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">
                 Posisi terakhir, ayat tersimpan, catatan, dan kemajuan bacaan tersimpan di perangkat ini.
                 Tidak ada akun atau pengiriman data.
               </p>
@@ -826,7 +833,7 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
         eyebrow={`${meta.name} · ${meta.arabicName}`}
         description="Preferensi diterapkan langsung dan tersimpan otomatis."
         footer={
-          <p className="text-center text-[13px] leading-relaxed text-muted">
+          <p className="text-center text-[13.5px] leading-relaxed text-muted">
             Ukuran Arab & terjemahan diatur terpisah · font{" "}
             {preferences.arabicFont === "amiri" ? "Amiri" : "Scheherazade New"}
           </p>

@@ -62,8 +62,8 @@ export function Sidebar({ route }: { route: Route }) {
   const counts = { bookmarks: bookmarks.length, notes: notes.length };
 
   return (
-    <aside className="no-print fixed inset-y-0 left-0 z-40 hidden w-[266px] flex-col border-r border-white/[0.06] bg-sidebar text-sidebar-ink lg:flex">
-      <div className="relative overflow-hidden px-6 pb-6 pt-7">
+    <aside className="no-print fixed inset-y-0 left-0 z-40 hidden w-[266px] flex-col overflow-y-auto border-r border-white/[0.06] bg-sidebar text-sidebar-ink lg:flex">
+      <div className="relative shrink-0 overflow-hidden px-6 pb-4 pt-6">
         <div
           className="pointer-events-none absolute -right-10 top-0 h-36 w-36 opacity-[0.07]"
           aria-hidden="true"
@@ -82,21 +82,21 @@ export function Sidebar({ route }: { route: Route }) {
         >
           <Wordmark tone="light" />
         </button>
-        <div className="mt-5 h-px w-full bg-white/[0.08]" />
-        <div className="mt-4 flex items-center justify-between">
-          <span className="text-[13px] font-semibold uppercase tracking-[0.16em] text-sidebar-muted">
+        <div className="mt-4 h-px w-full bg-white/[0.08]" />
+        <div className="mt-3 flex items-center justify-between gap-2">
+          <span className="text-[13.5px] font-semibold uppercase tracking-[0.16em] text-sidebar-muted">
             Terjemahan khusus
           </span>
-          <span className="rounded-full border border-gold/30 bg-gold/10 px-2 py-0.5 font-mono text-[13px] font-semibold text-[#E5C795]">
-            v1.0
+          <span className="rounded-full border border-gold/30 bg-gold/10 px-2 py-0.5 font-mono text-[13.5px] font-semibold text-[#E5C795]">
+            Beta
           </span>
         </div>
       </div>
 
-      <nav className="no-scrollbar flex-1 overflow-y-auto px-4 pb-4" aria-label="Navigasi utama">
+      <nav className="px-4 pb-2" aria-label="Navigasi utama">
         {GROUPS.map((group) => (
-          <div key={group.title} className="mb-5">
-            <div className="mb-2 px-3 text-[13px] font-bold uppercase tracking-[0.18em] text-sidebar-muted">
+          <div key={group.title} className="mb-4">
+            <div className="mb-2 px-3 text-[13.5px] font-bold uppercase tracking-[0.18em] text-sidebar-muted">
               {group.title}
             </div>
             <div className="space-y-0.5">
@@ -111,7 +111,7 @@ export function Sidebar({ route }: { route: Route }) {
                     onClick={() => navigate(item.path)}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "group relative flex min-h-[52px] w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-[15px] font-medium transition-all duration-200",
+                      "group relative flex min-h-[50px] w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-[15px] font-medium transition-all duration-200",
                       active
                         ? "bg-white/[0.09] text-white"
                         : "text-sidebar-muted hover:bg-white/[0.05] hover:text-white"
@@ -135,7 +135,7 @@ export function Sidebar({ route }: { route: Route }) {
                     {badge > 0 ? (
                       <span
                         className={cn(
-                          "rounded-full px-1.5 py-0.5 font-mono text-[13px] font-semibold",
+                          "rounded-full px-1.5 py-0.5 font-mono text-[13.5px] font-semibold",
                           active ? "bg-gold/20 text-[#F0D6A9]" : "bg-white/[0.08] text-sidebar-muted"
                         )}
                       >
@@ -158,7 +158,7 @@ export function Sidebar({ route }: { route: Route }) {
         ))}
       </nav>
 
-      <div className="px-4 pb-5">
+      <div className="mt-auto px-4 pb-5 pt-2">
         <div className="rounded-xl border border-white/[0.09] bg-white/[0.04] p-3.5">
           <div className="flex items-start gap-2.5">
             <span
@@ -173,7 +173,7 @@ export function Sidebar({ route }: { route: Route }) {
               <div className="text-[14px] font-semibold text-white">
                 {online ? "Siap dibaca tanpa internet" : "Tanpa internet"}
               </div>
-              <p className="mt-0.5 text-[13px] leading-relaxed text-sidebar-muted">
+              <p className="mt-0.5 text-[13.5px] leading-relaxed text-sidebar-muted">
                 {online
                   ? "78 surah beta tersedia; surah yang pernah dibuka tersimpan di perangkat."
                   : "Bacaan dari perangkat tetap tersedia. Data tidak dikirim ke mana pun."}
@@ -194,9 +194,8 @@ export function Sidebar({ route }: { route: Route }) {
             </button>
           ) : null}
         </div>
-        <div className="mt-4 flex items-center justify-between px-1 text-[13px] text-sidebar-muted">
-          <span>Korpus beta · belum terverifikasi</span>
-          <span className="font-mono">1447 H</span>
+        <div className="mt-4 px-1 text-[13.5px] leading-relaxed text-sidebar-muted">
+          Korpus beta · belum terverifikasi
         </div>
       </div>
     </aside>

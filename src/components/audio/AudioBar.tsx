@@ -34,7 +34,7 @@ export function AudioBar() {
 
   return (
     <div
-      className="no-print fixed inset-x-0 bottom-16 z-40 px-3 pb-2 lg:bottom-0 lg:left-[266px] lg:px-9 lg:pb-4"
+      className="no-print fixed inset-x-0 bottom-[68px] z-40 px-3 pb-2 lg:bottom-0 lg:left-[266px] lg:px-9 lg:pb-4"
       role="region"
       aria-label="Kontrol audio"
     >
@@ -57,9 +57,9 @@ export function AudioBar() {
         ) : null}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5 sm:px-4">
           <Volume2 size={22} aria-hidden="true" className="shrink-0 text-brand" />
-          <div className="min-w-0 flex-1 basis-40">
-            <p className="truncate text-[15.5px] font-bold leading-tight text-ink">{title}</p>
-            <p className="truncate text-[13.5px] leading-tight text-muted">
+          <div className="min-w-0 flex-1 basis-44">
+            <p className="text-[15.5px] font-bold leading-snug text-ink">{title}</p>
+            <p className="text-[13.5px] leading-snug text-muted">
               {subtitle}
               {isMurottal && audio.duration > 0
                 ? ` · ${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`

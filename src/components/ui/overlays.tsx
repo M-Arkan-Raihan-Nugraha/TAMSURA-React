@@ -47,7 +47,9 @@ export function Drawer({
         <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-5 sm:px-6">
           <div>
             {eyebrow ? (
-              <div className="mb-1 text-[13px] font-bold uppercase tracking-[0.2em] text-gold">{eyebrow}</div>
+              <div className="mb-1 text-[13.5px] font-bold uppercase tracking-[0.2em] text-gold">
+                {eyebrow}
+              </div>
             ) : null}
             <h2 id={titleId} className="font-serif text-[22px] font-semibold text-ink">
               {title}

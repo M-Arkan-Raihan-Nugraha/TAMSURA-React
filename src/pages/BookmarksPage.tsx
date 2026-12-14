@@ -49,7 +49,7 @@ export function BookmarksPage() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.2em] text-gold">
+          <div className="mb-2 flex items-center gap-2 text-[13.5px] font-bold uppercase tracking-[0.2em] text-gold">
             <span className="h-px w-6 bg-gold/50" /> Koleksi pribadi
           </div>
           <h1 className="font-serif text-[28px] font-semibold tracking-tight text-ink sm:text-[32px]">
@@ -85,9 +85,9 @@ export function BookmarksPage() {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Cari ayat tersimpan — surah, nomor, atau terjemahan…"
+            placeholder="Cari ayat tersimpan…"
             aria-label="Cari ayat tersimpan"
-            className="min-h-12 w-full rounded-xl border border-line bg-surface pl-9 pr-9 text-[14.5px] text-ink placeholder:text-faint focus:border-gold focus:outline-none"
+            className="min-h-12 w-full rounded-xl border border-line bg-surface pl-10 pr-12 text-base text-ink placeholder:text-faint focus:border-gold focus:outline-none"
           />
           {query ? (
             <button
@@ -143,8 +143,8 @@ export function BookmarksPage() {
                       >
                         {meta?.name ?? `Surah ${bookmark.surah}`} · Ayat {bookmark.verse}
                       </button>
-                      <span className="text-[13px] text-faint">{meta?.revelation}</span>
-                      <span className="ml-auto text-[13px] text-faint">
+                      <span className="text-[13.5px] text-faint">{meta?.revelation}</span>
+                      <span className="ml-auto text-[13.5px] text-faint">
                         {relativeTime(bookmark.createdAt)}
                       </span>
                     </div>
@@ -172,7 +172,7 @@ export function BookmarksPage() {
                       <button
                         type="button"
                         onClick={() => navigate(`/baca/${bookmark.surah}/${bookmark.verse}`)}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand-soft px-2.5 text-[13px] font-semibold text-brand transition-colors hover:bg-brand-soft/70"
+                        className="touch-target inline-flex items-center gap-1.5 rounded-lg bg-brand-soft px-4 text-[14.5px] font-semibold text-brand transition-colors hover:bg-brand-soft/70"
                       >
                         Buka ayat <ArrowUpRight size={11} />
                       </button>
@@ -182,9 +182,9 @@ export function BookmarksPage() {
                           removeBookmark(bookmark.surah, bookmark.verse);
                           showToast("Ayat dihapus dari simpanan.", "info");
                         }}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-faint transition-colors hover:bg-red-500/10 hover:text-red-700 dark:text-red-400"
+                        className="touch-target inline-flex items-center gap-1.5 rounded-lg px-4 text-[14.5px] font-medium text-faint transition-colors hover:bg-red-500/10 hover:text-red-700 dark:text-red-400"
                       >
-                        <Trash2 size={11} /> Hapus
+                        <Trash2 size={16} aria-hidden="true" /> Hapus
                       </button>
                     </div>
                   </div>

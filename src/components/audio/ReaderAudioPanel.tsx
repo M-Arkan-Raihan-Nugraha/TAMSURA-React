@@ -277,7 +277,7 @@ export function ReaderAudioPanel({
         ) : null}
       </div>
 
-      <p className="mt-3 text-[13px] leading-relaxed text-faint">
+      <p className="mt-3 text-[13.5px] leading-relaxed text-faint">
         Audio murottal oleh {QARI_NAME} melalui {AUDIO_PROVIDER_NAME}. Hak cipta rekaman tetap pada qari;
         audio tidak termasuk lisensi CC BY 4.0 isi TAMSURA.
       </p>

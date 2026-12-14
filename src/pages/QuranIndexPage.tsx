@@ -42,7 +42,7 @@ export function QuranIndexPage() {
   return (
     <div className="space-y-5 lg:space-y-6">
       <header>
-        <div className="mb-2 flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.2em] text-gold">
+        <div className="mb-2 flex items-center gap-2 text-[13.5px] font-bold uppercase tracking-[0.2em] text-gold">
           <span className="h-px w-6 bg-gold/50" />
           Mushaf digital
         </div>
@@ -95,7 +95,7 @@ export function QuranIndexPage() {
         })}
       </div>
 
-      <div className="sticky top-[64px] z-20 -mx-4 border-y border-line bg-canvas/95 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:top-[72px] lg:mx-0 lg:rounded-xl lg:border lg:px-4">
+      <div className="sticky top-[72px] z-20 -mx-4 border-y border-line bg-canvas/95 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:top-[80px] lg:mx-0 lg:rounded-xl lg:border lg:px-4">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <Search
@@ -105,22 +105,22 @@ export function QuranIndexPage() {
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Cari nama surah, arti, atau nomor…"
+              placeholder="Cari nama surah atau nomor…"
               aria-label="Filter surah"
-              className="min-h-12 w-full rounded-lg border border-line bg-surface pl-9 pr-9 text-[14.5px] text-ink placeholder:text-faint focus:border-gold focus:outline-none"
+              className="min-h-[52px] w-full rounded-lg border border-line bg-surface pl-10 pr-12 text-base text-ink placeholder:text-faint focus:border-gold focus:outline-none"
             />
             {query ? (
               <button
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Hapus filter"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-faint hover:text-ink"
+                className="touch-target absolute right-1 top-1/2 flex -translate-y-1/2 items-center justify-center rounded-lg text-faint hover:text-ink"
               >
                 <X size={14} />
               </button>
             ) : null}
           </div>
-          <div className="no-scrollbar flex items-center gap-1 overflow-x-auto">
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Saring daftar surah">
             {FILTERS.map((item) => (
               <button
                 key={item.id}
@@ -128,21 +128,21 @@ export function QuranIndexPage() {
                 onClick={() => setFilter(item.id)}
                 aria-pressed={filter === item.id}
                 className={cn(
-                  "shrink-0 rounded-lg px-2.5 py-1.5 text-[13.5px] font-semibold transition-colors",
+                  "shrink-0 rounded-lg px-3.5 py-2 text-[14.5px] font-semibold transition-colors",
                   filter === item.id ? "bg-brand text-brand-ink" : "text-muted hover:bg-sunken hover:text-ink"
                 )}
               >
                 {item.label}
               </button>
             ))}
-            <span className="ml-1 hidden items-center gap-1 text-[13px] text-faint md:flex">
+            <span className="ml-1 hidden items-center gap-1 text-[13.5px] text-faint md:flex">
               <SlidersHorizontal size={11} /> {results.length} hasil
             </span>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
+      <div className="grid gap-3 min-[520px]:grid-cols-2 sm:gap-4 lg:grid-cols-3 2xl:grid-cols-4">
         {results.map((surah) => (
           <SurahCard key={surah.number} surah={surah} />
         ))}
@@ -158,7 +158,7 @@ export function QuranIndexPage() {
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-sunken/40 px-4 py-3 text-[13px] text-muted">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-sunken/40 px-4 py-3 text-[13.5px] text-muted">
         <span>
           Metadata 114 surah tersedia. Korpus beta berisi {CORPUS_STATS.betaSurahs} surah lengkap dan belum
           terverifikasi; {CORPUS_STATS.incompleteSurahs} surah belum lengkap dan Al-A'raf ditahan menunggu

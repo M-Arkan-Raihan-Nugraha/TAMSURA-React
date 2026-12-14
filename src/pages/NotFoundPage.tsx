@@ -7,7 +7,7 @@ export function NotFoundPage() {
       <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-gold/30 bg-gold-soft/40">
         <span className="font-arabic text-[26px] text-gold">؟</span>
       </div>
-      <div className="text-[13px] font-bold uppercase tracking-[0.2em] text-gold">Halaman 404</div>
+      <div className="text-[13.5px] font-bold uppercase tracking-[0.2em] text-gold">Halaman 404</div>
       <h1 className="mt-2 font-serif text-2xl font-semibold text-ink sm:text-3xl">
         Jalan ini belum ada dalam mushaf
       </h1>

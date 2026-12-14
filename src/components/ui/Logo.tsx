@@ -49,7 +49,7 @@ export function Wordmark({
         </div>
         <div
           className={cn(
-            "mt-1 whitespace-nowrap text-[11.5px] font-semibold uppercase tracking-[0.1em]",
+            "mt-1 text-[11px] font-semibold uppercase leading-snug tracking-[0.06em]",
             tone === "light" ? "text-sidebar-muted" : "text-muted"
           )}
         >

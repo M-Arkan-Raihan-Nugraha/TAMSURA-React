@@ -114,7 +114,7 @@ export function SectionHeading({
     <div className={cn("flex flex-wrap items-end justify-between gap-4", className)}>
       <div>
         {eyebrow ? (
-          <div className="mb-1.5 text-[13px] font-bold uppercase tracking-[0.2em] text-gold">{eyebrow}</div>
+          <div className="mb-1.5 text-[13.5px] font-bold uppercase tracking-[0.2em] text-gold">{eyebrow}</div>
         ) : null}
         <h2 className="font-serif text-[22px] font-semibold tracking-tight text-ink sm:text-2xl">{title}</h2>
         {description ? (
@@ -242,7 +242,7 @@ export function ProgressRing({
   const offset = circumference - (Math.min(100, Math.max(0, value)) / 100) * circumference;
   return (
     <div
-      className={cn("relative inline-flex items-center justify-center", className)}
+      className={cn("relative inline-flex shrink-0 items-center justify-center", className)}
       style={{ width: size, height: size }}
     >
       <svg width={size} height={size} className="-rotate-90">
@@ -286,7 +286,7 @@ export function Toggle({
   return (
     <div className="flex items-start justify-between gap-4">
       <div>
-        <div className="text-[13px] font-semibold text-ink">{label}</div>
+        <div className="text-[13.5px] font-semibold text-ink">{label}</div>
         {description ? <p className="mt-0.5 text-[14px] leading-relaxed text-muted">{description}</p> : null}
       </div>
       <button
@@ -337,7 +337,7 @@ export function FontSizeStepper({
   return (
     <div>
       <div className="flex items-center justify-between">
-        <span className="text-[13px] font-semibold text-ink">{label}</span>
+        <span className="text-[13.5px] font-semibold text-ink">{label}</span>
         <span
           role="status"
           aria-label={`${label} sekarang ${value} ${unit}`}

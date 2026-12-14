@@ -40,7 +40,7 @@ export function ThemePicker({ columns = 3 }: { columns?: number }) {
             </span>
             <span>
               <span className="block text-[14px] font-semibold text-ink">{label}</span>
-              <span className="text-[13px] text-faint">{hint}</span>
+              <span className="text-[13.5px] text-faint">{hint}</span>
             </span>
           </button>
         );
@@ -55,17 +55,17 @@ export function ReadingSettings({ compact = false }: { compact?: boolean }) {
   return (
     <div className="space-y-6">
       <section>
-        <h3 className="mb-2.5 text-[13px] font-bold uppercase tracking-[0.16em] text-faint">Tema baca</h3>
+        <h3 className="mb-2.5 text-[13.5px] font-bold uppercase tracking-[0.16em] text-faint">Tema baca</h3>
         <ThemePicker />
       </section>
 
       <section className="space-y-5 rounded-xl border border-line bg-canvas/50 p-4">
         <div className="flex items-center justify-between">
-          <h3 className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.16em] text-faint">
+          <h3 className="flex items-center gap-2 text-[13.5px] font-bold uppercase tracking-[0.16em] text-faint">
             <Type size={13} className="text-gold" />
             Tipografi
           </h3>
-          <span className="font-mono text-[13px] text-faint">
+          <span className="font-mono text-[13.5px] text-faint">
             {preferences.arabicFont === "amiri" ? "Amiri" : "Scheherazade"}
           </span>
         </div>
@@ -149,7 +149,7 @@ export function ReadingSettings({ compact = false }: { compact?: boolean }) {
       </section>
 
       <section className="space-y-3.5">
-        <h3 className="text-[13px] font-bold uppercase tracking-[0.16em] text-faint">Tampilan ayat</h3>
+        <h3 className="text-[13.5px] font-bold uppercase tracking-[0.16em] text-faint">Tampilan ayat</h3>
         <Toggle
           label="Tampilkan terjemahan"
           description="Sembunyikan bila hanya ingin membaca teks Arab."
@@ -181,7 +181,7 @@ export function ReadingSettings({ compact = false }: { compact?: boolean }) {
           <Settings2 size={15} className="text-gold" />
           <span>
             <span className="block text-[14px] font-semibold text-ink">Pengaturan lengkap</span>
-            <span className="text-[13px] text-muted">Sasaran bacaan harian, data, dan pengaturan lain</span>
+            <span className="text-[13.5px] text-muted">Sasaran bacaan harian, data, dan pengaturan lain</span>
           </span>
         </span>
         <span className="text-faint">→</span>

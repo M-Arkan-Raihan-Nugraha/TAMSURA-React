@@ -183,7 +183,7 @@ export function AboutPage() {
         <p className="flex items-center justify-center gap-1.5 text-[13.5px] text-muted">
           Dibuat dengan <Heart size={11} className="text-gold" /> untuk membaca dengan tenang.
         </p>
-        <p className="mt-1 text-[13px] text-faint">
+        <p className="mt-1 text-[13.5px] text-faint">
           TAMSURA v{TRANSLATION_EDITION.version} · Fondasi React + TypeScript + Tailwind · 1447 H
         </p>
       </footer>

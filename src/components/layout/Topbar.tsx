@@ -50,7 +50,7 @@ export function Topbar({ route, onOpenSearch }: { route: Route; onOpenSearch: ()
           </button>
 
           <div className="hidden min-w-0 lg:block">
-            <div className="text-[13px] font-semibold uppercase tracking-[0.16em] text-faint">
+            <div className="text-[13.5px] font-semibold uppercase tracking-[0.16em] text-faint">
               TAMSURA&nbsp;&nbsp;/&nbsp;&nbsp;{title}
             </div>
             <div className="mt-0.5 flex items-baseline gap-2.5">
@@ -88,14 +88,14 @@ export function Topbar({ route, onOpenSearch }: { route: Route; onOpenSearch: ()
             <button
               type="button"
               onClick={onOpenSearch}
-              className="flex min-h-[52px] items-center gap-2 rounded-lg border border-line bg-surface/80 px-3 text-muted transition-colors hover:border-gold/50 hover:text-ink sm:w-[240px]"
+              className="flex min-h-[52px] items-center gap-2 rounded-lg border border-line bg-surface/80 px-3 text-muted transition-colors hover:border-gold/50 hover:text-ink md:w-[220px] xl:w-[260px]"
               aria-label="Cari surah atau ayat"
             >
               <Search size={14.5} className="shrink-0" />
-              <span className="hidden flex-1 text-left text-[15px] font-medium text-ink sm:block">
+              <span className="hidden flex-1 truncate text-left text-[15px] font-medium text-ink md:block">
                 Cari surah atau ayat…
               </span>
-              <kbd className="hidden rounded border border-line bg-canvas px-1.5 py-0.5 font-mono text-[13px] text-faint lg:block">
+              <kbd className="hidden rounded border border-line bg-canvas px-1.5 py-0.5 font-mono text-[13.5px] text-faint lg:block">
                 ⌘K
               </kbd>
             </button>
@@ -108,12 +108,14 @@ export function Topbar({ route, onOpenSearch }: { route: Route; onOpenSearch: ()
               <SlidersHorizontal size={21} aria-hidden="true" />
             </IconButton>
 
-            <span className="hidden h-5 w-px bg-line md:block" aria-hidden="true" />
-            <div className="hidden text-right md:block">
-              <div className="text-[13px] font-semibold uppercase tracking-[0.12em] text-gold">
+            <span className="hidden h-5 w-px bg-line lg:block" aria-hidden="true" />
+            <div className="hidden text-right lg:block">
+              <div className="text-[13.5px] font-semibold uppercase tracking-[0.12em] text-gold">
                 {formatHijri(now)} H
               </div>
-              <div className="text-[13px] text-muted">{dateFormatter.format(now).replace(/^\w+, /, "")}</div>
+              <div className="text-[13.5px] text-muted">
+                {dateFormatter.format(now).replace(/^\w+, /, "")}
+              </div>
             </div>
           </div>
         </div>
