@@ -1,7 +1,0 @@
-/** @type {import("prettier").Config} */
-export default {
-  printWidth: 110,
-  semi: true,
-  singleQuote: false,
-  trailingComma: "es5",
-};
