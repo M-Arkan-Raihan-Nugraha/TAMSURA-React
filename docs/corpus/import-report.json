@@ -1,0 +1,7679 @@
+{
+  "corpusVersion": "tamsura-legacy-2026-12-14.1",
+  "source": {
+    "apk": "docs/main.apk",
+    "apkSha256": "69683a3fa2c39a334bdd6de5c866c15ba4d917ac2de8364c816810e29a5e34e2",
+    "database": "assets/Hery.sqlite",
+    "databaseSha256": "3627ee07925606e5d50b9ec4dd96b1adfdde5bf60c6361a4fab0aa8fc70f2637",
+    "databaseBytes": 3735552
+  },
+  "cleaning": {
+    "identicalDuplicatesRemoved": [
+      {
+        "surah": 1,
+        "verse": 5
+      },
+      {
+        "surah": 4,
+        "verse": 56
+      },
+      {
+        "surah": 4,
+        "verse": 105
+      },
+      {
+        "surah": 7,
+        "verse": 33
+      },
+      {
+        "surah": 80,
+        "verse": 24
+      },
+      {
+        "surah": 91,
+        "verse": 5
+      }
+    ],
+    "movedRow": {
+      "from": {
+        "surah": 29,
+        "verse": 22
+      },
+      "to": {
+        "surah": 20,
+        "verse": 22
+      },
+      "surahName": "Thahaa"
+    },
+    "emptyFootnoteFkNormalized": [
+      {
+        "surah": 6,
+        "verse": 109
+      },
+      {
+        "surah": 6,
+        "verse": 110
+      },
+      {
+        "surah": 6,
+        "verse": 111
+      },
+      {
+        "surah": 23,
+        "verse": 1
+      },
+      {
+        "surah": 32,
+        "verse": 1
+      },
+      {
+        "surah": 40,
+        "verse": 1
+      },
+      {
+        "surah": 40,
+        "verse": 27
+      },
+      {
+        "surah": 45,
+        "verse": 15
+      }
+    ],
+    "missingFootnoteRefs": [
+      {
+        "surah": 7,
+        "verse": 135,
+        "footnoteId": 463
+      }
+    ],
+    "emptyFootnoteEntries": [
+      {
+        "id": 220,
+        "marker": "110"
+      },
+      {
+        "id": 260,
+        "marker": "176"
+      }
+    ],
+    "duplicateFootnoteMarkers": [
+      {
+        "id": 636,
+        "marker": "94"
+      },
+      {
+        "id": 815,
+        "marker": "26"
+      },
+      {
+        "id": 1071,
+        "marker": "36"
+      },
+      {
+        "id": 1681,
+        "marker": "14a"
+      }
+    ]
+  },
+  "stats": {
+    "metadataSurahs": 114,
+    "metadataVerses": 6236,
+    "sourceVerseRows": 6242,
+    "cleanedVerseRefs": 6236,
+    "emptyTranslationRows": 1833,
+    "emptyTranslationRefs": 1831,
+    "structuralCandidateSurahs": 79,
+    "structuralCandidateVerses": 4169,
+    "betaSurahs": 78,
+    "betaVerses": 3963,
+    "heldSurahs": 1,
+    "incompleteSurahs": 35,
+    "betaFootnoteGroups": 2199,
+    "betaFootnoteEntries": 3310,
+    "betaEmptyFootnoteEntries": 2
+  },
+  "structuralCandidateSurahs": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    45,
+    46,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+  ],
+  "betaSurahs": [
+    1,
+    2,
+    3,
+    6,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    45,
+    46,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+  ],
+  "heldSurahs": [
+    {
+      "surah": 7,
+      "reason": "Grup catatan kaki 7:135 (ID 463) hilang dari database legacy; surah ditahan dari beta sampai keputusan Kan/keluarga."
+    }
+  ],
+  "incompleteSurahs": [
+    4,
+    5,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    22,
+    24,
+    30,
+    33,
+    44,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66
+  ],
+  "emptyTranslationRefs": [
+    {
+      "surah": 4,
+      "verse": 1
+    },
+    {
+      "surah": 4,
+      "verse": 2
+    },
+    {
+      "surah": 4,
+      "verse": 3
+    },
+    {
+      "surah": 4,
+      "verse": 4
+    },
+    {
+      "surah": 4,
+      "verse": 5
+    },
+    {
+      "surah": 4,
+      "verse": 6
+    },
+    {
+      "surah": 4,
+      "verse": 7
+    },
+    {
+      "surah": 4,
+      "verse": 8
+    },
+    {
+      "surah": 4,
+      "verse": 9
+    },
+    {
+      "surah": 4,
+      "verse": 10
+    },
+    {
+      "surah": 4,
+      "verse": 11
+    },
+    {
+      "surah": 4,
+      "verse": 12
+    },
+    {
+      "surah": 4,
+      "verse": 13
+    },
+    {
+      "surah": 4,
+      "verse": 14
+    },
+    {
+      "surah": 4,
+      "verse": 15
+    },
+    {
+      "surah": 4,
+      "verse": 16
+    },
+    {
+      "surah": 4,
+      "verse": 17
+    },
+    {
+      "surah": 4,
+      "verse": 18
+    },
+    {
+      "surah": 4,
+      "verse": 19
+    },
+    {
+      "surah": 4,
+      "verse": 20
+    },
+    {
+      "surah": 4,
+      "verse": 21
+    },
+    {
+      "surah": 4,
+      "verse": 22
+    },
+    {
+      "surah": 4,
+      "verse": 23
+    },
+    {
+      "surah": 4,
+      "verse": 24
+    },
+    {
+      "surah": 4,
+      "verse": 25
+    },
+    {
+      "surah": 4,
+      "verse": 26
+    },
+    {
+      "surah": 4,
+      "verse": 27
+    },
+    {
+      "surah": 4,
+      "verse": 28
+    },
+    {
+      "surah": 4,
+      "verse": 29
+    },
+    {
+      "surah": 4,
+      "verse": 30
+    },
+    {
+      "surah": 4,
+      "verse": 31
+    },
+    {
+      "surah": 4,
+      "verse": 32
+    },
+    {
+      "surah": 4,
+      "verse": 33
+    },
+    {
+      "surah": 4,
+      "verse": 34
+    },
+    {
+      "surah": 4,
+      "verse": 35
+    },
+    {
+      "surah": 4,
+      "verse": 36
+    },
+    {
+      "surah": 4,
+      "verse": 37
+    },
+    {
+      "surah": 4,
+      "verse": 38
+    },
+    {
+      "surah": 4,
+      "verse": 39
+    },
+    {
+      "surah": 4,
+      "verse": 40
+    },
+    {
+      "surah": 4,
+      "verse": 41
+    },
+    {
+      "surah": 4,
+      "verse": 42
+    },
+    {
+      "surah": 4,
+      "verse": 43
+    },
+    {
+      "surah": 4,
+      "verse": 44
+    },
+    {
+      "surah": 4,
+      "verse": 45
+    },
+    {
+      "surah": 4,
+      "verse": 47
+    },
+    {
+      "surah": 4,
+      "verse": 48
+    },
+    {
+      "surah": 4,
+      "verse": 49
+    },
+    {
+      "surah": 4,
+      "verse": 50
+    },
+    {
+      "surah": 4,
+      "verse": 53
+    },
+    {
+      "surah": 4,
+      "verse": 54
+    },
+    {
+      "surah": 4,
+      "verse": 55
+    },
+    {
+      "surah": 4,
+      "verse": 56
+    },
+    {
+      "surah": 4,
+      "verse": 57
+    },
+    {
+      "surah": 4,
+      "verse": 58
+    },
+    {
+      "surah": 4,
+      "verse": 59
+    },
+    {
+      "surah": 4,
+      "verse": 60
+    },
+    {
+      "surah": 4,
+      "verse": 61
+    },
+    {
+      "surah": 4,
+      "verse": 62
+    },
+    {
+      "surah": 4,
+      "verse": 63
+    },
+    {
+      "surah": 4,
+      "verse": 64
+    },
+    {
+      "surah": 4,
+      "verse": 65
+    },
+    {
+      "surah": 4,
+      "verse": 66
+    },
+    {
+      "surah": 4,
+      "verse": 67
+    },
+    {
+      "surah": 4,
+      "verse": 68
+    },
+    {
+      "surah": 4,
+      "verse": 69
+    },
+    {
+      "surah": 4,
+      "verse": 70
+    },
+    {
+      "surah": 4,
+      "verse": 71
+    },
+    {
+      "surah": 4,
+      "verse": 72
+    },
+    {
+      "surah": 4,
+      "verse": 73
+    },
+    {
+      "surah": 4,
+      "verse": 74
+    },
+    {
+      "surah": 4,
+      "verse": 75
+    },
+    {
+      "surah": 4,
+      "verse": 76
+    },
+    {
+      "surah": 4,
+      "verse": 77
+    },
+    {
+      "surah": 4,
+      "verse": 78
+    },
+    {
+      "surah": 4,
+      "verse": 79
+    },
+    {
+      "surah": 4,
+      "verse": 80
+    },
+    {
+      "surah": 4,
+      "verse": 81
+    },
+    {
+      "surah": 4,
+      "verse": 82
+    },
+    {
+      "surah": 4,
+      "verse": 83
+    },
+    {
+      "surah": 4,
+      "verse": 84
+    },
+    {
+      "surah": 4,
+      "verse": 85
+    },
+    {
+      "surah": 4,
+      "verse": 86
+    },
+    {
+      "surah": 4,
+      "verse": 87
+    },
+    {
+      "surah": 4,
+      "verse": 88
+    },
+    {
+      "surah": 4,
+      "verse": 89
+    },
+    {
+      "surah": 4,
+      "verse": 90
+    },
+    {
+      "surah": 4,
+      "verse": 91
+    },
+    {
+      "surah": 4,
+      "verse": 92
+    },
+    {
+      "surah": 4,
+      "verse": 93
+    },
+    {
+      "surah": 4,
+      "verse": 94
+    },
+    {
+      "surah": 4,
+      "verse": 95
+    },
+    {
+      "surah": 4,
+      "verse": 96
+    },
+    {
+      "surah": 4,
+      "verse": 97
+    },
+    {
+      "surah": 4,
+      "verse": 98
+    },
+    {
+      "surah": 4,
+      "verse": 99
+    },
+    {
+      "surah": 4,
+      "verse": 100
+    },
+    {
+      "surah": 4,
+      "verse": 101
+    },
+    {
+      "surah": 4,
+      "verse": 102
+    },
+    {
+      "surah": 4,
+      "verse": 104
+    },
+    {
+      "surah": 4,
+      "verse": 105
+    },
+    {
+      "surah": 4,
+      "verse": 106
+    },
+    {
+      "surah": 4,
+      "verse": 107
+    },
+    {
+      "surah": 4,
+      "verse": 108
+    },
+    {
+      "surah": 4,
+      "verse": 109
+    },
+    {
+      "surah": 4,
+      "verse": 110
+    },
+    {
+      "surah": 4,
+      "verse": 111
+    },
+    {
+      "surah": 4,
+      "verse": 112
+    },
+    {
+      "surah": 4,
+      "verse": 113
+    },
+    {
+      "surah": 4,
+      "verse": 114
+    },
+    {
+      "surah": 4,
+      "verse": 115
+    },
+    {
+      "surah": 4,
+      "verse": 116
+    },
+    {
+      "surah": 4,
+      "verse": 117
+    },
+    {
+      "surah": 4,
+      "verse": 118
+    },
+    {
+      "surah": 4,
+      "verse": 119
+    },
+    {
+      "surah": 4,
+      "verse": 120
+    },
+    {
+      "surah": 4,
+      "verse": 121
+    },
+    {
+      "surah": 4,
+      "verse": 122
+    },
+    {
+      "surah": 4,
+      "verse": 123
+    },
+    {
+      "surah": 4,
+      "verse": 124
+    },
+    {
+      "surah": 4,
+      "verse": 125
+    },
+    {
+      "surah": 4,
+      "verse": 126
+    },
+    {
+      "surah": 4,
+      "verse": 127
+    },
+    {
+      "surah": 4,
+      "verse": 128
+    },
+    {
+      "surah": 4,
+      "verse": 129
+    },
+    {
+      "surah": 4,
+      "verse": 130
+    },
+    {
+      "surah": 4,
+      "verse": 131
+    },
+    {
+      "surah": 4,
+      "verse": 132
+    },
+    {
+      "surah": 4,
+      "verse": 133
+    },
+    {
+      "surah": 4,
+      "verse": 134
+    },
+    {
+      "surah": 4,
+      "verse": 135
+    },
+    {
+      "surah": 4,
+      "verse": 136
+    },
+    {
+      "surah": 4,
+      "verse": 144
+    },
+    {
+      "surah": 4,
+      "verse": 146
+    },
+    {
+      "surah": 4,
+      "verse": 147
+    },
+    {
+      "surah": 4,
+      "verse": 148
+    },
+    {
+      "surah": 4,
+      "verse": 149
+    },
+    {
+      "surah": 4,
+      "verse": 150
+    },
+    {
+      "surah": 4,
+      "verse": 151
+    },
+    {
+      "surah": 4,
+      "verse": 152
+    },
+    {
+      "surah": 4,
+      "verse": 153
+    },
+    {
+      "surah": 4,
+      "verse": 154
+    },
+    {
+      "surah": 4,
+      "verse": 155
+    },
+    {
+      "surah": 4,
+      "verse": 156
+    },
+    {
+      "surah": 4,
+      "verse": 157
+    },
+    {
+      "surah": 4,
+      "verse": 158
+    },
+    {
+      "surah": 4,
+      "verse": 159
+    },
+    {
+      "surah": 4,
+      "verse": 160
+    },
+    {
+      "surah": 4,
+      "verse": 161
+    },
+    {
+      "surah": 4,
+      "verse": 162
+    },
+    {
+      "surah": 4,
+      "verse": 163
+    },
+    {
+      "surah": 4,
+      "verse": 164
+    },
+    {
+      "surah": 4,
+      "verse": 165
+    },
+    {
+      "surah": 4,
+      "verse": 166
+    },
+    {
+      "surah": 4,
+      "verse": 167
+    },
+    {
+      "surah": 4,
+      "verse": 168
+    },
+    {
+      "surah": 4,
+      "verse": 169
+    },
+    {
+      "surah": 4,
+      "verse": 170
+    },
+    {
+      "surah": 4,
+      "verse": 171
+    },
+    {
+      "surah": 4,
+      "verse": 172
+    },
+    {
+      "surah": 4,
+      "verse": 173
+    },
+    {
+      "surah": 4,
+      "verse": 174
+    },
+    {
+      "surah": 4,
+      "verse": 175
+    },
+    {
+      "surah": 4,
+      "verse": 176
+    },
+    {
+      "surah": 5,
+      "verse": 1
+    },
+    {
+      "surah": 5,
+      "verse": 2
+    },
+    {
+      "surah": 5,
+      "verse": 3
+    },
+    {
+      "surah": 5,
+      "verse": 4
+    },
+    {
+      "surah": 5,
+      "verse": 5
+    },
+    {
+      "surah": 5,
+      "verse": 8
+    },
+    {
+      "surah": 5,
+      "verse": 9
+    },
+    {
+      "surah": 5,
+      "verse": 10
+    },
+    {
+      "surah": 5,
+      "verse": 11
+    },
+    {
+      "surah": 5,
+      "verse": 12
+    },
+    {
+      "surah": 5,
+      "verse": 13
+    },
+    {
+      "surah": 5,
+      "verse": 14
+    },
+    {
+      "surah": 5,
+      "verse": 15
+    },
+    {
+      "surah": 5,
+      "verse": 16
+    },
+    {
+      "surah": 5,
+      "verse": 17
+    },
+    {
+      "surah": 5,
+      "verse": 18
+    },
+    {
+      "surah": 5,
+      "verse": 19
+    },
+    {
+      "surah": 5,
+      "verse": 20
+    },
+    {
+      "surah": 5,
+      "verse": 21
+    },
+    {
+      "surah": 5,
+      "verse": 22
+    },
+    {
+      "surah": 5,
+      "verse": 23
+    },
+    {
+      "surah": 5,
+      "verse": 24
+    },
+    {
+      "surah": 5,
+      "verse": 25
+    },
+    {
+      "surah": 5,
+      "verse": 26
+    },
+    {
+      "surah": 5,
+      "verse": 32
+    },
+    {
+      "surah": 5,
+      "verse": 33
+    },
+    {
+      "surah": 5,
+      "verse": 34
+    },
+    {
+      "surah": 5,
+      "verse": 35
+    },
+    {
+      "surah": 5,
+      "verse": 36
+    },
+    {
+      "surah": 5,
+      "verse": 37
+    },
+    {
+      "surah": 5,
+      "verse": 38
+    },
+    {
+      "surah": 5,
+      "verse": 39
+    },
+    {
+      "surah": 5,
+      "verse": 40
+    },
+    {
+      "surah": 5,
+      "verse": 41
+    },
+    {
+      "surah": 5,
+      "verse": 42
+    },
+    {
+      "surah": 5,
+      "verse": 43
+    },
+    {
+      "surah": 5,
+      "verse": 44
+    },
+    {
+      "surah": 5,
+      "verse": 45
+    },
+    {
+      "surah": 5,
+      "verse": 46
+    },
+    {
+      "surah": 5,
+      "verse": 47
+    },
+    {
+      "surah": 5,
+      "verse": 48
+    },
+    {
+      "surah": 5,
+      "verse": 49
+    },
+    {
+      "surah": 5,
+      "verse": 50
+    },
+    {
+      "surah": 5,
+      "verse": 51
+    },
+    {
+      "surah": 5,
+      "verse": 52
+    },
+    {
+      "surah": 5,
+      "verse": 53
+    },
+    {
+      "surah": 5,
+      "verse": 54
+    },
+    {
+      "surah": 5,
+      "verse": 55
+    },
+    {
+      "surah": 5,
+      "verse": 56
+    },
+    {
+      "surah": 5,
+      "verse": 57
+    },
+    {
+      "surah": 5,
+      "verse": 58
+    },
+    {
+      "surah": 5,
+      "verse": 59
+    },
+    {
+      "surah": 5,
+      "verse": 60
+    },
+    {
+      "surah": 5,
+      "verse": 61
+    },
+    {
+      "surah": 5,
+      "verse": 62
+    },
+    {
+      "surah": 5,
+      "verse": 63
+    },
+    {
+      "surah": 5,
+      "verse": 64
+    },
+    {
+      "surah": 5,
+      "verse": 65
+    },
+    {
+      "surah": 5,
+      "verse": 66
+    },
+    {
+      "surah": 5,
+      "verse": 67
+    },
+    {
+      "surah": 5,
+      "verse": 68
+    },
+    {
+      "surah": 5,
+      "verse": 69
+    },
+    {
+      "surah": 5,
+      "verse": 70
+    },
+    {
+      "surah": 5,
+      "verse": 71
+    },
+    {
+      "surah": 5,
+      "verse": 72
+    },
+    {
+      "surah": 5,
+      "verse": 73
+    },
+    {
+      "surah": 5,
+      "verse": 74
+    },
+    {
+      "surah": 5,
+      "verse": 75
+    },
+    {
+      "surah": 5,
+      "verse": 76
+    },
+    {
+      "surah": 5,
+      "verse": 77
+    },
+    {
+      "surah": 5,
+      "verse": 78
+    },
+    {
+      "surah": 5,
+      "verse": 79
+    },
+    {
+      "surah": 5,
+      "verse": 80
+    },
+    {
+      "surah": 5,
+      "verse": 81
+    },
+    {
+      "surah": 5,
+      "verse": 82
+    },
+    {
+      "surah": 5,
+      "verse": 83
+    },
+    {
+      "surah": 5,
+      "verse": 84
+    },
+    {
+      "surah": 5,
+      "verse": 85
+    },
+    {
+      "surah": 5,
+      "verse": 86
+    },
+    {
+      "surah": 5,
+      "verse": 87
+    },
+    {
+      "surah": 5,
+      "verse": 88
+    },
+    {
+      "surah": 5,
+      "verse": 89
+    },
+    {
+      "surah": 5,
+      "verse": 90
+    },
+    {
+      "surah": 5,
+      "verse": 91
+    },
+    {
+      "surah": 5,
+      "verse": 92
+    },
+    {
+      "surah": 5,
+      "verse": 93
+    },
+    {
+      "surah": 5,
+      "verse": 94
+    },
+    {
+      "surah": 5,
+      "verse": 95
+    },
+    {
+      "surah": 5,
+      "verse": 96
+    },
+    {
+      "surah": 5,
+      "verse": 97
+    },
+    {
+      "surah": 5,
+      "verse": 98
+    },
+    {
+      "surah": 5,
+      "verse": 99
+    },
+    {
+      "surah": 5,
+      "verse": 100
+    },
+    {
+      "surah": 5,
+      "verse": 101
+    },
+    {
+      "surah": 5,
+      "verse": 102
+    },
+    {
+      "surah": 5,
+      "verse": 103
+    },
+    {
+      "surah": 5,
+      "verse": 104
+    },
+    {
+      "surah": 5,
+      "verse": 105
+    },
+    {
+      "surah": 5,
+      "verse": 106
+    },
+    {
+      "surah": 5,
+      "verse": 107
+    },
+    {
+      "surah": 5,
+      "verse": 108
+    },
+    {
+      "surah": 5,
+      "verse": 109
+    },
+    {
+      "surah": 5,
+      "verse": 110
+    },
+    {
+      "surah": 5,
+      "verse": 111
+    },
+    {
+      "surah": 5,
+      "verse": 112
+    },
+    {
+      "surah": 5,
+      "verse": 113
+    },
+    {
+      "surah": 5,
+      "verse": 114
+    },
+    {
+      "surah": 5,
+      "verse": 115
+    },
+    {
+      "surah": 5,
+      "verse": 116
+    },
+    {
+      "surah": 5,
+      "verse": 117
+    },
+    {
+      "surah": 5,
+      "verse": 118
+    },
+    {
+      "surah": 5,
+      "verse": 119
+    },
+    {
+      "surah": 5,
+      "verse": 120
+    },
+    {
+      "surah": 8,
+      "verse": 1
+    },
+    {
+      "surah": 8,
+      "verse": 2
+    },
+    {
+      "surah": 8,
+      "verse": 3
+    },
+    {
+      "surah": 8,
+      "verse": 4
+    },
+    {
+      "surah": 8,
+      "verse": 5
+    },
+    {
+      "surah": 8,
+      "verse": 6
+    },
+    {
+      "surah": 8,
+      "verse": 7
+    },
+    {
+      "surah": 8,
+      "verse": 8
+    },
+    {
+      "surah": 8,
+      "verse": 9
+    },
+    {
+      "surah": 8,
+      "verse": 10
+    },
+    {
+      "surah": 8,
+      "verse": 11
+    },
+    {
+      "surah": 8,
+      "verse": 12
+    },
+    {
+      "surah": 8,
+      "verse": 13
+    },
+    {
+      "surah": 8,
+      "verse": 14
+    },
+    {
+      "surah": 8,
+      "verse": 15
+    },
+    {
+      "surah": 8,
+      "verse": 16
+    },
+    {
+      "surah": 8,
+      "verse": 17
+    },
+    {
+      "surah": 8,
+      "verse": 18
+    },
+    {
+      "surah": 8,
+      "verse": 19
+    },
+    {
+      "surah": 8,
+      "verse": 20
+    },
+    {
+      "surah": 8,
+      "verse": 21
+    },
+    {
+      "surah": 8,
+      "verse": 22
+    },
+    {
+      "surah": 8,
+      "verse": 23
+    },
+    {
+      "surah": 8,
+      "verse": 24
+    },
+    {
+      "surah": 8,
+      "verse": 25
+    },
+    {
+      "surah": 8,
+      "verse": 26
+    },
+    {
+      "surah": 8,
+      "verse": 27
+    },
+    {
+      "surah": 8,
+      "verse": 28
+    },
+    {
+      "surah": 8,
+      "verse": 29
+    },
+    {
+      "surah": 8,
+      "verse": 31
+    },
+    {
+      "surah": 8,
+      "verse": 32
+    },
+    {
+      "surah": 8,
+      "verse": 33
+    },
+    {
+      "surah": 8,
+      "verse": 34
+    },
+    {
+      "surah": 8,
+      "verse": 35
+    },
+    {
+      "surah": 8,
+      "verse": 36
+    },
+    {
+      "surah": 8,
+      "verse": 37
+    },
+    {
+      "surah": 8,
+      "verse": 38
+    },
+    {
+      "surah": 8,
+      "verse": 39
+    },
+    {
+      "surah": 8,
+      "verse": 40
+    },
+    {
+      "surah": 8,
+      "verse": 41
+    },
+    {
+      "surah": 8,
+      "verse": 42
+    },
+    {
+      "surah": 8,
+      "verse": 43
+    },
+    {
+      "surah": 8,
+      "verse": 44
+    },
+    {
+      "surah": 8,
+      "verse": 45
+    },
+    {
+      "surah": 8,
+      "verse": 46
+    },
+    {
+      "surah": 8,
+      "verse": 47
+    },
+    {
+      "surah": 8,
+      "verse": 48
+    },
+    {
+      "surah": 8,
+      "verse": 49
+    },
+    {
+      "surah": 8,
+      "verse": 50
+    },
+    {
+      "surah": 8,
+      "verse": 51
+    },
+    {
+      "surah": 8,
+      "verse": 52
+    },
+    {
+      "surah": 8,
+      "verse": 53
+    },
+    {
+      "surah": 8,
+      "verse": 54
+    },
+    {
+      "surah": 8,
+      "verse": 55
+    },
+    {
+      "surah": 8,
+      "verse": 56
+    },
+    {
+      "surah": 8,
+      "verse": 57
+    },
+    {
+      "surah": 8,
+      "verse": 58
+    },
+    {
+      "surah": 8,
+      "verse": 59
+    },
+    {
+      "surah": 8,
+      "verse": 60
+    },
+    {
+      "surah": 8,
+      "verse": 61
+    },
+    {
+      "surah": 8,
+      "verse": 62
+    },
+    {
+      "surah": 8,
+      "verse": 63
+    },
+    {
+      "surah": 8,
+      "verse": 67
+    },
+    {
+      "surah": 8,
+      "verse": 68
+    },
+    {
+      "surah": 8,
+      "verse": 69
+    },
+    {
+      "surah": 8,
+      "verse": 70
+    },
+    {
+      "surah": 8,
+      "verse": 71
+    },
+    {
+      "surah": 8,
+      "verse": 72
+    },
+    {
+      "surah": 8,
+      "verse": 73
+    },
+    {
+      "surah": 8,
+      "verse": 74
+    },
+    {
+      "surah": 8,
+      "verse": 75
+    },
+    {
+      "surah": 9,
+      "verse": 1
+    },
+    {
+      "surah": 9,
+      "verse": 2
+    },
+    {
+      "surah": 9,
+      "verse": 3
+    },
+    {
+      "surah": 9,
+      "verse": 4
+    },
+    {
+      "surah": 9,
+      "verse": 5
+    },
+    {
+      "surah": 9,
+      "verse": 6
+    },
+    {
+      "surah": 9,
+      "verse": 7
+    },
+    {
+      "surah": 9,
+      "verse": 8
+    },
+    {
+      "surah": 9,
+      "verse": 9
+    },
+    {
+      "surah": 9,
+      "verse": 10
+    },
+    {
+      "surah": 9,
+      "verse": 11
+    },
+    {
+      "surah": 9,
+      "verse": 12
+    },
+    {
+      "surah": 9,
+      "verse": 13
+    },
+    {
+      "surah": 9,
+      "verse": 14
+    },
+    {
+      "surah": 9,
+      "verse": 15
+    },
+    {
+      "surah": 9,
+      "verse": 16
+    },
+    {
+      "surah": 9,
+      "verse": 17
+    },
+    {
+      "surah": 9,
+      "verse": 18
+    },
+    {
+      "surah": 9,
+      "verse": 19
+    },
+    {
+      "surah": 9,
+      "verse": 20
+    },
+    {
+      "surah": 9,
+      "verse": 21
+    },
+    {
+      "surah": 9,
+      "verse": 22
+    },
+    {
+      "surah": 9,
+      "verse": 23
+    },
+    {
+      "surah": 9,
+      "verse": 24
+    },
+    {
+      "surah": 9,
+      "verse": 25
+    },
+    {
+      "surah": 9,
+      "verse": 26
+    },
+    {
+      "surah": 9,
+      "verse": 27
+    },
+    {
+      "surah": 9,
+      "verse": 28
+    },
+    {
+      "surah": 9,
+      "verse": 29
+    },
+    {
+      "surah": 9,
+      "verse": 30
+    },
+    {
+      "surah": 9,
+      "verse": 31
+    },
+    {
+      "surah": 9,
+      "verse": 32
+    },
+    {
+      "surah": 9,
+      "verse": 33
+    },
+    {
+      "surah": 9,
+      "verse": 35
+    },
+    {
+      "surah": 9,
+      "verse": 36
+    },
+    {
+      "surah": 9,
+      "verse": 37
+    },
+    {
+      "surah": 9,
+      "verse": 38
+    },
+    {
+      "surah": 9,
+      "verse": 39
+    },
+    {
+      "surah": 9,
+      "verse": 40
+    },
+    {
+      "surah": 9,
+      "verse": 41
+    },
+    {
+      "surah": 9,
+      "verse": 42
+    },
+    {
+      "surah": 9,
+      "verse": 43
+    },
+    {
+      "surah": 9,
+      "verse": 44
+    },
+    {
+      "surah": 9,
+      "verse": 45
+    },
+    {
+      "surah": 9,
+      "verse": 46
+    },
+    {
+      "surah": 9,
+      "verse": 47
+    },
+    {
+      "surah": 9,
+      "verse": 48
+    },
+    {
+      "surah": 9,
+      "verse": 49
+    },
+    {
+      "surah": 9,
+      "verse": 50
+    },
+    {
+      "surah": 9,
+      "verse": 51
+    },
+    {
+      "surah": 9,
+      "verse": 52
+    },
+    {
+      "surah": 9,
+      "verse": 53
+    },
+    {
+      "surah": 9,
+      "verse": 54
+    },
+    {
+      "surah": 9,
+      "verse": 55
+    },
+    {
+      "surah": 9,
+      "verse": 56
+    },
+    {
+      "surah": 9,
+      "verse": 57
+    },
+    {
+      "surah": 9,
+      "verse": 58
+    },
+    {
+      "surah": 9,
+      "verse": 59
+    },
+    {
+      "surah": 9,
+      "verse": 61
+    },
+    {
+      "surah": 9,
+      "verse": 62
+    },
+    {
+      "surah": 9,
+      "verse": 63
+    },
+    {
+      "surah": 9,
+      "verse": 64
+    },
+    {
+      "surah": 9,
+      "verse": 65
+    },
+    {
+      "surah": 9,
+      "verse": 66
+    },
+    {
+      "surah": 9,
+      "verse": 67
+    },
+    {
+      "surah": 9,
+      "verse": 68
+    },
+    {
+      "surah": 9,
+      "verse": 69
+    },
+    {
+      "surah": 9,
+      "verse": 70
+    },
+    {
+      "surah": 9,
+      "verse": 71
+    },
+    {
+      "surah": 9,
+      "verse": 72
+    },
+    {
+      "surah": 9,
+      "verse": 73
+    },
+    {
+      "surah": 9,
+      "verse": 74
+    },
+    {
+      "surah": 9,
+      "verse": 75
+    },
+    {
+      "surah": 9,
+      "verse": 76
+    },
+    {
+      "surah": 9,
+      "verse": 77
+    },
+    {
+      "surah": 9,
+      "verse": 78
+    },
+    {
+      "surah": 9,
+      "verse": 79
+    },
+    {
+      "surah": 9,
+      "verse": 80
+    },
+    {
+      "surah": 9,
+      "verse": 81
+    },
+    {
+      "surah": 9,
+      "verse": 82
+    },
+    {
+      "surah": 9,
+      "verse": 83
+    },
+    {
+      "surah": 9,
+      "verse": 84
+    },
+    {
+      "surah": 9,
+      "verse": 85
+    },
+    {
+      "surah": 9,
+      "verse": 86
+    },
+    {
+      "surah": 9,
+      "verse": 87
+    },
+    {
+      "surah": 9,
+      "verse": 88
+    },
+    {
+      "surah": 9,
+      "verse": 89
+    },
+    {
+      "surah": 9,
+      "verse": 90
+    },
+    {
+      "surah": 9,
+      "verse": 91
+    },
+    {
+      "surah": 9,
+      "verse": 92
+    },
+    {
+      "surah": 9,
+      "verse": 93
+    },
+    {
+      "surah": 9,
+      "verse": 94
+    },
+    {
+      "surah": 9,
+      "verse": 95
+    },
+    {
+      "surah": 9,
+      "verse": 96
+    },
+    {
+      "surah": 9,
+      "verse": 105
+    },
+    {
+      "surah": 9,
+      "verse": 106
+    },
+    {
+      "surah": 9,
+      "verse": 108
+    },
+    {
+      "surah": 9,
+      "verse": 109
+    },
+    {
+      "surah": 9,
+      "verse": 110
+    },
+    {
+      "surah": 9,
+      "verse": 112
+    },
+    {
+      "surah": 9,
+      "verse": 113
+    },
+    {
+      "surah": 9,
+      "verse": 114
+    },
+    {
+      "surah": 9,
+      "verse": 115
+    },
+    {
+      "surah": 9,
+      "verse": 116
+    },
+    {
+      "surah": 9,
+      "verse": 117
+    },
+    {
+      "surah": 9,
+      "verse": 119
+    },
+    {
+      "surah": 9,
+      "verse": 120
+    },
+    {
+      "surah": 9,
+      "verse": 121
+    },
+    {
+      "surah": 9,
+      "verse": 122
+    },
+    {
+      "surah": 9,
+      "verse": 123
+    },
+    {
+      "surah": 9,
+      "verse": 124
+    },
+    {
+      "surah": 9,
+      "verse": 125
+    },
+    {
+      "surah": 9,
+      "verse": 126
+    },
+    {
+      "surah": 9,
+      "verse": 127
+    },
+    {
+      "surah": 9,
+      "verse": 128
+    },
+    {
+      "surah": 9,
+      "verse": 129
+    },
+    {
+      "surah": 10,
+      "verse": 1
+    },
+    {
+      "surah": 10,
+      "verse": 2
+    },
+    {
+      "surah": 10,
+      "verse": 3
+    },
+    {
+      "surah": 10,
+      "verse": 4
+    },
+    {
+      "surah": 10,
+      "verse": 8
+    },
+    {
+      "surah": 10,
+      "verse": 9
+    },
+    {
+      "surah": 10,
+      "verse": 10
+    },
+    {
+      "surah": 10,
+      "verse": 11
+    },
+    {
+      "surah": 10,
+      "verse": 12
+    },
+    {
+      "surah": 10,
+      "verse": 13
+    },
+    {
+      "surah": 10,
+      "verse": 14
+    },
+    {
+      "surah": 10,
+      "verse": 15
+    },
+    {
+      "surah": 10,
+      "verse": 16
+    },
+    {
+      "surah": 10,
+      "verse": 17
+    },
+    {
+      "surah": 10,
+      "verse": 18
+    },
+    {
+      "surah": 10,
+      "verse": 19
+    },
+    {
+      "surah": 10,
+      "verse": 20
+    },
+    {
+      "surah": 10,
+      "verse": 21
+    },
+    {
+      "surah": 10,
+      "verse": 22
+    },
+    {
+      "surah": 10,
+      "verse": 23
+    },
+    {
+      "surah": 10,
+      "verse": 24
+    },
+    {
+      "surah": 10,
+      "verse": 25
+    },
+    {
+      "surah": 10,
+      "verse": 26
+    },
+    {
+      "surah": 10,
+      "verse": 27
+    },
+    {
+      "surah": 10,
+      "verse": 28
+    },
+    {
+      "surah": 10,
+      "verse": 29
+    },
+    {
+      "surah": 10,
+      "verse": 30
+    },
+    {
+      "surah": 10,
+      "verse": 31
+    },
+    {
+      "surah": 10,
+      "verse": 32
+    },
+    {
+      "surah": 10,
+      "verse": 33
+    },
+    {
+      "surah": 10,
+      "verse": 34
+    },
+    {
+      "surah": 10,
+      "verse": 35
+    },
+    {
+      "surah": 10,
+      "verse": 36
+    },
+    {
+      "surah": 10,
+      "verse": 37
+    },
+    {
+      "surah": 10,
+      "verse": 38
+    },
+    {
+      "surah": 10,
+      "verse": 39
+    },
+    {
+      "surah": 10,
+      "verse": 40
+    },
+    {
+      "surah": 10,
+      "verse": 41
+    },
+    {
+      "surah": 10,
+      "verse": 42
+    },
+    {
+      "surah": 10,
+      "verse": 43
+    },
+    {
+      "surah": 10,
+      "verse": 44
+    },
+    {
+      "surah": 10,
+      "verse": 45
+    },
+    {
+      "surah": 10,
+      "verse": 46
+    },
+    {
+      "surah": 10,
+      "verse": 47
+    },
+    {
+      "surah": 10,
+      "verse": 48
+    },
+    {
+      "surah": 10,
+      "verse": 49
+    },
+    {
+      "surah": 10,
+      "verse": 50
+    },
+    {
+      "surah": 10,
+      "verse": 51
+    },
+    {
+      "surah": 10,
+      "verse": 52
+    },
+    {
+      "surah": 10,
+      "verse": 53
+    },
+    {
+      "surah": 10,
+      "verse": 54
+    },
+    {
+      "surah": 10,
+      "verse": 55
+    },
+    {
+      "surah": 10,
+      "verse": 56
+    },
+    {
+      "surah": 10,
+      "verse": 57
+    },
+    {
+      "surah": 10,
+      "verse": 58
+    },
+    {
+      "surah": 10,
+      "verse": 59
+    },
+    {
+      "surah": 10,
+      "verse": 60
+    },
+    {
+      "surah": 10,
+      "verse": 61
+    },
+    {
+      "surah": 10,
+      "verse": 62
+    },
+    {
+      "surah": 10,
+      "verse": 63
+    },
+    {
+      "surah": 10,
+      "verse": 64
+    },
+    {
+      "surah": 10,
+      "verse": 65
+    },
+    {
+      "surah": 10,
+      "verse": 66
+    },
+    {
+      "surah": 10,
+      "verse": 67
+    },
+    {
+      "surah": 10,
+      "verse": 68
+    },
+    {
+      "surah": 10,
+      "verse": 69
+    },
+    {
+      "surah": 10,
+      "verse": 70
+    },
+    {
+      "surah": 10,
+      "verse": 71
+    },
+    {
+      "surah": 10,
+      "verse": 72
+    },
+    {
+      "surah": 10,
+      "verse": 73
+    },
+    {
+      "surah": 10,
+      "verse": 74
+    },
+    {
+      "surah": 10,
+      "verse": 75
+    },
+    {
+      "surah": 10,
+      "verse": 76
+    },
+    {
+      "surah": 10,
+      "verse": 77
+    },
+    {
+      "surah": 10,
+      "verse": 78
+    },
+    {
+      "surah": 10,
+      "verse": 79
+    },
+    {
+      "surah": 10,
+      "verse": 80
+    },
+    {
+      "surah": 10,
+      "verse": 81
+    },
+    {
+      "surah": 10,
+      "verse": 82
+    },
+    {
+      "surah": 10,
+      "verse": 83
+    },
+    {
+      "surah": 10,
+      "verse": 84
+    },
+    {
+      "surah": 10,
+      "verse": 85
+    },
+    {
+      "surah": 10,
+      "verse": 86
+    },
+    {
+      "surah": 10,
+      "verse": 87
+    },
+    {
+      "surah": 10,
+      "verse": 88
+    },
+    {
+      "surah": 10,
+      "verse": 89
+    },
+    {
+      "surah": 10,
+      "verse": 90
+    },
+    {
+      "surah": 10,
+      "verse": 91
+    },
+    {
+      "surah": 10,
+      "verse": 92
+    },
+    {
+      "surah": 10,
+      "verse": 93
+    },
+    {
+      "surah": 10,
+      "verse": 94
+    },
+    {
+      "surah": 10,
+      "verse": 95
+    },
+    {
+      "surah": 10,
+      "verse": 96
+    },
+    {
+      "surah": 10,
+      "verse": 97
+    },
+    {
+      "surah": 10,
+      "verse": 98
+    },
+    {
+      "surah": 10,
+      "verse": 99
+    },
+    {
+      "surah": 10,
+      "verse": 100
+    },
+    {
+      "surah": 10,
+      "verse": 101
+    },
+    {
+      "surah": 10,
+      "verse": 102
+    },
+    {
+      "surah": 10,
+      "verse": 103
+    },
+    {
+      "surah": 10,
+      "verse": 104
+    },
+    {
+      "surah": 10,
+      "verse": 105
+    },
+    {
+      "surah": 10,
+      "verse": 106
+    },
+    {
+      "surah": 10,
+      "verse": 107
+    },
+    {
+      "surah": 10,
+      "verse": 108
+    },
+    {
+      "surah": 10,
+      "verse": 109
+    },
+    {
+      "surah": 11,
+      "verse": 1
+    },
+    {
+      "surah": 11,
+      "verse": 2
+    },
+    {
+      "surah": 11,
+      "verse": 3
+    },
+    {
+      "surah": 11,
+      "verse": 4
+    },
+    {
+      "surah": 11,
+      "verse": 5
+    },
+    {
+      "surah": 11,
+      "verse": 6
+    },
+    {
+      "surah": 11,
+      "verse": 8
+    },
+    {
+      "surah": 11,
+      "verse": 9
+    },
+    {
+      "surah": 11,
+      "verse": 10
+    },
+    {
+      "surah": 11,
+      "verse": 11
+    },
+    {
+      "surah": 11,
+      "verse": 12
+    },
+    {
+      "surah": 11,
+      "verse": 13
+    },
+    {
+      "surah": 11,
+      "verse": 14
+    },
+    {
+      "surah": 11,
+      "verse": 15
+    },
+    {
+      "surah": 11,
+      "verse": 16
+    },
+    {
+      "surah": 11,
+      "verse": 17
+    },
+    {
+      "surah": 11,
+      "verse": 18
+    },
+    {
+      "surah": 11,
+      "verse": 19
+    },
+    {
+      "surah": 11,
+      "verse": 20
+    },
+    {
+      "surah": 11,
+      "verse": 21
+    },
+    {
+      "surah": 11,
+      "verse": 22
+    },
+    {
+      "surah": 11,
+      "verse": 23
+    },
+    {
+      "surah": 11,
+      "verse": 24
+    },
+    {
+      "surah": 11,
+      "verse": 25
+    },
+    {
+      "surah": 11,
+      "verse": 26
+    },
+    {
+      "surah": 11,
+      "verse": 27
+    },
+    {
+      "surah": 11,
+      "verse": 28
+    },
+    {
+      "surah": 11,
+      "verse": 29
+    },
+    {
+      "surah": 11,
+      "verse": 30
+    },
+    {
+      "surah": 11,
+      "verse": 31
+    },
+    {
+      "surah": 11,
+      "verse": 32
+    },
+    {
+      "surah": 11,
+      "verse": 33
+    },
+    {
+      "surah": 11,
+      "verse": 34
+    },
+    {
+      "surah": 11,
+      "verse": 35
+    },
+    {
+      "surah": 11,
+      "verse": 36
+    },
+    {
+      "surah": 11,
+      "verse": 37
+    },
+    {
+      "surah": 11,
+      "verse": 38
+    },
+    {
+      "surah": 11,
+      "verse": 39
+    },
+    {
+      "surah": 11,
+      "verse": 40
+    },
+    {
+      "surah": 11,
+      "verse": 41
+    },
+    {
+      "surah": 11,
+      "verse": 42
+    },
+    {
+      "surah": 11,
+      "verse": 43
+    },
+    {
+      "surah": 11,
+      "verse": 44
+    },
+    {
+      "surah": 11,
+      "verse": 45
+    },
+    {
+      "surah": 11,
+      "verse": 46
+    },
+    {
+      "surah": 11,
+      "verse": 47
+    },
+    {
+      "surah": 11,
+      "verse": 48
+    },
+    {
+      "surah": 11,
+      "verse": 49
+    },
+    {
+      "surah": 11,
+      "verse": 50
+    },
+    {
+      "surah": 11,
+      "verse": 51
+    },
+    {
+      "surah": 11,
+      "verse": 52
+    },
+    {
+      "surah": 11,
+      "verse": 53
+    },
+    {
+      "surah": 11,
+      "verse": 54
+    },
+    {
+      "surah": 11,
+      "verse": 55
+    },
+    {
+      "surah": 11,
+      "verse": 56
+    },
+    {
+      "surah": 11,
+      "verse": 57
+    },
+    {
+      "surah": 11,
+      "verse": 58
+    },
+    {
+      "surah": 11,
+      "verse": 59
+    },
+    {
+      "surah": 11,
+      "verse": 60
+    },
+    {
+      "surah": 11,
+      "verse": 61
+    },
+    {
+      "surah": 11,
+      "verse": 62
+    },
+    {
+      "surah": 11,
+      "verse": 63
+    },
+    {
+      "surah": 11,
+      "verse": 64
+    },
+    {
+      "surah": 11,
+      "verse": 65
+    },
+    {
+      "surah": 11,
+      "verse": 67
+    },
+    {
+      "surah": 11,
+      "verse": 68
+    },
+    {
+      "surah": 11,
+      "verse": 69
+    },
+    {
+      "surah": 11,
+      "verse": 70
+    },
+    {
+      "surah": 11,
+      "verse": 71
+    },
+    {
+      "surah": 11,
+      "verse": 72
+    },
+    {
+      "surah": 11,
+      "verse": 73
+    },
+    {
+      "surah": 11,
+      "verse": 74
+    },
+    {
+      "surah": 11,
+      "verse": 75
+    },
+    {
+      "surah": 11,
+      "verse": 76
+    },
+    {
+      "surah": 11,
+      "verse": 77
+    },
+    {
+      "surah": 11,
+      "verse": 78
+    },
+    {
+      "surah": 11,
+      "verse": 79
+    },
+    {
+      "surah": 11,
+      "verse": 80
+    },
+    {
+      "surah": 11,
+      "verse": 81
+    },
+    {
+      "surah": 11,
+      "verse": 82
+    },
+    {
+      "surah": 11,
+      "verse": 83
+    },
+    {
+      "surah": 11,
+      "verse": 84
+    },
+    {
+      "surah": 11,
+      "verse": 85
+    },
+    {
+      "surah": 11,
+      "verse": 86
+    },
+    {
+      "surah": 11,
+      "verse": 87
+    },
+    {
+      "surah": 11,
+      "verse": 88
+    },
+    {
+      "surah": 11,
+      "verse": 89
+    },
+    {
+      "surah": 11,
+      "verse": 90
+    },
+    {
+      "surah": 11,
+      "verse": 91
+    },
+    {
+      "surah": 11,
+      "verse": 92
+    },
+    {
+      "surah": 11,
+      "verse": 93
+    },
+    {
+      "surah": 11,
+      "verse": 94
+    },
+    {
+      "surah": 11,
+      "verse": 95
+    },
+    {
+      "surah": 11,
+      "verse": 96
+    },
+    {
+      "surah": 11,
+      "verse": 97
+    },
+    {
+      "surah": 11,
+      "verse": 98
+    },
+    {
+      "surah": 11,
+      "verse": 99
+    },
+    {
+      "surah": 11,
+      "verse": 100
+    },
+    {
+      "surah": 11,
+      "verse": 101
+    },
+    {
+      "surah": 11,
+      "verse": 102
+    },
+    {
+      "surah": 11,
+      "verse": 103
+    },
+    {
+      "surah": 11,
+      "verse": 104
+    },
+    {
+      "surah": 11,
+      "verse": 105
+    },
+    {
+      "surah": 11,
+      "verse": 106
+    },
+    {
+      "surah": 11,
+      "verse": 107
+    },
+    {
+      "surah": 11,
+      "verse": 108
+    },
+    {
+      "surah": 11,
+      "verse": 109
+    },
+    {
+      "surah": 11,
+      "verse": 110
+    },
+    {
+      "surah": 11,
+      "verse": 111
+    },
+    {
+      "surah": 11,
+      "verse": 112
+    },
+    {
+      "surah": 11,
+      "verse": 113
+    },
+    {
+      "surah": 11,
+      "verse": 114
+    },
+    {
+      "surah": 11,
+      "verse": 115
+    },
+    {
+      "surah": 11,
+      "verse": 116
+    },
+    {
+      "surah": 11,
+      "verse": 117
+    },
+    {
+      "surah": 11,
+      "verse": 118
+    },
+    {
+      "surah": 11,
+      "verse": 119
+    },
+    {
+      "surah": 11,
+      "verse": 120
+    },
+    {
+      "surah": 11,
+      "verse": 121
+    },
+    {
+      "surah": 11,
+      "verse": 122
+    },
+    {
+      "surah": 11,
+      "verse": 123
+    },
+    {
+      "surah": 12,
+      "verse": 2
+    },
+    {
+      "surah": 12,
+      "verse": 3
+    },
+    {
+      "surah": 12,
+      "verse": 5
+    },
+    {
+      "surah": 12,
+      "verse": 6
+    },
+    {
+      "surah": 12,
+      "verse": 7
+    },
+    {
+      "surah": 12,
+      "verse": 8
+    },
+    {
+      "surah": 12,
+      "verse": 9
+    },
+    {
+      "surah": 12,
+      "verse": 10
+    },
+    {
+      "surah": 12,
+      "verse": 11
+    },
+    {
+      "surah": 12,
+      "verse": 12
+    },
+    {
+      "surah": 12,
+      "verse": 13
+    },
+    {
+      "surah": 12,
+      "verse": 14
+    },
+    {
+      "surah": 12,
+      "verse": 15
+    },
+    {
+      "surah": 12,
+      "verse": 16
+    },
+    {
+      "surah": 12,
+      "verse": 17
+    },
+    {
+      "surah": 12,
+      "verse": 18
+    },
+    {
+      "surah": 12,
+      "verse": 19
+    },
+    {
+      "surah": 12,
+      "verse": 20
+    },
+    {
+      "surah": 12,
+      "verse": 21
+    },
+    {
+      "surah": 12,
+      "verse": 22
+    },
+    {
+      "surah": 12,
+      "verse": 23
+    },
+    {
+      "surah": 12,
+      "verse": 24
+    },
+    {
+      "surah": 12,
+      "verse": 25
+    },
+    {
+      "surah": 12,
+      "verse": 26
+    },
+    {
+      "surah": 12,
+      "verse": 27
+    },
+    {
+      "surah": 12,
+      "verse": 28
+    },
+    {
+      "surah": 12,
+      "verse": 29
+    },
+    {
+      "surah": 12,
+      "verse": 30
+    },
+    {
+      "surah": 12,
+      "verse": 31
+    },
+    {
+      "surah": 12,
+      "verse": 32
+    },
+    {
+      "surah": 12,
+      "verse": 33
+    },
+    {
+      "surah": 12,
+      "verse": 34
+    },
+    {
+      "surah": 12,
+      "verse": 35
+    },
+    {
+      "surah": 12,
+      "verse": 36
+    },
+    {
+      "surah": 12,
+      "verse": 37
+    },
+    {
+      "surah": 12,
+      "verse": 38
+    },
+    {
+      "surah": 12,
+      "verse": 39
+    },
+    {
+      "surah": 12,
+      "verse": 40
+    },
+    {
+      "surah": 12,
+      "verse": 41
+    },
+    {
+      "surah": 12,
+      "verse": 42
+    },
+    {
+      "surah": 12,
+      "verse": 43
+    },
+    {
+      "surah": 12,
+      "verse": 44
+    },
+    {
+      "surah": 12,
+      "verse": 45
+    },
+    {
+      "surah": 12,
+      "verse": 46
+    },
+    {
+      "surah": 12,
+      "verse": 47
+    },
+    {
+      "surah": 12,
+      "verse": 48
+    },
+    {
+      "surah": 12,
+      "verse": 49
+    },
+    {
+      "surah": 12,
+      "verse": 50
+    },
+    {
+      "surah": 12,
+      "verse": 51
+    },
+    {
+      "surah": 12,
+      "verse": 52
+    },
+    {
+      "surah": 12,
+      "verse": 53
+    },
+    {
+      "surah": 12,
+      "verse": 54
+    },
+    {
+      "surah": 12,
+      "verse": 55
+    },
+    {
+      "surah": 12,
+      "verse": 56
+    },
+    {
+      "surah": 12,
+      "verse": 57
+    },
+    {
+      "surah": 12,
+      "verse": 58
+    },
+    {
+      "surah": 12,
+      "verse": 59
+    },
+    {
+      "surah": 12,
+      "verse": 60
+    },
+    {
+      "surah": 12,
+      "verse": 61
+    },
+    {
+      "surah": 12,
+      "verse": 62
+    },
+    {
+      "surah": 12,
+      "verse": 63
+    },
+    {
+      "surah": 12,
+      "verse": 64
+    },
+    {
+      "surah": 12,
+      "verse": 65
+    },
+    {
+      "surah": 12,
+      "verse": 66
+    },
+    {
+      "surah": 12,
+      "verse": 67
+    },
+    {
+      "surah": 12,
+      "verse": 68
+    },
+    {
+      "surah": 12,
+      "verse": 69
+    },
+    {
+      "surah": 12,
+      "verse": 70
+    },
+    {
+      "surah": 12,
+      "verse": 71
+    },
+    {
+      "surah": 12,
+      "verse": 72
+    },
+    {
+      "surah": 12,
+      "verse": 73
+    },
+    {
+      "surah": 12,
+      "verse": 74
+    },
+    {
+      "surah": 12,
+      "verse": 75
+    },
+    {
+      "surah": 12,
+      "verse": 76
+    },
+    {
+      "surah": 12,
+      "verse": 77
+    },
+    {
+      "surah": 12,
+      "verse": 78
+    },
+    {
+      "surah": 12,
+      "verse": 79
+    },
+    {
+      "surah": 12,
+      "verse": 80
+    },
+    {
+      "surah": 12,
+      "verse": 81
+    },
+    {
+      "surah": 12,
+      "verse": 82
+    },
+    {
+      "surah": 12,
+      "verse": 83
+    },
+    {
+      "surah": 12,
+      "verse": 84
+    },
+    {
+      "surah": 12,
+      "verse": 85
+    },
+    {
+      "surah": 12,
+      "verse": 86
+    },
+    {
+      "surah": 12,
+      "verse": 87
+    },
+    {
+      "surah": 12,
+      "verse": 88
+    },
+    {
+      "surah": 12,
+      "verse": 89
+    },
+    {
+      "surah": 12,
+      "verse": 90
+    },
+    {
+      "surah": 12,
+      "verse": 91
+    },
+    {
+      "surah": 12,
+      "verse": 92
+    },
+    {
+      "surah": 12,
+      "verse": 93
+    },
+    {
+      "surah": 12,
+      "verse": 94
+    },
+    {
+      "surah": 12,
+      "verse": 95
+    },
+    {
+      "surah": 12,
+      "verse": 96
+    },
+    {
+      "surah": 12,
+      "verse": 97
+    },
+    {
+      "surah": 12,
+      "verse": 98
+    },
+    {
+      "surah": 12,
+      "verse": 99
+    },
+    {
+      "surah": 12,
+      "verse": 100
+    },
+    {
+      "surah": 12,
+      "verse": 101
+    },
+    {
+      "surah": 12,
+      "verse": 102
+    },
+    {
+      "surah": 12,
+      "verse": 103
+    },
+    {
+      "surah": 12,
+      "verse": 104
+    },
+    {
+      "surah": 12,
+      "verse": 105
+    },
+    {
+      "surah": 12,
+      "verse": 106
+    },
+    {
+      "surah": 12,
+      "verse": 107
+    },
+    {
+      "surah": 12,
+      "verse": 108
+    },
+    {
+      "surah": 12,
+      "verse": 109
+    },
+    {
+      "surah": 12,
+      "verse": 110
+    },
+    {
+      "surah": 12,
+      "verse": 111
+    },
+    {
+      "surah": 13,
+      "verse": 1
+    },
+    {
+      "surah": 13,
+      "verse": 2
+    },
+    {
+      "surah": 13,
+      "verse": 3
+    },
+    {
+      "surah": 13,
+      "verse": 4
+    },
+    {
+      "surah": 13,
+      "verse": 5
+    },
+    {
+      "surah": 13,
+      "verse": 6
+    },
+    {
+      "surah": 13,
+      "verse": 7
+    },
+    {
+      "surah": 13,
+      "verse": 8
+    },
+    {
+      "surah": 13,
+      "verse": 9
+    },
+    {
+      "surah": 13,
+      "verse": 10
+    },
+    {
+      "surah": 13,
+      "verse": 11
+    },
+    {
+      "surah": 13,
+      "verse": 12
+    },
+    {
+      "surah": 13,
+      "verse": 13
+    },
+    {
+      "surah": 13,
+      "verse": 14
+    },
+    {
+      "surah": 13,
+      "verse": 15
+    },
+    {
+      "surah": 13,
+      "verse": 16
+    },
+    {
+      "surah": 13,
+      "verse": 17
+    },
+    {
+      "surah": 13,
+      "verse": 18
+    },
+    {
+      "surah": 13,
+      "verse": 19
+    },
+    {
+      "surah": 13,
+      "verse": 20
+    },
+    {
+      "surah": 13,
+      "verse": 21
+    },
+    {
+      "surah": 13,
+      "verse": 22
+    },
+    {
+      "surah": 13,
+      "verse": 23
+    },
+    {
+      "surah": 13,
+      "verse": 24
+    },
+    {
+      "surah": 13,
+      "verse": 25
+    },
+    {
+      "surah": 13,
+      "verse": 26
+    },
+    {
+      "surah": 13,
+      "verse": 27
+    },
+    {
+      "surah": 13,
+      "verse": 28
+    },
+    {
+      "surah": 13,
+      "verse": 29
+    },
+    {
+      "surah": 13,
+      "verse": 30
+    },
+    {
+      "surah": 13,
+      "verse": 31
+    },
+    {
+      "surah": 13,
+      "verse": 32
+    },
+    {
+      "surah": 13,
+      "verse": 33
+    },
+    {
+      "surah": 13,
+      "verse": 34
+    },
+    {
+      "surah": 13,
+      "verse": 35
+    },
+    {
+      "surah": 13,
+      "verse": 36
+    },
+    {
+      "surah": 13,
+      "verse": 37
+    },
+    {
+      "surah": 13,
+      "verse": 38
+    },
+    {
+      "surah": 13,
+      "verse": 39
+    },
+    {
+      "surah": 13,
+      "verse": 40
+    },
+    {
+      "surah": 13,
+      "verse": 41
+    },
+    {
+      "surah": 13,
+      "verse": 42
+    },
+    {
+      "surah": 13,
+      "verse": 43
+    },
+    {
+      "surah": 14,
+      "verse": 5
+    },
+    {
+      "surah": 14,
+      "verse": 6
+    },
+    {
+      "surah": 14,
+      "verse": 7
+    },
+    {
+      "surah": 14,
+      "verse": 8
+    },
+    {
+      "surah": 14,
+      "verse": 9
+    },
+    {
+      "surah": 14,
+      "verse": 10
+    },
+    {
+      "surah": 14,
+      "verse": 11
+    },
+    {
+      "surah": 14,
+      "verse": 12
+    },
+    {
+      "surah": 14,
+      "verse": 13
+    },
+    {
+      "surah": 14,
+      "verse": 14
+    },
+    {
+      "surah": 14,
+      "verse": 15
+    },
+    {
+      "surah": 14,
+      "verse": 16
+    },
+    {
+      "surah": 14,
+      "verse": 17
+    },
+    {
+      "surah": 14,
+      "verse": 18
+    },
+    {
+      "surah": 14,
+      "verse": 19
+    },
+    {
+      "surah": 14,
+      "verse": 20
+    },
+    {
+      "surah": 14,
+      "verse": 21
+    },
+    {
+      "surah": 14,
+      "verse": 22
+    },
+    {
+      "surah": 14,
+      "verse": 23
+    },
+    {
+      "surah": 14,
+      "verse": 24
+    },
+    {
+      "surah": 14,
+      "verse": 25
+    },
+    {
+      "surah": 14,
+      "verse": 26
+    },
+    {
+      "surah": 14,
+      "verse": 27
+    },
+    {
+      "surah": 14,
+      "verse": 28
+    },
+    {
+      "surah": 14,
+      "verse": 29
+    },
+    {
+      "surah": 14,
+      "verse": 30
+    },
+    {
+      "surah": 14,
+      "verse": 31
+    },
+    {
+      "surah": 14,
+      "verse": 32
+    },
+    {
+      "surah": 14,
+      "verse": 33
+    },
+    {
+      "surah": 14,
+      "verse": 34
+    },
+    {
+      "surah": 14,
+      "verse": 42
+    },
+    {
+      "surah": 14,
+      "verse": 43
+    },
+    {
+      "surah": 14,
+      "verse": 44
+    },
+    {
+      "surah": 14,
+      "verse": 45
+    },
+    {
+      "surah": 14,
+      "verse": 46
+    },
+    {
+      "surah": 14,
+      "verse": 47
+    },
+    {
+      "surah": 14,
+      "verse": 48
+    },
+    {
+      "surah": 14,
+      "verse": 49
+    },
+    {
+      "surah": 14,
+      "verse": 50
+    },
+    {
+      "surah": 14,
+      "verse": 51
+    },
+    {
+      "surah": 14,
+      "verse": 52
+    },
+    {
+      "surah": 15,
+      "verse": 3
+    },
+    {
+      "surah": 15,
+      "verse": 4
+    },
+    {
+      "surah": 15,
+      "verse": 5
+    },
+    {
+      "surah": 15,
+      "verse": 6
+    },
+    {
+      "surah": 15,
+      "verse": 7
+    },
+    {
+      "surah": 15,
+      "verse": 8
+    },
+    {
+      "surah": 15,
+      "verse": 9
+    },
+    {
+      "surah": 15,
+      "verse": 10
+    },
+    {
+      "surah": 15,
+      "verse": 11
+    },
+    {
+      "surah": 15,
+      "verse": 12
+    },
+    {
+      "surah": 15,
+      "verse": 13
+    },
+    {
+      "surah": 15,
+      "verse": 14
+    },
+    {
+      "surah": 15,
+      "verse": 15
+    },
+    {
+      "surah": 15,
+      "verse": 16
+    },
+    {
+      "surah": 15,
+      "verse": 17
+    },
+    {
+      "surah": 15,
+      "verse": 18
+    },
+    {
+      "surah": 15,
+      "verse": 19
+    },
+    {
+      "surah": 15,
+      "verse": 20
+    },
+    {
+      "surah": 15,
+      "verse": 21
+    },
+    {
+      "surah": 15,
+      "verse": 22
+    },
+    {
+      "surah": 15,
+      "verse": 23
+    },
+    {
+      "surah": 15,
+      "verse": 24
+    },
+    {
+      "surah": 15,
+      "verse": 25
+    },
+    {
+      "surah": 15,
+      "verse": 26
+    },
+    {
+      "surah": 15,
+      "verse": 28
+    },
+    {
+      "surah": 15,
+      "verse": 29
+    },
+    {
+      "surah": 15,
+      "verse": 30
+    },
+    {
+      "surah": 15,
+      "verse": 31
+    },
+    {
+      "surah": 15,
+      "verse": 32
+    },
+    {
+      "surah": 15,
+      "verse": 33
+    },
+    {
+      "surah": 15,
+      "verse": 34
+    },
+    {
+      "surah": 15,
+      "verse": 35
+    },
+    {
+      "surah": 15,
+      "verse": 36
+    },
+    {
+      "surah": 15,
+      "verse": 37
+    },
+    {
+      "surah": 15,
+      "verse": 38
+    },
+    {
+      "surah": 15,
+      "verse": 39
+    },
+    {
+      "surah": 15,
+      "verse": 40
+    },
+    {
+      "surah": 15,
+      "verse": 41
+    },
+    {
+      "surah": 15,
+      "verse": 42
+    },
+    {
+      "surah": 15,
+      "verse": 45
+    },
+    {
+      "surah": 15,
+      "verse": 46
+    },
+    {
+      "surah": 15,
+      "verse": 47
+    },
+    {
+      "surah": 15,
+      "verse": 48
+    },
+    {
+      "surah": 15,
+      "verse": 49
+    },
+    {
+      "surah": 15,
+      "verse": 50
+    },
+    {
+      "surah": 15,
+      "verse": 51
+    },
+    {
+      "surah": 15,
+      "verse": 52
+    },
+    {
+      "surah": 15,
+      "verse": 53
+    },
+    {
+      "surah": 15,
+      "verse": 54
+    },
+    {
+      "surah": 15,
+      "verse": 55
+    },
+    {
+      "surah": 15,
+      "verse": 56
+    },
+    {
+      "surah": 15,
+      "verse": 57
+    },
+    {
+      "surah": 15,
+      "verse": 58
+    },
+    {
+      "surah": 15,
+      "verse": 59
+    },
+    {
+      "surah": 15,
+      "verse": 60
+    },
+    {
+      "surah": 15,
+      "verse": 61
+    },
+    {
+      "surah": 15,
+      "verse": 62
+    },
+    {
+      "surah": 15,
+      "verse": 63
+    },
+    {
+      "surah": 15,
+      "verse": 64
+    },
+    {
+      "surah": 15,
+      "verse": 65
+    },
+    {
+      "surah": 15,
+      "verse": 66
+    },
+    {
+      "surah": 15,
+      "verse": 67
+    },
+    {
+      "surah": 15,
+      "verse": 68
+    },
+    {
+      "surah": 15,
+      "verse": 69
+    },
+    {
+      "surah": 15,
+      "verse": 70
+    },
+    {
+      "surah": 15,
+      "verse": 71
+    },
+    {
+      "surah": 15,
+      "verse": 72
+    },
+    {
+      "surah": 15,
+      "verse": 73
+    },
+    {
+      "surah": 15,
+      "verse": 74
+    },
+    {
+      "surah": 15,
+      "verse": 75
+    },
+    {
+      "surah": 15,
+      "verse": 76
+    },
+    {
+      "surah": 15,
+      "verse": 77
+    },
+    {
+      "surah": 15,
+      "verse": 78
+    },
+    {
+      "surah": 15,
+      "verse": 79
+    },
+    {
+      "surah": 15,
+      "verse": 80
+    },
+    {
+      "surah": 15,
+      "verse": 81
+    },
+    {
+      "surah": 15,
+      "verse": 82
+    },
+    {
+      "surah": 15,
+      "verse": 83
+    },
+    {
+      "surah": 15,
+      "verse": 84
+    },
+    {
+      "surah": 15,
+      "verse": 88
+    },
+    {
+      "surah": 15,
+      "verse": 89
+    },
+    {
+      "surah": 15,
+      "verse": 90
+    },
+    {
+      "surah": 15,
+      "verse": 91
+    },
+    {
+      "surah": 15,
+      "verse": 92
+    },
+    {
+      "surah": 15,
+      "verse": 93
+    },
+    {
+      "surah": 15,
+      "verse": 94
+    },
+    {
+      "surah": 15,
+      "verse": 95
+    },
+    {
+      "surah": 15,
+      "verse": 96
+    },
+    {
+      "surah": 15,
+      "verse": 97
+    },
+    {
+      "surah": 15,
+      "verse": 98
+    },
+    {
+      "surah": 15,
+      "verse": 99
+    },
+    {
+      "surah": 22,
+      "verse": 1
+    },
+    {
+      "surah": 22,
+      "verse": 2
+    },
+    {
+      "surah": 22,
+      "verse": 3
+    },
+    {
+      "surah": 22,
+      "verse": 4
+    },
+    {
+      "surah": 22,
+      "verse": 5
+    },
+    {
+      "surah": 22,
+      "verse": 6
+    },
+    {
+      "surah": 22,
+      "verse": 7
+    },
+    {
+      "surah": 22,
+      "verse": 8
+    },
+    {
+      "surah": 22,
+      "verse": 9
+    },
+    {
+      "surah": 22,
+      "verse": 10
+    },
+    {
+      "surah": 22,
+      "verse": 11
+    },
+    {
+      "surah": 22,
+      "verse": 12
+    },
+    {
+      "surah": 22,
+      "verse": 13
+    },
+    {
+      "surah": 22,
+      "verse": 14
+    },
+    {
+      "surah": 22,
+      "verse": 15
+    },
+    {
+      "surah": 22,
+      "verse": 16
+    },
+    {
+      "surah": 22,
+      "verse": 17
+    },
+    {
+      "surah": 22,
+      "verse": 19
+    },
+    {
+      "surah": 22,
+      "verse": 20
+    },
+    {
+      "surah": 22,
+      "verse": 21
+    },
+    {
+      "surah": 22,
+      "verse": 22
+    },
+    {
+      "surah": 22,
+      "verse": 23
+    },
+    {
+      "surah": 22,
+      "verse": 24
+    },
+    {
+      "surah": 22,
+      "verse": 25
+    },
+    {
+      "surah": 22,
+      "verse": 26
+    },
+    {
+      "surah": 22,
+      "verse": 27
+    },
+    {
+      "surah": 22,
+      "verse": 28
+    },
+    {
+      "surah": 22,
+      "verse": 29
+    },
+    {
+      "surah": 22,
+      "verse": 30
+    },
+    {
+      "surah": 22,
+      "verse": 31
+    },
+    {
+      "surah": 22,
+      "verse": 32
+    },
+    {
+      "surah": 22,
+      "verse": 33
+    },
+    {
+      "surah": 22,
+      "verse": 34
+    },
+    {
+      "surah": 22,
+      "verse": 35
+    },
+    {
+      "surah": 22,
+      "verse": 36
+    },
+    {
+      "surah": 22,
+      "verse": 37
+    },
+    {
+      "surah": 22,
+      "verse": 38
+    },
+    {
+      "surah": 22,
+      "verse": 39
+    },
+    {
+      "surah": 22,
+      "verse": 40
+    },
+    {
+      "surah": 22,
+      "verse": 41
+    },
+    {
+      "surah": 22,
+      "verse": 42
+    },
+    {
+      "surah": 22,
+      "verse": 43
+    },
+    {
+      "surah": 22,
+      "verse": 44
+    },
+    {
+      "surah": 22,
+      "verse": 45
+    },
+    {
+      "surah": 22,
+      "verse": 46
+    },
+    {
+      "surah": 22,
+      "verse": 47
+    },
+    {
+      "surah": 22,
+      "verse": 48
+    },
+    {
+      "surah": 22,
+      "verse": 49
+    },
+    {
+      "surah": 22,
+      "verse": 50
+    },
+    {
+      "surah": 22,
+      "verse": 51
+    },
+    {
+      "surah": 22,
+      "verse": 52
+    },
+    {
+      "surah": 22,
+      "verse": 53
+    },
+    {
+      "surah": 22,
+      "verse": 54
+    },
+    {
+      "surah": 22,
+      "verse": 55
+    },
+    {
+      "surah": 22,
+      "verse": 56
+    },
+    {
+      "surah": 22,
+      "verse": 57
+    },
+    {
+      "surah": 22,
+      "verse": 58
+    },
+    {
+      "surah": 22,
+      "verse": 59
+    },
+    {
+      "surah": 22,
+      "verse": 60
+    },
+    {
+      "surah": 22,
+      "verse": 61
+    },
+    {
+      "surah": 22,
+      "verse": 62
+    },
+    {
+      "surah": 22,
+      "verse": 63
+    },
+    {
+      "surah": 22,
+      "verse": 64
+    },
+    {
+      "surah": 22,
+      "verse": 65
+    },
+    {
+      "surah": 22,
+      "verse": 66
+    },
+    {
+      "surah": 22,
+      "verse": 67
+    },
+    {
+      "surah": 22,
+      "verse": 68
+    },
+    {
+      "surah": 22,
+      "verse": 69
+    },
+    {
+      "surah": 22,
+      "verse": 70
+    },
+    {
+      "surah": 22,
+      "verse": 71
+    },
+    {
+      "surah": 22,
+      "verse": 72
+    },
+    {
+      "surah": 22,
+      "verse": 73
+    },
+    {
+      "surah": 22,
+      "verse": 74
+    },
+    {
+      "surah": 22,
+      "verse": 75
+    },
+    {
+      "surah": 22,
+      "verse": 76
+    },
+    {
+      "surah": 22,
+      "verse": 77
+    },
+    {
+      "surah": 22,
+      "verse": 78
+    },
+    {
+      "surah": 24,
+      "verse": 2
+    },
+    {
+      "surah": 24,
+      "verse": 3
+    },
+    {
+      "surah": 24,
+      "verse": 4
+    },
+    {
+      "surah": 24,
+      "verse": 5
+    },
+    {
+      "surah": 24,
+      "verse": 6
+    },
+    {
+      "surah": 24,
+      "verse": 7
+    },
+    {
+      "surah": 24,
+      "verse": 8
+    },
+    {
+      "surah": 24,
+      "verse": 9
+    },
+    {
+      "surah": 24,
+      "verse": 10
+    },
+    {
+      "surah": 24,
+      "verse": 11
+    },
+    {
+      "surah": 24,
+      "verse": 12
+    },
+    {
+      "surah": 24,
+      "verse": 13
+    },
+    {
+      "surah": 24,
+      "verse": 14
+    },
+    {
+      "surah": 24,
+      "verse": 15
+    },
+    {
+      "surah": 24,
+      "verse": 16
+    },
+    {
+      "surah": 24,
+      "verse": 17
+    },
+    {
+      "surah": 24,
+      "verse": 18
+    },
+    {
+      "surah": 24,
+      "verse": 19
+    },
+    {
+      "surah": 24,
+      "verse": 20
+    },
+    {
+      "surah": 24,
+      "verse": 21
+    },
+    {
+      "surah": 24,
+      "verse": 22
+    },
+    {
+      "surah": 24,
+      "verse": 23
+    },
+    {
+      "surah": 24,
+      "verse": 24
+    },
+    {
+      "surah": 24,
+      "verse": 25
+    },
+    {
+      "surah": 24,
+      "verse": 26
+    },
+    {
+      "surah": 24,
+      "verse": 27
+    },
+    {
+      "surah": 24,
+      "verse": 28
+    },
+    {
+      "surah": 24,
+      "verse": 29
+    },
+    {
+      "surah": 24,
+      "verse": 30
+    },
+    {
+      "surah": 24,
+      "verse": 31
+    },
+    {
+      "surah": 24,
+      "verse": 32
+    },
+    {
+      "surah": 24,
+      "verse": 33
+    },
+    {
+      "surah": 24,
+      "verse": 34
+    },
+    {
+      "surah": 24,
+      "verse": 36
+    },
+    {
+      "surah": 24,
+      "verse": 37
+    },
+    {
+      "surah": 24,
+      "verse": 38
+    },
+    {
+      "surah": 24,
+      "verse": 39
+    },
+    {
+      "surah": 24,
+      "verse": 40
+    },
+    {
+      "surah": 24,
+      "verse": 41
+    },
+    {
+      "surah": 24,
+      "verse": 43
+    },
+    {
+      "surah": 24,
+      "verse": 44
+    },
+    {
+      "surah": 24,
+      "verse": 46
+    },
+    {
+      "surah": 24,
+      "verse": 47
+    },
+    {
+      "surah": 24,
+      "verse": 48
+    },
+    {
+      "surah": 24,
+      "verse": 49
+    },
+    {
+      "surah": 24,
+      "verse": 50
+    },
+    {
+      "surah": 24,
+      "verse": 51
+    },
+    {
+      "surah": 24,
+      "verse": 52
+    },
+    {
+      "surah": 24,
+      "verse": 53
+    },
+    {
+      "surah": 24,
+      "verse": 54
+    },
+    {
+      "surah": 24,
+      "verse": 55
+    },
+    {
+      "surah": 24,
+      "verse": 56
+    },
+    {
+      "surah": 24,
+      "verse": 57
+    },
+    {
+      "surah": 24,
+      "verse": 58
+    },
+    {
+      "surah": 24,
+      "verse": 59
+    },
+    {
+      "surah": 24,
+      "verse": 60
+    },
+    {
+      "surah": 24,
+      "verse": 61
+    },
+    {
+      "surah": 24,
+      "verse": 62
+    },
+    {
+      "surah": 24,
+      "verse": 63
+    },
+    {
+      "surah": 24,
+      "verse": 64
+    },
+    {
+      "surah": 30,
+      "verse": 1
+    },
+    {
+      "surah": 30,
+      "verse": 5
+    },
+    {
+      "surah": 30,
+      "verse": 6
+    },
+    {
+      "surah": 30,
+      "verse": 9
+    },
+    {
+      "surah": 30,
+      "verse": 10
+    },
+    {
+      "surah": 30,
+      "verse": 11
+    },
+    {
+      "surah": 30,
+      "verse": 12
+    },
+    {
+      "surah": 30,
+      "verse": 13
+    },
+    {
+      "surah": 30,
+      "verse": 14
+    },
+    {
+      "surah": 30,
+      "verse": 15
+    },
+    {
+      "surah": 30,
+      "verse": 16
+    },
+    {
+      "surah": 30,
+      "verse": 17
+    },
+    {
+      "surah": 30,
+      "verse": 18
+    },
+    {
+      "surah": 30,
+      "verse": 19
+    },
+    {
+      "surah": 30,
+      "verse": 20
+    },
+    {
+      "surah": 30,
+      "verse": 21
+    },
+    {
+      "surah": 30,
+      "verse": 22
+    },
+    {
+      "surah": 30,
+      "verse": 23
+    },
+    {
+      "surah": 30,
+      "verse": 24
+    },
+    {
+      "surah": 30,
+      "verse": 25
+    },
+    {
+      "surah": 30,
+      "verse": 26
+    },
+    {
+      "surah": 30,
+      "verse": 27
+    },
+    {
+      "surah": 30,
+      "verse": 28
+    },
+    {
+      "surah": 30,
+      "verse": 29
+    },
+    {
+      "surah": 30,
+      "verse": 31
+    },
+    {
+      "surah": 30,
+      "verse": 32
+    },
+    {
+      "surah": 30,
+      "verse": 33
+    },
+    {
+      "surah": 30,
+      "verse": 34
+    },
+    {
+      "surah": 30,
+      "verse": 35
+    },
+    {
+      "surah": 30,
+      "verse": 36
+    },
+    {
+      "surah": 30,
+      "verse": 37
+    },
+    {
+      "surah": 30,
+      "verse": 38
+    },
+    {
+      "surah": 30,
+      "verse": 40
+    },
+    {
+      "surah": 30,
+      "verse": 41
+    },
+    {
+      "surah": 30,
+      "verse": 42
+    },
+    {
+      "surah": 30,
+      "verse": 43
+    },
+    {
+      "surah": 30,
+      "verse": 44
+    },
+    {
+      "surah": 30,
+      "verse": 45
+    },
+    {
+      "surah": 30,
+      "verse": 46
+    },
+    {
+      "surah": 30,
+      "verse": 47
+    },
+    {
+      "surah": 30,
+      "verse": 48
+    },
+    {
+      "surah": 30,
+      "verse": 49
+    },
+    {
+      "surah": 30,
+      "verse": 50
+    },
+    {
+      "surah": 30,
+      "verse": 51
+    },
+    {
+      "surah": 30,
+      "verse": 52
+    },
+    {
+      "surah": 30,
+      "verse": 53
+    },
+    {
+      "surah": 30,
+      "verse": 54
+    },
+    {
+      "surah": 30,
+      "verse": 55
+    },
+    {
+      "surah": 30,
+      "verse": 56
+    },
+    {
+      "surah": 30,
+      "verse": 57
+    },
+    {
+      "surah": 30,
+      "verse": 58
+    },
+    {
+      "surah": 30,
+      "verse": 59
+    },
+    {
+      "surah": 30,
+      "verse": 60
+    },
+    {
+      "surah": 33,
+      "verse": 1
+    },
+    {
+      "surah": 33,
+      "verse": 2
+    },
+    {
+      "surah": 33,
+      "verse": 3
+    },
+    {
+      "surah": 33,
+      "verse": 5
+    },
+    {
+      "surah": 33,
+      "verse": 6
+    },
+    {
+      "surah": 33,
+      "verse": 7
+    },
+    {
+      "surah": 33,
+      "verse": 8
+    },
+    {
+      "surah": 33,
+      "verse": 9
+    },
+    {
+      "surah": 33,
+      "verse": 10
+    },
+    {
+      "surah": 33,
+      "verse": 11
+    },
+    {
+      "surah": 33,
+      "verse": 12
+    },
+    {
+      "surah": 33,
+      "verse": 13
+    },
+    {
+      "surah": 33,
+      "verse": 14
+    },
+    {
+      "surah": 33,
+      "verse": 15
+    },
+    {
+      "surah": 33,
+      "verse": 16
+    },
+    {
+      "surah": 33,
+      "verse": 17
+    },
+    {
+      "surah": 33,
+      "verse": 18
+    },
+    {
+      "surah": 33,
+      "verse": 19
+    },
+    {
+      "surah": 33,
+      "verse": 20
+    },
+    {
+      "surah": 33,
+      "verse": 22
+    },
+    {
+      "surah": 33,
+      "verse": 23
+    },
+    {
+      "surah": 33,
+      "verse": 24
+    },
+    {
+      "surah": 33,
+      "verse": 25
+    },
+    {
+      "surah": 33,
+      "verse": 26
+    },
+    {
+      "surah": 33,
+      "verse": 27
+    },
+    {
+      "surah": 33,
+      "verse": 28
+    },
+    {
+      "surah": 33,
+      "verse": 29
+    },
+    {
+      "surah": 33,
+      "verse": 30
+    },
+    {
+      "surah": 33,
+      "verse": 31
+    },
+    {
+      "surah": 33,
+      "verse": 32
+    },
+    {
+      "surah": 33,
+      "verse": 33
+    },
+    {
+      "surah": 33,
+      "verse": 34
+    },
+    {
+      "surah": 33,
+      "verse": 35
+    },
+    {
+      "surah": 33,
+      "verse": 36
+    },
+    {
+      "surah": 33,
+      "verse": 37
+    },
+    {
+      "surah": 33,
+      "verse": 38
+    },
+    {
+      "surah": 33,
+      "verse": 39
+    },
+    {
+      "surah": 33,
+      "verse": 41
+    },
+    {
+      "surah": 33,
+      "verse": 42
+    },
+    {
+      "surah": 33,
+      "verse": 43
+    },
+    {
+      "surah": 33,
+      "verse": 44
+    },
+    {
+      "surah": 33,
+      "verse": 45
+    },
+    {
+      "surah": 33,
+      "verse": 46
+    },
+    {
+      "surah": 33,
+      "verse": 47
+    },
+    {
+      "surah": 33,
+      "verse": 48
+    },
+    {
+      "surah": 33,
+      "verse": 49
+    },
+    {
+      "surah": 33,
+      "verse": 50
+    },
+    {
+      "surah": 33,
+      "verse": 51
+    },
+    {
+      "surah": 33,
+      "verse": 52
+    },
+    {
+      "surah": 33,
+      "verse": 53
+    },
+    {
+      "surah": 33,
+      "verse": 54
+    },
+    {
+      "surah": 33,
+      "verse": 55
+    },
+    {
+      "surah": 33,
+      "verse": 57
+    },
+    {
+      "surah": 33,
+      "verse": 58
+    },
+    {
+      "surah": 33,
+      "verse": 59
+    },
+    {
+      "surah": 33,
+      "verse": 60
+    },
+    {
+      "surah": 33,
+      "verse": 61
+    },
+    {
+      "surah": 33,
+      "verse": 62
+    },
+    {
+      "surah": 33,
+      "verse": 63
+    },
+    {
+      "surah": 33,
+      "verse": 64
+    },
+    {
+      "surah": 33,
+      "verse": 65
+    },
+    {
+      "surah": 33,
+      "verse": 66
+    },
+    {
+      "surah": 33,
+      "verse": 67
+    },
+    {
+      "surah": 33,
+      "verse": 68
+    },
+    {
+      "surah": 33,
+      "verse": 69
+    },
+    {
+      "surah": 33,
+      "verse": 70
+    },
+    {
+      "surah": 33,
+      "verse": 71
+    },
+    {
+      "surah": 33,
+      "verse": 72
+    },
+    {
+      "surah": 33,
+      "verse": 73
+    },
+    {
+      "surah": 44,
+      "verse": 20
+    },
+    {
+      "surah": 47,
+      "verse": 1
+    },
+    {
+      "surah": 47,
+      "verse": 2
+    },
+    {
+      "surah": 47,
+      "verse": 3
+    },
+    {
+      "surah": 47,
+      "verse": 4
+    },
+    {
+      "surah": 47,
+      "verse": 5
+    },
+    {
+      "surah": 47,
+      "verse": 6
+    },
+    {
+      "surah": 47,
+      "verse": 7
+    },
+    {
+      "surah": 47,
+      "verse": 8
+    },
+    {
+      "surah": 47,
+      "verse": 9
+    },
+    {
+      "surah": 47,
+      "verse": 10
+    },
+    {
+      "surah": 47,
+      "verse": 11
+    },
+    {
+      "surah": 47,
+      "verse": 12
+    },
+    {
+      "surah": 47,
+      "verse": 13
+    },
+    {
+      "surah": 47,
+      "verse": 14
+    },
+    {
+      "surah": 47,
+      "verse": 15
+    },
+    {
+      "surah": 47,
+      "verse": 16
+    },
+    {
+      "surah": 47,
+      "verse": 17
+    },
+    {
+      "surah": 47,
+      "verse": 18
+    },
+    {
+      "surah": 47,
+      "verse": 19
+    },
+    {
+      "surah": 47,
+      "verse": 20
+    },
+    {
+      "surah": 47,
+      "verse": 21
+    },
+    {
+      "surah": 47,
+      "verse": 22
+    },
+    {
+      "surah": 47,
+      "verse": 23
+    },
+    {
+      "surah": 47,
+      "verse": 24
+    },
+    {
+      "surah": 47,
+      "verse": 25
+    },
+    {
+      "surah": 47,
+      "verse": 26
+    },
+    {
+      "surah": 47,
+      "verse": 27
+    },
+    {
+      "surah": 47,
+      "verse": 28
+    },
+    {
+      "surah": 47,
+      "verse": 29
+    },
+    {
+      "surah": 47,
+      "verse": 30
+    },
+    {
+      "surah": 47,
+      "verse": 31
+    },
+    {
+      "surah": 47,
+      "verse": 32
+    },
+    {
+      "surah": 47,
+      "verse": 33
+    },
+    {
+      "surah": 47,
+      "verse": 34
+    },
+    {
+      "surah": 47,
+      "verse": 35
+    },
+    {
+      "surah": 47,
+      "verse": 36
+    },
+    {
+      "surah": 47,
+      "verse": 37
+    },
+    {
+      "surah": 47,
+      "verse": 38
+    },
+    {
+      "surah": 48,
+      "verse": 1
+    },
+    {
+      "surah": 48,
+      "verse": 2
+    },
+    {
+      "surah": 48,
+      "verse": 3
+    },
+    {
+      "surah": 48,
+      "verse": 4
+    },
+    {
+      "surah": 48,
+      "verse": 5
+    },
+    {
+      "surah": 48,
+      "verse": 6
+    },
+    {
+      "surah": 48,
+      "verse": 7
+    },
+    {
+      "surah": 48,
+      "verse": 8
+    },
+    {
+      "surah": 48,
+      "verse": 9
+    },
+    {
+      "surah": 48,
+      "verse": 10
+    },
+    {
+      "surah": 48,
+      "verse": 11
+    },
+    {
+      "surah": 48,
+      "verse": 12
+    },
+    {
+      "surah": 48,
+      "verse": 13
+    },
+    {
+      "surah": 48,
+      "verse": 14
+    },
+    {
+      "surah": 48,
+      "verse": 15
+    },
+    {
+      "surah": 48,
+      "verse": 16
+    },
+    {
+      "surah": 48,
+      "verse": 17
+    },
+    {
+      "surah": 48,
+      "verse": 18
+    },
+    {
+      "surah": 48,
+      "verse": 19
+    },
+    {
+      "surah": 48,
+      "verse": 20
+    },
+    {
+      "surah": 48,
+      "verse": 21
+    },
+    {
+      "surah": 48,
+      "verse": 22
+    },
+    {
+      "surah": 48,
+      "verse": 23
+    },
+    {
+      "surah": 48,
+      "verse": 24
+    },
+    {
+      "surah": 48,
+      "verse": 25
+    },
+    {
+      "surah": 48,
+      "verse": 26
+    },
+    {
+      "surah": 48,
+      "verse": 27
+    },
+    {
+      "surah": 48,
+      "verse": 28
+    },
+    {
+      "surah": 49,
+      "verse": 1
+    },
+    {
+      "surah": 49,
+      "verse": 2
+    },
+    {
+      "surah": 49,
+      "verse": 3
+    },
+    {
+      "surah": 49,
+      "verse": 4
+    },
+    {
+      "surah": 49,
+      "verse": 5
+    },
+    {
+      "surah": 49,
+      "verse": 6
+    },
+    {
+      "surah": 49,
+      "verse": 7
+    },
+    {
+      "surah": 49,
+      "verse": 8
+    },
+    {
+      "surah": 49,
+      "verse": 9
+    },
+    {
+      "surah": 49,
+      "verse": 11
+    },
+    {
+      "surah": 49,
+      "verse": 12
+    },
+    {
+      "surah": 50,
+      "verse": 1
+    },
+    {
+      "surah": 50,
+      "verse": 2
+    },
+    {
+      "surah": 50,
+      "verse": 3
+    },
+    {
+      "surah": 50,
+      "verse": 4
+    },
+    {
+      "surah": 50,
+      "verse": 5
+    },
+    {
+      "surah": 50,
+      "verse": 6
+    },
+    {
+      "surah": 50,
+      "verse": 7
+    },
+    {
+      "surah": 50,
+      "verse": 8
+    },
+    {
+      "surah": 50,
+      "verse": 9
+    },
+    {
+      "surah": 50,
+      "verse": 10
+    },
+    {
+      "surah": 50,
+      "verse": 11
+    },
+    {
+      "surah": 50,
+      "verse": 12
+    },
+    {
+      "surah": 50,
+      "verse": 13
+    },
+    {
+      "surah": 50,
+      "verse": 14
+    },
+    {
+      "surah": 50,
+      "verse": 15
+    },
+    {
+      "surah": 50,
+      "verse": 16
+    },
+    {
+      "surah": 50,
+      "verse": 17
+    },
+    {
+      "surah": 50,
+      "verse": 18
+    },
+    {
+      "surah": 50,
+      "verse": 19
+    },
+    {
+      "surah": 50,
+      "verse": 20
+    },
+    {
+      "surah": 50,
+      "verse": 21
+    },
+    {
+      "surah": 50,
+      "verse": 22
+    },
+    {
+      "surah": 50,
+      "verse": 23
+    },
+    {
+      "surah": 50,
+      "verse": 24
+    },
+    {
+      "surah": 50,
+      "verse": 25
+    },
+    {
+      "surah": 50,
+      "verse": 26
+    },
+    {
+      "surah": 50,
+      "verse": 27
+    },
+    {
+      "surah": 50,
+      "verse": 28
+    },
+    {
+      "surah": 50,
+      "verse": 29
+    },
+    {
+      "surah": 50,
+      "verse": 30
+    },
+    {
+      "surah": 50,
+      "verse": 31
+    },
+    {
+      "surah": 50,
+      "verse": 32
+    },
+    {
+      "surah": 50,
+      "verse": 33
+    },
+    {
+      "surah": 50,
+      "verse": 34
+    },
+    {
+      "surah": 50,
+      "verse": 35
+    },
+    {
+      "surah": 50,
+      "verse": 36
+    },
+    {
+      "surah": 50,
+      "verse": 37
+    },
+    {
+      "surah": 50,
+      "verse": 38
+    },
+    {
+      "surah": 50,
+      "verse": 39
+    },
+    {
+      "surah": 50,
+      "verse": 40
+    },
+    {
+      "surah": 50,
+      "verse": 41
+    },
+    {
+      "surah": 50,
+      "verse": 42
+    },
+    {
+      "surah": 50,
+      "verse": 43
+    },
+    {
+      "surah": 50,
+      "verse": 44
+    },
+    {
+      "surah": 50,
+      "verse": 45
+    },
+    {
+      "surah": 51,
+      "verse": 1
+    },
+    {
+      "surah": 51,
+      "verse": 2
+    },
+    {
+      "surah": 51,
+      "verse": 3
+    },
+    {
+      "surah": 51,
+      "verse": 4
+    },
+    {
+      "surah": 51,
+      "verse": 5
+    },
+    {
+      "surah": 51,
+      "verse": 6
+    },
+    {
+      "surah": 51,
+      "verse": 7
+    },
+    {
+      "surah": 51,
+      "verse": 8
+    },
+    {
+      "surah": 51,
+      "verse": 9
+    },
+    {
+      "surah": 51,
+      "verse": 10
+    },
+    {
+      "surah": 51,
+      "verse": 11
+    },
+    {
+      "surah": 51,
+      "verse": 12
+    },
+    {
+      "surah": 51,
+      "verse": 13
+    },
+    {
+      "surah": 51,
+      "verse": 14
+    },
+    {
+      "surah": 51,
+      "verse": 15
+    },
+    {
+      "surah": 51,
+      "verse": 16
+    },
+    {
+      "surah": 51,
+      "verse": 17
+    },
+    {
+      "surah": 51,
+      "verse": 18
+    },
+    {
+      "surah": 51,
+      "verse": 19
+    },
+    {
+      "surah": 51,
+      "verse": 20
+    },
+    {
+      "surah": 51,
+      "verse": 21
+    },
+    {
+      "surah": 51,
+      "verse": 22
+    },
+    {
+      "surah": 51,
+      "verse": 23
+    },
+    {
+      "surah": 51,
+      "verse": 24
+    },
+    {
+      "surah": 51,
+      "verse": 25
+    },
+    {
+      "surah": 51,
+      "verse": 26
+    },
+    {
+      "surah": 51,
+      "verse": 27
+    },
+    {
+      "surah": 51,
+      "verse": 28
+    },
+    {
+      "surah": 51,
+      "verse": 29
+    },
+    {
+      "surah": 51,
+      "verse": 30
+    },
+    {
+      "surah": 51,
+      "verse": 31
+    },
+    {
+      "surah": 51,
+      "verse": 32
+    },
+    {
+      "surah": 51,
+      "verse": 33
+    },
+    {
+      "surah": 51,
+      "verse": 34
+    },
+    {
+      "surah": 51,
+      "verse": 35
+    },
+    {
+      "surah": 51,
+      "verse": 36
+    },
+    {
+      "surah": 51,
+      "verse": 37
+    },
+    {
+      "surah": 51,
+      "verse": 38
+    },
+    {
+      "surah": 51,
+      "verse": 39
+    },
+    {
+      "surah": 51,
+      "verse": 40
+    },
+    {
+      "surah": 51,
+      "verse": 41
+    },
+    {
+      "surah": 51,
+      "verse": 42
+    },
+    {
+      "surah": 51,
+      "verse": 43
+    },
+    {
+      "surah": 51,
+      "verse": 44
+    },
+    {
+      "surah": 51,
+      "verse": 45
+    },
+    {
+      "surah": 51,
+      "verse": 46
+    },
+    {
+      "surah": 51,
+      "verse": 47
+    },
+    {
+      "surah": 51,
+      "verse": 48
+    },
+    {
+      "surah": 51,
+      "verse": 49
+    },
+    {
+      "surah": 51,
+      "verse": 50
+    },
+    {
+      "surah": 51,
+      "verse": 51
+    },
+    {
+      "surah": 51,
+      "verse": 52
+    },
+    {
+      "surah": 51,
+      "verse": 53
+    },
+    {
+      "surah": 51,
+      "verse": 54
+    },
+    {
+      "surah": 51,
+      "verse": 55
+    },
+    {
+      "surah": 51,
+      "verse": 57
+    },
+    {
+      "surah": 51,
+      "verse": 58
+    },
+    {
+      "surah": 51,
+      "verse": 59
+    },
+    {
+      "surah": 51,
+      "verse": 60
+    },
+    {
+      "surah": 52,
+      "verse": 1
+    },
+    {
+      "surah": 52,
+      "verse": 2
+    },
+    {
+      "surah": 52,
+      "verse": 3
+    },
+    {
+      "surah": 52,
+      "verse": 4
+    },
+    {
+      "surah": 52,
+      "verse": 5
+    },
+    {
+      "surah": 52,
+      "verse": 6
+    },
+    {
+      "surah": 52,
+      "verse": 7
+    },
+    {
+      "surah": 52,
+      "verse": 8
+    },
+    {
+      "surah": 52,
+      "verse": 9
+    },
+    {
+      "surah": 52,
+      "verse": 10
+    },
+    {
+      "surah": 52,
+      "verse": 11
+    },
+    {
+      "surah": 52,
+      "verse": 12
+    },
+    {
+      "surah": 52,
+      "verse": 13
+    },
+    {
+      "surah": 52,
+      "verse": 14
+    },
+    {
+      "surah": 52,
+      "verse": 15
+    },
+    {
+      "surah": 52,
+      "verse": 16
+    },
+    {
+      "surah": 52,
+      "verse": 17
+    },
+    {
+      "surah": 52,
+      "verse": 18
+    },
+    {
+      "surah": 52,
+      "verse": 19
+    },
+    {
+      "surah": 52,
+      "verse": 20
+    },
+    {
+      "surah": 52,
+      "verse": 21
+    },
+    {
+      "surah": 52,
+      "verse": 22
+    },
+    {
+      "surah": 52,
+      "verse": 23
+    },
+    {
+      "surah": 52,
+      "verse": 24
+    },
+    {
+      "surah": 52,
+      "verse": 25
+    },
+    {
+      "surah": 52,
+      "verse": 26
+    },
+    {
+      "surah": 52,
+      "verse": 27
+    },
+    {
+      "surah": 52,
+      "verse": 28
+    },
+    {
+      "surah": 52,
+      "verse": 29
+    },
+    {
+      "surah": 52,
+      "verse": 30
+    },
+    {
+      "surah": 52,
+      "verse": 31
+    },
+    {
+      "surah": 52,
+      "verse": 32
+    },
+    {
+      "surah": 52,
+      "verse": 33
+    },
+    {
+      "surah": 52,
+      "verse": 34
+    },
+    {
+      "surah": 52,
+      "verse": 35
+    },
+    {
+      "surah": 52,
+      "verse": 36
+    },
+    {
+      "surah": 52,
+      "verse": 37
+    },
+    {
+      "surah": 52,
+      "verse": 38
+    },
+    {
+      "surah": 52,
+      "verse": 39
+    },
+    {
+      "surah": 52,
+      "verse": 40
+    },
+    {
+      "surah": 52,
+      "verse": 41
+    },
+    {
+      "surah": 52,
+      "verse": 42
+    },
+    {
+      "surah": 52,
+      "verse": 43
+    },
+    {
+      "surah": 52,
+      "verse": 44
+    },
+    {
+      "surah": 52,
+      "verse": 45
+    },
+    {
+      "surah": 52,
+      "verse": 46
+    },
+    {
+      "surah": 52,
+      "verse": 47
+    },
+    {
+      "surah": 52,
+      "verse": 48
+    },
+    {
+      "surah": 52,
+      "verse": 49
+    },
+    {
+      "surah": 53,
+      "verse": 1
+    },
+    {
+      "surah": 53,
+      "verse": 2
+    },
+    {
+      "surah": 53,
+      "verse": 11
+    },
+    {
+      "surah": 53,
+      "verse": 12
+    },
+    {
+      "surah": 53,
+      "verse": 13
+    },
+    {
+      "surah": 53,
+      "verse": 14
+    },
+    {
+      "surah": 53,
+      "verse": 15
+    },
+    {
+      "surah": 53,
+      "verse": 16
+    },
+    {
+      "surah": 53,
+      "verse": 17
+    },
+    {
+      "surah": 53,
+      "verse": 18
+    },
+    {
+      "surah": 53,
+      "verse": 19
+    },
+    {
+      "surah": 53,
+      "verse": 20
+    },
+    {
+      "surah": 53,
+      "verse": 21
+    },
+    {
+      "surah": 53,
+      "verse": 22
+    },
+    {
+      "surah": 53,
+      "verse": 23
+    },
+    {
+      "surah": 53,
+      "verse": 24
+    },
+    {
+      "surah": 53,
+      "verse": 25
+    },
+    {
+      "surah": 53,
+      "verse": 26
+    },
+    {
+      "surah": 53,
+      "verse": 27
+    },
+    {
+      "surah": 53,
+      "verse": 28
+    },
+    {
+      "surah": 53,
+      "verse": 29
+    },
+    {
+      "surah": 53,
+      "verse": 30
+    },
+    {
+      "surah": 53,
+      "verse": 31
+    },
+    {
+      "surah": 53,
+      "verse": 32
+    },
+    {
+      "surah": 53,
+      "verse": 33
+    },
+    {
+      "surah": 53,
+      "verse": 34
+    },
+    {
+      "surah": 53,
+      "verse": 35
+    },
+    {
+      "surah": 53,
+      "verse": 36
+    },
+    {
+      "surah": 53,
+      "verse": 37
+    },
+    {
+      "surah": 53,
+      "verse": 38
+    },
+    {
+      "surah": 53,
+      "verse": 49
+    },
+    {
+      "surah": 53,
+      "verse": 50
+    },
+    {
+      "surah": 53,
+      "verse": 51
+    },
+    {
+      "surah": 53,
+      "verse": 52
+    },
+    {
+      "surah": 53,
+      "verse": 53
+    },
+    {
+      "surah": 53,
+      "verse": 54
+    },
+    {
+      "surah": 53,
+      "verse": 55
+    },
+    {
+      "surah": 53,
+      "verse": 56
+    },
+    {
+      "surah": 53,
+      "verse": 57
+    },
+    {
+      "surah": 53,
+      "verse": 58
+    },
+    {
+      "surah": 53,
+      "verse": 59
+    },
+    {
+      "surah": 53,
+      "verse": 60
+    },
+    {
+      "surah": 53,
+      "verse": 61
+    },
+    {
+      "surah": 53,
+      "verse": 62
+    },
+    {
+      "surah": 54,
+      "verse": 2
+    },
+    {
+      "surah": 54,
+      "verse": 3
+    },
+    {
+      "surah": 54,
+      "verse": 4
+    },
+    {
+      "surah": 54,
+      "verse": 5
+    },
+    {
+      "surah": 54,
+      "verse": 6
+    },
+    {
+      "surah": 54,
+      "verse": 7
+    },
+    {
+      "surah": 54,
+      "verse": 8
+    },
+    {
+      "surah": 54,
+      "verse": 9
+    },
+    {
+      "surah": 54,
+      "verse": 10
+    },
+    {
+      "surah": 54,
+      "verse": 11
+    },
+    {
+      "surah": 54,
+      "verse": 12
+    },
+    {
+      "surah": 54,
+      "verse": 13
+    },
+    {
+      "surah": 54,
+      "verse": 14
+    },
+    {
+      "surah": 54,
+      "verse": 15
+    },
+    {
+      "surah": 54,
+      "verse": 16
+    },
+    {
+      "surah": 54,
+      "verse": 17
+    },
+    {
+      "surah": 54,
+      "verse": 18
+    },
+    {
+      "surah": 54,
+      "verse": 19
+    },
+    {
+      "surah": 54,
+      "verse": 20
+    },
+    {
+      "surah": 54,
+      "verse": 21
+    },
+    {
+      "surah": 54,
+      "verse": 22
+    },
+    {
+      "surah": 54,
+      "verse": 23
+    },
+    {
+      "surah": 54,
+      "verse": 24
+    },
+    {
+      "surah": 54,
+      "verse": 25
+    },
+    {
+      "surah": 54,
+      "verse": 26
+    },
+    {
+      "surah": 54,
+      "verse": 27
+    },
+    {
+      "surah": 54,
+      "verse": 28
+    },
+    {
+      "surah": 54,
+      "verse": 29
+    },
+    {
+      "surah": 54,
+      "verse": 30
+    },
+    {
+      "surah": 54,
+      "verse": 31
+    },
+    {
+      "surah": 54,
+      "verse": 32
+    },
+    {
+      "surah": 54,
+      "verse": 33
+    },
+    {
+      "surah": 54,
+      "verse": 34
+    },
+    {
+      "surah": 54,
+      "verse": 35
+    },
+    {
+      "surah": 54,
+      "verse": 36
+    },
+    {
+      "surah": 54,
+      "verse": 37
+    },
+    {
+      "surah": 54,
+      "verse": 38
+    },
+    {
+      "surah": 54,
+      "verse": 39
+    },
+    {
+      "surah": 54,
+      "verse": 40
+    },
+    {
+      "surah": 54,
+      "verse": 41
+    },
+    {
+      "surah": 54,
+      "verse": 42
+    },
+    {
+      "surah": 54,
+      "verse": 43
+    },
+    {
+      "surah": 54,
+      "verse": 44
+    },
+    {
+      "surah": 54,
+      "verse": 45
+    },
+    {
+      "surah": 54,
+      "verse": 46
+    },
+    {
+      "surah": 54,
+      "verse": 47
+    },
+    {
+      "surah": 54,
+      "verse": 48
+    },
+    {
+      "surah": 54,
+      "verse": 49
+    },
+    {
+      "surah": 54,
+      "verse": 50
+    },
+    {
+      "surah": 54,
+      "verse": 51
+    },
+    {
+      "surah": 54,
+      "verse": 52
+    },
+    {
+      "surah": 54,
+      "verse": 53
+    },
+    {
+      "surah": 54,
+      "verse": 54
+    },
+    {
+      "surah": 54,
+      "verse": 55
+    },
+    {
+      "surah": 55,
+      "verse": 29
+    },
+    {
+      "surah": 55,
+      "verse": 31
+    },
+    {
+      "surah": 55,
+      "verse": 32
+    },
+    {
+      "surah": 55,
+      "verse": 33
+    },
+    {
+      "surah": 55,
+      "verse": 34
+    },
+    {
+      "surah": 55,
+      "verse": 35
+    },
+    {
+      "surah": 55,
+      "verse": 36
+    },
+    {
+      "surah": 55,
+      "verse": 37
+    },
+    {
+      "surah": 55,
+      "verse": 38
+    },
+    {
+      "surah": 55,
+      "verse": 39
+    },
+    {
+      "surah": 55,
+      "verse": 40
+    },
+    {
+      "surah": 55,
+      "verse": 41
+    },
+    {
+      "surah": 55,
+      "verse": 42
+    },
+    {
+      "surah": 55,
+      "verse": 43
+    },
+    {
+      "surah": 55,
+      "verse": 44
+    },
+    {
+      "surah": 55,
+      "verse": 45
+    },
+    {
+      "surah": 55,
+      "verse": 46
+    },
+    {
+      "surah": 55,
+      "verse": 47
+    },
+    {
+      "surah": 55,
+      "verse": 48
+    },
+    {
+      "surah": 55,
+      "verse": 49
+    },
+    {
+      "surah": 55,
+      "verse": 50
+    },
+    {
+      "surah": 55,
+      "verse": 51
+    },
+    {
+      "surah": 55,
+      "verse": 52
+    },
+    {
+      "surah": 55,
+      "verse": 53
+    },
+    {
+      "surah": 55,
+      "verse": 54
+    },
+    {
+      "surah": 55,
+      "verse": 55
+    },
+    {
+      "surah": 55,
+      "verse": 56
+    },
+    {
+      "surah": 55,
+      "verse": 57
+    },
+    {
+      "surah": 55,
+      "verse": 58
+    },
+    {
+      "surah": 55,
+      "verse": 59
+    },
+    {
+      "surah": 55,
+      "verse": 60
+    },
+    {
+      "surah": 55,
+      "verse": 61
+    },
+    {
+      "surah": 55,
+      "verse": 62
+    },
+    {
+      "surah": 55,
+      "verse": 63
+    },
+    {
+      "surah": 55,
+      "verse": 64
+    },
+    {
+      "surah": 55,
+      "verse": 65
+    },
+    {
+      "surah": 55,
+      "verse": 66
+    },
+    {
+      "surah": 55,
+      "verse": 67
+    },
+    {
+      "surah": 55,
+      "verse": 68
+    },
+    {
+      "surah": 55,
+      "verse": 69
+    },
+    {
+      "surah": 55,
+      "verse": 70
+    },
+    {
+      "surah": 55,
+      "verse": 71
+    },
+    {
+      "surah": 55,
+      "verse": 72
+    },
+    {
+      "surah": 55,
+      "verse": 73
+    },
+    {
+      "surah": 55,
+      "verse": 74
+    },
+    {
+      "surah": 55,
+      "verse": 75
+    },
+    {
+      "surah": 55,
+      "verse": 76
+    },
+    {
+      "surah": 55,
+      "verse": 77
+    },
+    {
+      "surah": 55,
+      "verse": 78
+    },
+    {
+      "surah": 56,
+      "verse": 1
+    },
+    {
+      "surah": 56,
+      "verse": 2
+    },
+    {
+      "surah": 56,
+      "verse": 3
+    },
+    {
+      "surah": 56,
+      "verse": 4
+    },
+    {
+      "surah": 56,
+      "verse": 5
+    },
+    {
+      "surah": 56,
+      "verse": 6
+    },
+    {
+      "surah": 56,
+      "verse": 28
+    },
+    {
+      "surah": 56,
+      "verse": 29
+    },
+    {
+      "surah": 56,
+      "verse": 30
+    },
+    {
+      "surah": 56,
+      "verse": 31
+    },
+    {
+      "surah": 56,
+      "verse": 32
+    },
+    {
+      "surah": 56,
+      "verse": 33
+    },
+    {
+      "surah": 56,
+      "verse": 34
+    },
+    {
+      "surah": 56,
+      "verse": 35
+    },
+    {
+      "surah": 56,
+      "verse": 36
+    },
+    {
+      "surah": 56,
+      "verse": 37
+    },
+    {
+      "surah": 56,
+      "verse": 42
+    },
+    {
+      "surah": 56,
+      "verse": 43
+    },
+    {
+      "surah": 56,
+      "verse": 44
+    },
+    {
+      "surah": 56,
+      "verse": 45
+    },
+    {
+      "surah": 56,
+      "verse": 46
+    },
+    {
+      "surah": 56,
+      "verse": 47
+    },
+    {
+      "surah": 56,
+      "verse": 48
+    },
+    {
+      "surah": 56,
+      "verse": 49
+    },
+    {
+      "surah": 56,
+      "verse": 50
+    },
+    {
+      "surah": 56,
+      "verse": 52
+    },
+    {
+      "surah": 56,
+      "verse": 53
+    },
+    {
+      "surah": 56,
+      "verse": 54
+    },
+    {
+      "surah": 56,
+      "verse": 55
+    },
+    {
+      "surah": 56,
+      "verse": 56
+    },
+    {
+      "surah": 56,
+      "verse": 57
+    },
+    {
+      "surah": 56,
+      "verse": 58
+    },
+    {
+      "surah": 56,
+      "verse": 59
+    },
+    {
+      "surah": 56,
+      "verse": 60
+    },
+    {
+      "surah": 56,
+      "verse": 61
+    },
+    {
+      "surah": 56,
+      "verse": 65
+    },
+    {
+      "surah": 56,
+      "verse": 66
+    },
+    {
+      "surah": 56,
+      "verse": 67
+    },
+    {
+      "surah": 56,
+      "verse": 70
+    },
+    {
+      "surah": 56,
+      "verse": 75
+    },
+    {
+      "surah": 56,
+      "verse": 76
+    },
+    {
+      "surah": 56,
+      "verse": 77
+    },
+    {
+      "surah": 56,
+      "verse": 78
+    },
+    {
+      "surah": 56,
+      "verse": 79
+    },
+    {
+      "surah": 56,
+      "verse": 80
+    },
+    {
+      "surah": 56,
+      "verse": 81
+    },
+    {
+      "surah": 56,
+      "verse": 82
+    },
+    {
+      "surah": 56,
+      "verse": 83
+    },
+    {
+      "surah": 56,
+      "verse": 84
+    },
+    {
+      "surah": 56,
+      "verse": 85
+    },
+    {
+      "surah": 56,
+      "verse": 86
+    },
+    {
+      "surah": 56,
+      "verse": 87
+    },
+    {
+      "surah": 56,
+      "verse": 88
+    },
+    {
+      "surah": 56,
+      "verse": 89
+    },
+    {
+      "surah": 56,
+      "verse": 90
+    },
+    {
+      "surah": 56,
+      "verse": 91
+    },
+    {
+      "surah": 56,
+      "verse": 92
+    },
+    {
+      "surah": 56,
+      "verse": 93
+    },
+    {
+      "surah": 56,
+      "verse": 94
+    },
+    {
+      "surah": 56,
+      "verse": 95
+    },
+    {
+      "surah": 56,
+      "verse": 96
+    },
+    {
+      "surah": 57,
+      "verse": 1
+    },
+    {
+      "surah": 57,
+      "verse": 2
+    },
+    {
+      "surah": 57,
+      "verse": 3
+    },
+    {
+      "surah": 57,
+      "verse": 4
+    },
+    {
+      "surah": 57,
+      "verse": 5
+    },
+    {
+      "surah": 57,
+      "verse": 6
+    },
+    {
+      "surah": 57,
+      "verse": 7
+    },
+    {
+      "surah": 57,
+      "verse": 8
+    },
+    {
+      "surah": 57,
+      "verse": 9
+    },
+    {
+      "surah": 57,
+      "verse": 10
+    },
+    {
+      "surah": 57,
+      "verse": 11
+    },
+    {
+      "surah": 57,
+      "verse": 12
+    },
+    {
+      "surah": 57,
+      "verse": 13
+    },
+    {
+      "surah": 57,
+      "verse": 14
+    },
+    {
+      "surah": 57,
+      "verse": 15
+    },
+    {
+      "surah": 57,
+      "verse": 16
+    },
+    {
+      "surah": 57,
+      "verse": 17
+    },
+    {
+      "surah": 57,
+      "verse": 18
+    },
+    {
+      "surah": 57,
+      "verse": 19
+    },
+    {
+      "surah": 57,
+      "verse": 20
+    },
+    {
+      "surah": 57,
+      "verse": 21
+    },
+    {
+      "surah": 57,
+      "verse": 22
+    },
+    {
+      "surah": 57,
+      "verse": 23
+    },
+    {
+      "surah": 57,
+      "verse": 24
+    },
+    {
+      "surah": 57,
+      "verse": 25
+    },
+    {
+      "surah": 57,
+      "verse": 26
+    },
+    {
+      "surah": 57,
+      "verse": 27
+    },
+    {
+      "surah": 57,
+      "verse": 28
+    },
+    {
+      "surah": 57,
+      "verse": 29
+    },
+    {
+      "surah": 58,
+      "verse": 1
+    },
+    {
+      "surah": 58,
+      "verse": 2
+    },
+    {
+      "surah": 58,
+      "verse": 3
+    },
+    {
+      "surah": 58,
+      "verse": 4
+    },
+    {
+      "surah": 58,
+      "verse": 5
+    },
+    {
+      "surah": 58,
+      "verse": 6
+    },
+    {
+      "surah": 58,
+      "verse": 7
+    },
+    {
+      "surah": 58,
+      "verse": 8
+    },
+    {
+      "surah": 58,
+      "verse": 9
+    },
+    {
+      "surah": 58,
+      "verse": 10
+    },
+    {
+      "surah": 58,
+      "verse": 11
+    },
+    {
+      "surah": 58,
+      "verse": 12
+    },
+    {
+      "surah": 58,
+      "verse": 13
+    },
+    {
+      "surah": 58,
+      "verse": 14
+    },
+    {
+      "surah": 58,
+      "verse": 15
+    },
+    {
+      "surah": 58,
+      "verse": 16
+    },
+    {
+      "surah": 58,
+      "verse": 17
+    },
+    {
+      "surah": 58,
+      "verse": 18
+    },
+    {
+      "surah": 58,
+      "verse": 19
+    },
+    {
+      "surah": 58,
+      "verse": 20
+    },
+    {
+      "surah": 58,
+      "verse": 21
+    },
+    {
+      "surah": 58,
+      "verse": 22
+    },
+    {
+      "surah": 59,
+      "verse": 1
+    },
+    {
+      "surah": 59,
+      "verse": 2
+    },
+    {
+      "surah": 59,
+      "verse": 3
+    },
+    {
+      "surah": 59,
+      "verse": 4
+    },
+    {
+      "surah": 59,
+      "verse": 5
+    },
+    {
+      "surah": 59,
+      "verse": 6
+    },
+    {
+      "surah": 59,
+      "verse": 11
+    },
+    {
+      "surah": 59,
+      "verse": 12
+    },
+    {
+      "surah": 59,
+      "verse": 13
+    },
+    {
+      "surah": 59,
+      "verse": 14
+    },
+    {
+      "surah": 59,
+      "verse": 15
+    },
+    {
+      "surah": 59,
+      "verse": 16
+    },
+    {
+      "surah": 59,
+      "verse": 17
+    },
+    {
+      "surah": 59,
+      "verse": 18
+    },
+    {
+      "surah": 59,
+      "verse": 19
+    },
+    {
+      "surah": 59,
+      "verse": 20
+    },
+    {
+      "surah": 59,
+      "verse": 21
+    },
+    {
+      "surah": 59,
+      "verse": 22
+    },
+    {
+      "surah": 59,
+      "verse": 23
+    },
+    {
+      "surah": 59,
+      "verse": 24
+    },
+    {
+      "surah": 60,
+      "verse": 1
+    },
+    {
+      "surah": 60,
+      "verse": 2
+    },
+    {
+      "surah": 60,
+      "verse": 3
+    },
+    {
+      "surah": 60,
+      "verse": 4
+    },
+    {
+      "surah": 60,
+      "verse": 5
+    },
+    {
+      "surah": 60,
+      "verse": 6
+    },
+    {
+      "surah": 60,
+      "verse": 7
+    },
+    {
+      "surah": 60,
+      "verse": 8
+    },
+    {
+      "surah": 60,
+      "verse": 9
+    },
+    {
+      "surah": 60,
+      "verse": 10
+    },
+    {
+      "surah": 60,
+      "verse": 11
+    },
+    {
+      "surah": 60,
+      "verse": 12
+    },
+    {
+      "surah": 60,
+      "verse": 13
+    },
+    {
+      "surah": 61,
+      "verse": 1
+    },
+    {
+      "surah": 61,
+      "verse": 2
+    },
+    {
+      "surah": 61,
+      "verse": 3
+    },
+    {
+      "surah": 61,
+      "verse": 5
+    },
+    {
+      "surah": 61,
+      "verse": 6
+    },
+    {
+      "surah": 61,
+      "verse": 7
+    },
+    {
+      "surah": 61,
+      "verse": 8
+    },
+    {
+      "surah": 61,
+      "verse": 9
+    },
+    {
+      "surah": 61,
+      "verse": 10
+    },
+    {
+      "surah": 61,
+      "verse": 11
+    },
+    {
+      "surah": 61,
+      "verse": 12
+    },
+    {
+      "surah": 61,
+      "verse": 13
+    },
+    {
+      "surah": 61,
+      "verse": 14
+    },
+    {
+      "surah": 62,
+      "verse": 1
+    },
+    {
+      "surah": 62,
+      "verse": 2
+    },
+    {
+      "surah": 62,
+      "verse": 3
+    },
+    {
+      "surah": 62,
+      "verse": 4
+    },
+    {
+      "surah": 62,
+      "verse": 5
+    },
+    {
+      "surah": 62,
+      "verse": 6
+    },
+    {
+      "surah": 62,
+      "verse": 7
+    },
+    {
+      "surah": 62,
+      "verse": 8
+    },
+    {
+      "surah": 62,
+      "verse": 11
+    },
+    {
+      "surah": 63,
+      "verse": 1
+    },
+    {
+      "surah": 63,
+      "verse": 2
+    },
+    {
+      "surah": 63,
+      "verse": 3
+    },
+    {
+      "surah": 63,
+      "verse": 4
+    },
+    {
+      "surah": 63,
+      "verse": 5
+    },
+    {
+      "surah": 63,
+      "verse": 6
+    },
+    {
+      "surah": 63,
+      "verse": 7
+    },
+    {
+      "surah": 63,
+      "verse": 8
+    },
+    {
+      "surah": 63,
+      "verse": 9
+    },
+    {
+      "surah": 63,
+      "verse": 10
+    },
+    {
+      "surah": 63,
+      "verse": 11
+    },
+    {
+      "surah": 64,
+      "verse": 1
+    },
+    {
+      "surah": 64,
+      "verse": 2
+    },
+    {
+      "surah": 64,
+      "verse": 3
+    },
+    {
+      "surah": 64,
+      "verse": 4
+    },
+    {
+      "surah": 64,
+      "verse": 5
+    },
+    {
+      "surah": 64,
+      "verse": 6
+    },
+    {
+      "surah": 64,
+      "verse": 7
+    },
+    {
+      "surah": 64,
+      "verse": 8
+    },
+    {
+      "surah": 64,
+      "verse": 9
+    },
+    {
+      "surah": 64,
+      "verse": 10
+    },
+    {
+      "surah": 64,
+      "verse": 11
+    },
+    {
+      "surah": 64,
+      "verse": 12
+    },
+    {
+      "surah": 64,
+      "verse": 13
+    },
+    {
+      "surah": 64,
+      "verse": 14
+    },
+    {
+      "surah": 64,
+      "verse": 15
+    },
+    {
+      "surah": 64,
+      "verse": 17
+    },
+    {
+      "surah": 64,
+      "verse": 18
+    },
+    {
+      "surah": 65,
+      "verse": 1
+    },
+    {
+      "surah": 65,
+      "verse": 2
+    },
+    {
+      "surah": 65,
+      "verse": 3
+    },
+    {
+      "surah": 65,
+      "verse": 4
+    },
+    {
+      "surah": 65,
+      "verse": 5
+    },
+    {
+      "surah": 65,
+      "verse": 6
+    },
+    {
+      "surah": 65,
+      "verse": 7
+    },
+    {
+      "surah": 65,
+      "verse": 8
+    },
+    {
+      "surah": 65,
+      "verse": 9
+    },
+    {
+      "surah": 65,
+      "verse": 10
+    },
+    {
+      "surah": 65,
+      "verse": 11
+    },
+    {
+      "surah": 65,
+      "verse": 12
+    },
+    {
+      "surah": 66,
+      "verse": 1
+    },
+    {
+      "surah": 66,
+      "verse": 2
+    },
+    {
+      "surah": 66,
+      "verse": 3
+    },
+    {
+      "surah": 66,
+      "verse": 4
+    },
+    {
+      "surah": 66,
+      "verse": 5
+    },
+    {
+      "surah": 66,
+      "verse": 6
+    },
+    {
+      "surah": 66,
+      "verse": 7
+    },
+    {
+      "surah": 66,
+      "verse": 8
+    },
+    {
+      "surah": 66,
+      "verse": 9
+    },
+    {
+      "surah": 66,
+      "verse": 10
+    },
+    {
+      "surah": 66,
+      "verse": 11
+    },
+    {
+      "surah": 66,
+      "verse": 12
+    }
+  ],
+  "openIssues": [
+    "Pelengkapan 1.831 referensi terjemahan kosong oleh Kan/keluarga; tidak diisi terjemahan umum/AI.",
+    "Catatan kaki hilang 7:135 -> ID 463; Al-A'raf ditahan dari beta.",
+    "Dua entri catatan kaki kosong di korpus beta (grup 220 nomor 110 pada 3:66; grup 260 nomor 176 pada 3:142) dipertahankan dan ditandai belum tersedia.",
+    "Empat grup catatan kaki memiliki nomor duplikat di sumber legacy (grup 636 nomor 94, grup 815 nomor 26, grup 1071 nomor 36, grup 1681 nomor 14a); urutan legacy dipertahankan dan perlu peninjauan keluarga.",
+    "Teks Arab legacy belum dicocokkan dengan mushaf standar Indonesia; edisi/sumber digital persis belum dicatat.",
+    "Seluruh korpus beta berstatus belum terverifikasi sampai peninjauan Kan/keluarga selesai."
+  ],
+  "outputBytes": {
+    "manifest": 31427,
+    "surahFilesTotal": 3689504,
+    "searchIndex": 1988856,
+    "footnotesIndex": 600940
+  }
+}
