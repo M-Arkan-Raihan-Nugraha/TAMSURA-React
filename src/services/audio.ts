@@ -1,8 +1,5 @@
-import { plainTranslation } from "@/data/verses";
-import type { Verse } from "@/types/quran";
-
 /**
- * Fase 4 — satu pengelola audio sebagai sumber kebenaran status.
+ * Pengelola audio murottal per surah (streaming & unduhan offline).
  *
  * Murottal per surah di-streaming dari CDN AlQuran Cloud / Islamic Network
  * (qari Mishary Rashid Alafasy, edisi `ar.alafasy`, 128 kbps — satu-satunya
@@ -13,9 +10,6 @@ import type { Verse } from "@/types/quran";
  * CDN tidak mengirim header CORS, jadi unduhan memakai mode `no-cors`
  * (respons opaque) dan ukuran pasti tidak dapat dibaca dari header. Ukuran
  * ditampilkan sebagai perkiraan dari durasi × bitrate.
- *
- * TTS memakai Web Speech API (`id-ID`). Memulai murottal menghentikan TTS
- * dan sebaliknya; keduanya tidak pernah berbunyi bersamaan.
  */
 
 export const QARI_NAME = "Mishary Rashid Alafasy";
@@ -25,11 +19,9 @@ export const AUDIO_CACHE_NAME = "tamsura-audio-v1";
 export const AUDIO_PROVIDER_NAME = "AlQuran Cloud / Islamic Network";
 
 const POSITION_KEY = "tamsura-audio-positions-v1";
-const RATE_KEY = "tamsura-tts-rate-v1";
 const SIZE_KEY = "tamsura-audio-sizes-v1";
 /** Kunci sebelum penggantian nama TAMSR -> TAMSURA (14 Desember 2026). */
 const LEGACY_POSITION_KEY = "tamsr-audio-positions-v1";
-const LEGACY_RATE_KEY = "tamsr-tts-rate-v1";
 const LEGACY_SIZE_KEY = "tamsr-audio-sizes-v1";
 export const LEGACY_AUDIO_CACHE_NAME = "tamsr-audio-v1";
 
@@ -37,29 +29,20 @@ export function murottalUrl(surah: number): string {
   return `https://cdn.islamic.network/quran/audio-surah/${AUDIO_BITRATE_KBPS}/${AUDIO_EDITION}/${surah}.mp3`;
 }
 
-export type AudioKind = "murottal" | "tts";
+export type AudioKind = "murottal";
 export type AudioStatus = "idle" | "loading" | "playing" | "paused" | "ended" | "error";
-export type TtsRate = "pelan" | "normal";
-
-export const TTS_RATES: Record<TtsRate, number> = { pelan: 0.8, normal: 1 };
 
 export interface AudioState {
   status: AudioStatus;
   kind: AudioKind | null;
   surah: number | null;
   surahName: string | null;
-  /** Ayat yang sedang dibacakan TTS. */
-  verse: number | null;
   /** Posisi murottal (detik). */
   currentTime: number;
   /** Durasi murottal (detik); 0 bila belum diketahui. */
   duration: number;
   /** Pesan error ramah dalam Bahasa Indonesia, atau null. */
   error: string | null;
-  ttsRate: TtsRate;
-  /** true/false bila sudah diperiksa; null bila belum diketahui. */
-  indonesianVoiceAvailable: boolean | null;
-  ttsSupported: boolean;
 }
 
 const INITIAL_STATE: AudioState = {
@@ -67,13 +50,9 @@ const INITIAL_STATE: AudioState = {
   kind: null,
   surah: null,
   surahName: null,
-  verse: null,
   currentTime: 0,
   duration: 0,
   error: null,
-  ttsRate: "normal",
-  indonesianVoiceAvailable: null,
-  ttsSupported: true,
 };
 
 /* ------------------------------------------------------------------ */
@@ -111,47 +90,6 @@ export function estimateAudioBytes(durationSeconds: number): number {
   return Math.round(durationSeconds * ((AUDIO_BITRATE_KBPS * 1000) / 8));
 }
 
-/**
- * Bersihkan terjemahan untuk dibacakan TTS: buang penanda catatan kaki
- * legacy, kurung kurawal, dan simbol yang tidak perlu diucapkan.
- */
-export function cleanTtsText(translation: string): string {
-  return plainTranslation(translation)
-    .replace(/[{}[\]*#_~^|\\/<>=+]/g, " ")
-    .replace(/\s+([,.;:!?])/g, "$1")
-    .replace(/\s{2,}/g, " ")
-    .trim();
-}
-
-export interface VoiceLike {
-  lang: string;
-  name: string;
-  default?: boolean;
-}
-
-/** Pilih suara Bahasa Indonesia terbaik dari daftar suara perangkat. */
-export function pickIndonesianVoice<T extends VoiceLike>(voices: readonly T[]): T | null {
-  const normalized = voices.map((voice) => ({
-    voice,
-    lang: voice.lang.toLowerCase().replace("_", "-"),
-    name: voice.name.toLowerCase(),
-  }));
-  const exact = normalized.find((item) => item.lang === "id-id");
-  if (exact) return exact.voice;
-  const indonesian = normalized.find(
-    (item) =>
-      item.lang.startsWith("id") ||
-      item.lang.startsWith("in-") ||
-      item.name.includes("indonesia") ||
-      item.name.includes("bahasa")
-  );
-  return indonesian?.voice ?? null;
-}
-
-/* ------------------------------------------------------------------ */
-/* Antarmuka perangkat yang dapat di-mock pada unit test               */
-/* ------------------------------------------------------------------ */
-
 export interface AudioElementLike {
   src: string;
   preload: string;
@@ -166,29 +104,8 @@ export interface AudioElementLike {
   removeEventListener(type: string, listener: () => void): void;
 }
 
-export interface UtteranceLike {
-  text: string;
-  lang: string;
-  rate: number;
-  voice: VoiceLike | null;
-  onend: (() => void) | null;
-  onerror: ((event: { error?: string }) => void) | null;
-}
-
-export interface SpeechLike {
-  speak(utterance: UtteranceLike): void;
-  cancel(): void;
-  pause(): void;
-  resume(): void;
-  getVoices(): VoiceLike[];
-  addEventListener?(type: string, listener: () => void): void;
-  removeEventListener?(type: string, listener: () => void): void;
-}
-
 export interface AudioControllerDeps {
   createAudio?: () => AudioElementLike;
-  speech?: SpeechLike | null;
-  createUtterance?: (text: string) => UtteranceLike;
   storage?: Pick<Storage, "getItem" | "setItem"> | null;
 }
 
@@ -244,23 +161,13 @@ function readJsonRecord(
   }
 }
 
-interface TtsQueue {
-  surah: number;
-  surahName: string;
-  verses: Verse[];
-  index: number;
-}
-
 export class AudioController {
   private state: AudioState;
   private readonly listeners = new Set<() => void>();
-  private readonly deps: Required<Pick<AudioControllerDeps, "createAudio" | "createUtterance">> &
-    AudioControllerDeps;
+  private readonly deps: Required<Pick<AudioControllerDeps, "createAudio">> & AudioControllerDeps;
   private audio: AudioElementLike | null = null;
   private audioSurah: number | null = null;
   private pendingSeek: number | null = null;
-  private ttsQueue: TtsQueue | null = null;
-  private ttsGeneration = 0;
   private lastSavedPosition = 0;
   private disposed = false;
 
@@ -273,26 +180,10 @@ export class AudioController {
           element.preload = "metadata";
           return element as unknown as AudioElementLike;
         }),
-      createUtterance:
-        deps.createUtterance ??
-        ((text: string) => new SpeechSynthesisUtterance(text) as unknown as UtteranceLike),
-      speech:
-        deps.speech !== undefined
-          ? deps.speech
-          : typeof window !== "undefined" && "speechSynthesis" in window
-            ? (window.speechSynthesis as unknown as SpeechLike)
-            : null,
       storage: deps.storage !== undefined ? deps.storage : defaultStorage(),
     };
 
-    const savedRate = getItemWithLegacy(this.deps.storage ?? null, RATE_KEY, LEGACY_RATE_KEY);
-    this.state = {
-      ...INITIAL_STATE,
-      ttsRate: savedRate === "pelan" ? "pelan" : "normal",
-      ttsSupported: this.deps.speech !== null,
-    };
-    this.refreshVoices();
-    this.deps.speech?.addEventListener?.("voiceschanged", this.handleVoicesChanged);
+    this.state = { ...INITIAL_STATE };
   }
 
   /* ------------------------------ state ------------------------------ */
@@ -311,41 +202,8 @@ export class AudioController {
 
   dispose(): void {
     this.disposed = true;
-    this.deps.speech?.removeEventListener?.("voiceschanged", this.handleVoicesChanged);
     this.stopAll();
     this.listeners.clear();
-  }
-
-  /* ------------------------------ suara TTS ------------------------------ */
-
-  private handleVoicesChanged = (): void => this.refreshVoices();
-
-  refreshVoices(): void {
-    if (!this.deps.speech) {
-      this.setState({ ttsSupported: false, indonesianVoiceAvailable: false });
-      return;
-    }
-    const voices = this.deps.speech.getVoices();
-    // Daftar kosong biasanya berarti suara belum dimuat browser; tunggu
-    // peristiwa voiceschanged sebelum menyimpulkan tidak tersedia.
-    if (voices.length === 0) return;
-    this.setState({
-      ttsSupported: true,
-      indonesianVoiceAvailable: pickIndonesianVoice(voices) !== null,
-    });
-  }
-
-  setTtsRate(rate: TtsRate): void {
-    try {
-      this.deps.storage?.setItem(RATE_KEY, rate);
-    } catch {
-      // Preferensi kecepatan gagal disimpan tidak boleh mengganggu audio.
-    }
-    const wasSpeaking = this.state.kind === "tts" && this.state.status === "playing";
-    this.setState({ ttsRate: rate });
-    // Kecepatan utterance yang sedang berjalan tidak dapat diubah di semua
-    // browser; ulangi ayat saat ini dengan kecepatan baru.
-    if (wasSpeaking && this.ttsQueue) this.speakCurrentVerse();
   }
 
   /* ------------------------------ posisi murottal ------------------------------ */
@@ -462,7 +320,6 @@ export class AudioController {
    * tanpa itu pemutaran dilanjutkan dari posisi terakhir bila ada.
    */
   playMurottal(surah: number, surahName: string, options: { fromStart?: boolean } = {}): void {
-    this.stopTts();
     const audio = this.ensureAudio();
     const sameSurah = this.audioSurah === surah && this.state.kind === "murottal";
 
@@ -478,7 +335,6 @@ export class AudioController {
         kind: "murottal",
         surah,
         surahName,
-        verse: null,
         status: "loading",
         currentTime: this.pendingSeek ?? 0,
         duration: 0,
@@ -521,81 +377,6 @@ export class AudioController {
     this.playMurottal(surah, surahName);
   }
 
-  /* ------------------------------ TTS ------------------------------ */
-
-  playTts(surah: number, surahName: string, verses: Verse[], startVerse?: number): void {
-    if (!this.deps.speech) {
-      this.setState({
-        kind: "tts",
-        surah,
-        surahName,
-        verse: startVerse ?? verses[0]?.number ?? null,
-        status: "error",
-        error:
-          "Perangkat atau browser ini tidak mendukung pembacaan terjemahan (TTS). Kamu tetap dapat membaca terjemahan dan memutar murottal.",
-      });
-      return;
-    }
-    this.stopMurottal();
-    const startIndex = Math.max(
-      0,
-      verses.findIndex((verse) => verse.number === (startVerse ?? verses[0]?.number))
-    );
-    this.ttsQueue = { surah, surahName, verses, index: startIndex };
-    this.refreshVoices();
-    this.speakCurrentVerse();
-  }
-
-  private speakCurrentVerse(): void {
-    const speech = this.deps.speech;
-    const queue = this.ttsQueue;
-    if (!speech || !queue) return;
-    const verse = queue.verses[queue.index];
-    if (!verse) {
-      this.ttsQueue = null;
-      this.setState({ status: "ended", verse: null, error: null });
-      return;
-    }
-
-    const generation = ++this.ttsGeneration;
-    speech.cancel();
-    const utterance = this.deps.createUtterance(cleanTtsText(verse.translation));
-    utterance.lang = "id-ID";
-    utterance.rate = TTS_RATES[this.state.ttsRate];
-    const voice = pickIndonesianVoice(speech.getVoices());
-    if (voice) utterance.voice = voice;
-
-    utterance.onend = () => {
-      if (generation !== this.ttsGeneration || !this.ttsQueue) return;
-      this.ttsQueue.index += 1;
-      this.speakCurrentVerse();
-    };
-    utterance.onerror = (event) => {
-      if (generation !== this.ttsGeneration) return;
-      // "interrupted"/"canceled" muncul saat kita sendiri menghentikan TTS.
-      if (event.error === "interrupted" || event.error === "canceled") return;
-      this.setState({
-        status: "error",
-        error:
-          "Pembacaan terjemahan berhenti karena kesalahan suara perangkat. Ketuk Dengarkan Terjemahan untuk mencoba lagi.",
-      });
-    };
-
-    this.setState({
-      kind: "tts",
-      surah: queue.surah,
-      surahName: queue.surahName,
-      verse: verse.number,
-      status: "playing",
-      currentTime: 0,
-      duration: 0,
-      error: null,
-      indonesianVoiceAvailable:
-        speech.getVoices().length > 0 ? voice !== null : this.state.indonesianVoiceAvailable,
-    });
-    speech.speak(utterance);
-  }
-
   /* ------------------------------ kontrol bersama ------------------------------ */
 
   pause(): void {
@@ -603,54 +384,25 @@ export class AudioController {
       this.audio.pause();
       if (this.state.surah !== null) this.savePosition(this.state.surah, this.audio.currentTime);
       this.setState({ status: "paused" });
-    } else if (this.state.kind === "tts" && this.deps.speech) {
-      this.deps.speech.pause();
-      this.setState({ status: "paused" });
     }
   }
 
   resume(): void {
     if (this.state.kind === "murottal" && this.state.surah !== null && this.state.surahName) {
       this.playMurottal(this.state.surah, this.state.surahName);
-    } else if (this.state.kind === "tts" && this.deps.speech) {
-      this.deps.speech.resume();
-      this.setState({ status: "playing", error: null });
     }
   }
 
   /** Berhenti total dan sembunyikan kontrol bawah. */
   stopAll(): void {
     this.stopMurottal();
-    this.stopTts();
-    this.setState({
-      ...INITIAL_STATE,
-      ttsRate: this.state.ttsRate,
-      ttsSupported: this.state.ttsSupported,
-      indonesianVoiceAvailable: this.state.indonesianVoiceAvailable,
-    });
+    this.setState({ ...INITIAL_STATE });
   }
 
   stopMurottal(): void {
     if (this.audio && this.state.kind === "murottal") {
       if (this.state.surah !== null) this.savePosition(this.state.surah, this.audio.currentTime);
       this.audio.pause();
-    }
-  }
-
-  stopTts(): void {
-    this.ttsGeneration += 1;
-    this.ttsQueue = null;
-    this.deps.speech?.cancel();
-    if (this.state.kind === "tts") {
-      this.setState({ status: "idle", kind: null, verse: null, error: null });
-    }
-  }
-
-  /** Panggil saat pengguna berpindah halaman/surah: TTS berhenti, murottal lanjut. */
-  handleNavigation(currentReaderSurah: number | null): void {
-    if (this.state.kind === "tts" && this.state.surah !== currentReaderSurah) {
-      this.stopTts();
-      this.setState({ status: "idle", kind: null, surah: null, surahName: null, verse: null });
     }
   }
 }

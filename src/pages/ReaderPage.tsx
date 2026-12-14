@@ -4,17 +4,10 @@ import {
   ArrowRight,
   BookmarkCheck,
   BookOpen,
-  Check,
   ChevronLeft,
   ChevronRight,
-  Focus,
-  Languages,
-  Minus,
-  Plus,
+  FileText,
   Share2,
-  SlidersHorizontal,
-  Sparkles,
-  WifiOff,
 } from "lucide-react";
 import { VerseCard } from "@/components/quran/VerseCard";
 import { VerseJumpPicker } from "@/components/quran/VerseJumpPicker";
@@ -27,18 +20,14 @@ import {
   type VerseWindow,
 } from "@/services/reader-window";
 import { UnavailableNotice } from "@/components/quran/SurahCard";
-import { ReadingSettings } from "@/components/quran/ReadingSettings";
-import { Drawer } from "@/components/ui/overlays";
 import { Badge, OrnamentDivider, ProgressRing, SurahStar } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/Toast";
-import { CORPUS_STATS } from "@/data/corpus-index";
 import { getSurahMeta, isSurahAvailable } from "@/data/surahs";
 import { getSuggestedNext, getSuggestedPrevious, type FootnoteEntry } from "@/data/verses";
 import { useSurahVerses } from "@/services/corpus";
 import { navigate } from "@/hooks/use-hash-route";
 import { useQuran } from "@/store/quran-store";
 import { ReaderAudioPanel } from "@/components/audio/ReaderAudioPanel";
-import { useAudioController, useAudioState } from "@/store/audio-store";
 import { cn } from "@/utils/cn";
 
 export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; verseNumber?: number }) {
@@ -47,15 +36,8 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
   const loaded = useSurahVerses(surahNumber);
   const verses = useMemo(() => (loaded.status === "ready" ? loaded.data : []), [loaded]);
   const content = available && loaded.status === "ready" ? { verses } : null;
-  const { preferences, setPreference, state, bookmarks, notes, markRead, setLastRead, surahProgress } =
-    useQuran();
+  const { preferences, state, bookmarks, notes, markRead, setLastRead, surahProgress } = useQuran();
   const { showToast } = useToast();
-  const audioController = useAudioController();
-  const audio = useAudioState();
-  const speakingVerse =
-    audio.kind === "tts" && audio.surah === surahNumber && audio.status !== "ended" ? audio.verse : null;
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  const closeSettings = useCallback(() => setSettingsOpen(false), []);
   const lastReadRef = useRef<number | null>(null);
   const totalVerses = meta?.verseCount ?? 0;
 
@@ -66,7 +48,7 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
     initialVerseWindow(totalVerses, verseNumber)
   );
   const [spyVerse, setSpyVerse] = useState<number | undefined>(undefined);
-  const currentVerse = speakingVerse ?? spyVerse ?? verseNumber;
+  const currentVerse = spyVerse ?? verseNumber;
   const userScrolledRef = useRef(false);
   const anchorRef = useRef<{ verse: number; top: number } | null>(null);
   const pendingScrollRef = useRef<{ verse: number; block: ScrollLogicalPosition } | null>(null);
@@ -233,13 +215,6 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
     return () => observer.disconnect();
   }, [loaded.status, verseWindow, expandUp, expandDown]);
 
-  // Ikuti ayat yang sedang dibacakan TTS, termasuk di luar jendela render.
-  useEffect(() => {
-    if (speakingVerse === null) return;
-    const frame = window.requestAnimationFrame(() => revealVerse(speakingVerse, "center"));
-    return () => window.cancelAnimationFrame(frame);
-  }, [speakingVerse, revealVerse]);
-
   // Pertahankan posisi baca saat ukuran huruf/tema/tampilan berubah:
   // kembalikan ayat jangkar ke offset layar yang sama.
   const layoutPrefsRef = useRef<string | null>(null);
@@ -280,13 +255,6 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
       revealVerse(ayah);
     },
     [revealVerse, setLastRead, surahNumber]
-  );
-
-  const handleListen = useCallback(
-    (verseNumber: number) => {
-      audioController.playTts(surahNumber, meta?.name ?? "Surah", verses, verseNumber);
-    },
-    [audioController, meta?.name, surahNumber, verses]
   );
 
   const progress = surahProgress(surahNumber);
@@ -362,18 +330,6 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
           <Share2 size={17} aria-hidden="true" className="shrink-0" />
           <span className="whitespace-nowrap">
             Salin<span className="hidden sm:inline"> tautan</span>
-          </span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setSettingsOpen(true)}
-          aria-label="Pengaturan tampilan"
-          className="touch-target inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-2 text-[14.5px] font-semibold text-ink transition-colors hover:border-gold/50 sm:px-3"
-        >
-          <SlidersHorizontal size={17} aria-hidden="true" className="shrink-0" />
-          <span className="whitespace-nowrap">
-            <span className="sm:hidden">Tampilan</span>
-            <span className="hidden sm:inline">Atur tampilan</span>
           </span>
         </button>
       </div>
@@ -511,96 +467,7 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
         </div>
       ) : null}
 
-      <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-gold/30 bg-gold-soft/40 px-3.5 py-3">
-        <WifiOff size={14} className="mt-0.5 shrink-0 text-gold" />
-        <p className="text-[13.5px] leading-relaxed text-ink/85">
-          <span className="font-semibold">Korpus lengkap ({CORPUS_STATS.betaSurahs} surah):</span> teks Arab
-          mengacu pada Mushaf Standar Indonesia (Kemenag RI). Terjemahan dan catatan kaki utama berasal dari
-          APK TAMSURA, sedangkan ayat yang kosong di APK dilengkapi dari Kemenag RI dengan keterangan pada
-          tiap ayat.
-        </p>
-      </div>
-
-      <ReaderAudioPanel key={meta.number} meta={meta} verses={content.verses} startVerse={verseNumber} />
-
-      <div className="no-print sticky top-[72px] z-20 mb-5 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface/95 px-3 py-2 shadow-sm backdrop-blur-md lg:top-[80px]">
-        <div className="flex items-center gap-1.5">
-          <span className="px-1 text-[14.5px] font-semibold text-ink">Huruf Arab</span>
-          <button
-            type="button"
-            onClick={() => setPreference("arabicSize", Math.max(24, preferences.arabicSize - 2))}
-            disabled={preferences.arabicSize <= 24}
-            aria-label="Perkecil huruf Arab"
-            className="touch-target-lg flex items-center justify-center rounded-xl border border-line bg-surface text-ink transition-colors hover:border-gold/50 disabled:opacity-40"
-          >
-            <Minus size={20} aria-hidden="true" />
-          </button>
-          <span
-            role="status"
-            aria-label={`Ukuran huruf Arab ${preferences.arabicSize}`}
-            className="min-w-10 text-center font-mono text-[15px] font-bold text-ink"
-          >
-            {preferences.arabicSize}
-          </span>
-          <button
-            type="button"
-            onClick={() => setPreference("arabicSize", Math.min(56, preferences.arabicSize + 2))}
-            disabled={preferences.arabicSize >= 56}
-            aria-label="Perbesar huruf Arab"
-            className="touch-target-lg flex items-center justify-center rounded-xl border border-line bg-surface text-ink transition-colors hover:border-gold/50 disabled:opacity-40"
-          >
-            <Plus size={20} aria-hidden="true" />
-          </button>
-        </div>
-
-        <span className="h-5 w-px bg-line" aria-hidden="true" />
-
-        <button
-          type="button"
-          onClick={() => setPreference("showTranslation", !preferences.showTranslation)}
-          aria-pressed={preferences.showTranslation}
-          className={cn(
-            "touch-target inline-flex items-center gap-2 rounded-xl px-3 text-[14.5px] font-semibold transition-colors",
-            preferences.showTranslation ? "bg-brand-soft text-brand" : "text-muted hover:bg-sunken"
-          )}
-        >
-          <Languages size={18} aria-hidden="true" /> Terjemahan
-        </button>
-        <button
-          type="button"
-          onClick={() => setPreference("showFootnotes", !preferences.showFootnotes)}
-          aria-pressed={preferences.showFootnotes}
-          className={cn(
-            "touch-target inline-flex items-center gap-2 rounded-xl px-3 text-[14.5px] font-semibold transition-colors",
-            preferences.showFootnotes ? "bg-gold-soft text-gold" : "text-muted hover:bg-sunken"
-          )}
-        >
-          <Sparkles size={18} aria-hidden="true" /> Catatan kaki
-        </button>
-        <button
-          type="button"
-          onClick={() => setPreference("focusMode", !preferences.focusMode)}
-          aria-pressed={preferences.focusMode}
-          className={cn(
-            "touch-target inline-flex items-center gap-2 rounded-xl px-3 text-[14.5px] font-semibold transition-colors",
-            preferences.focusMode ? "bg-brand-soft text-brand" : "text-muted hover:bg-sunken"
-          )}
-        >
-          <Focus size={18} aria-hidden="true" /> Tampilan sederhana
-        </button>
-        <button
-          type="button"
-          onClick={() => setSettingsOpen(true)}
-          className="touch-target ml-auto inline-flex items-center gap-2 rounded-xl px-3 text-[14.5px] font-semibold text-ink transition-colors hover:bg-sunken"
-          aria-label="Buka panel tampilan lengkap"
-        >
-          <SlidersHorizontal size={18} aria-hidden="true" /> Atur
-        </button>
-        <span className="hidden items-center gap-1.5 text-[13.5px] text-faint sm:flex">
-          <span className="h-1 w-1 rounded-full bg-gold" />
-          {progress}% surah terbaca
-        </span>
-      </div>
+      <ReaderAudioPanel key={meta.number} meta={meta} />
 
       <div className={cn("grid gap-5", !preferences.focusMode && "xl:grid-cols-[minmax(0,1fr)_288px]")}>
         <div className="min-w-0 space-y-3.5">
@@ -631,8 +498,6 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
               showTranslation={preferences.showTranslation}
               showFootnotes={preferences.showFootnotes}
               focusMode={preferences.focusMode}
-              isSpeaking={speakingVerse === verse.number}
-              onListen={handleListen}
             />
           ))}
 
@@ -754,7 +619,7 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
             <div className="rounded-2xl border border-line bg-surface p-4">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-[13.5px] font-bold uppercase tracking-[0.14em] text-faint">
-                  <Sparkles size={11} className="text-gold" /> Catatan kaki TAMSURA
+                  <FileText size={12} className="text-gold" /> Catatan kaki TAMSURA
                 </span>
                 <span className="font-mono text-[13.5px] text-gold">{footnoteCount}</span>
               </div>
@@ -784,13 +649,6 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
                   Surah ini tidak memiliki catatan kaki pada korpus beta.
                 </p>
               )}
-              <button
-                type="button"
-                onClick={() => navigate("/terjemahan")}
-                className="touch-target mt-2 rounded-lg px-2 text-[14.5px] font-semibold text-brand hover:opacity-75"
-              >
-                Prinsip terjemahan →
-              </button>
             </div>
 
             {surahBookmarks.length > 0 ? (
@@ -813,35 +671,9 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
                 </div>
               </div>
             ) : null}
-
-            <div className="rounded-2xl border border-gold/25 bg-gold-soft/35 p-4">
-              <div className="flex items-center gap-1.5 text-[13.5px] font-bold uppercase tracking-[0.14em] text-gold">
-                <Check size={11} /> Privasi baca
-              </div>
-              <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">
-                Posisi terakhir, ayat tersimpan, catatan, dan kemajuan bacaan tersimpan di perangkat ini.
-                Tidak ada akun atau pengiriman data.
-              </p>
-            </div>
           </aside>
         ) : null}
       </div>
-
-      <Drawer
-        open={settingsOpen}
-        onClose={closeSettings}
-        title="Kenyamanan membaca"
-        eyebrow={`${meta.name} · ${meta.arabicName}`}
-        description="Preferensi diterapkan langsung dan tersimpan otomatis."
-        footer={
-          <p className="text-center text-[13.5px] leading-relaxed text-muted">
-            Ukuran Arab & terjemahan diatur terpisah · font{" "}
-            {preferences.arabicFont === "amiri" ? "Amiri" : "Scheherazade New"}
-          </p>
-        }
-      >
-        <ReadingSettings />
-      </Drawer>
     </div>
   );
 }

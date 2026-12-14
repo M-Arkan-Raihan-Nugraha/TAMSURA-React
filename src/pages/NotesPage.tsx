@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { BookOpen, Languages, NotebookPen, Pencil, Search, Sparkles, Trash2, X } from "lucide-react";
+import { BookOpen, FileText, Languages, NotebookPen, Pencil, Search, Trash2, X } from "lucide-react";
 import { EmptyState, Badge } from "@/components/ui/primitives";
 import { Modal } from "@/components/ui/overlays";
 import { useToast } from "@/components/ui/Toast";
@@ -68,15 +68,14 @@ export function NotesPage() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-[13.5px] font-bold uppercase tracking-[0.2em] text-gold">
-            <span className="h-px w-6 bg-gold/50" /> Jurnal bacaan
+          <div className="mb-2 text-[13.5px] font-bold uppercase tracking-[0.2em] text-gold">
+            Jurnal bacaan
           </div>
           <h1 className="font-serif text-[28px] font-semibold tracking-tight text-ink sm:text-[32px]">
             Catatan
           </h1>
           <p className="mt-1.5 max-w-xl text-[14.5px] leading-relaxed text-muted">
-            Ruang untuk renungan pribadi dan catatan kaki legacy TAMSURA pada korpus beta (belum
-            terverifikasi).
+            Ruang untuk renungan pribadi dan catatan kaki TAMSURA pada edisi beta.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -84,7 +83,7 @@ export function NotesPage() {
             <NotebookPen size={10} /> {notes.length} pribadi
           </Badge>
           <Badge tone="gold">
-            <Sparkles size={10} /> {CORPUS_STATS.betaFootnoteEntries} catatan kaki beta
+            <FileText size={12} /> {CORPUS_STATS.betaFootnoteEntries} catatan kaki beta
           </Badge>
         </div>
       </header>
@@ -215,13 +214,6 @@ export function NotesPage() {
                   ? "Catatan kaki gagal dimuat. Periksa koneksi lalu coba lagi."
                   : `${filteredFootnotes.length} catatan kaki korpus beta${filteredFootnotes.length > visibleFootnotes.length ? `; menampilkan ${visibleFootnotes.length} pertama, gunakan pencarian untuk mempersempit` : ""}. Ketuk untuk membaca dalam konteks ayat.`}
             </p>
-            <button
-              type="button"
-              onClick={() => navigate("/terjemahan")}
-              className="shrink-0 text-[13.5px] font-semibold text-gold hover:opacity-75"
-            >
-              Status terjemahan →
-            </button>
           </div>
           {visibleFootnotes.map((note) => {
             const meta = getSurahMeta(note.surah);

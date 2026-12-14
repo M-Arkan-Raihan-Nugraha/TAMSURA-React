@@ -43,7 +43,7 @@ export function Wordmark({
             tone === "light" ? "text-sidebar-muted" : "text-muted"
           )}
         >
-          Alquran Menurut Sunnah Rasul
+          Terjemahan Alquran Menurut Sunnah Rasul
         </div>
       </div>
     </div>

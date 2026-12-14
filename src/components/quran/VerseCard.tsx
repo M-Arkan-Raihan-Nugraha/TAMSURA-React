@@ -3,18 +3,14 @@ import {
   Bookmark,
   BookmarkCheck,
   Check,
-  ChevronDown,
   Copy,
   NotebookPen,
   Pencil,
   Quote,
-  Sparkles,
   Trash2,
-  Volume2,
-  Flag,
+  FileText,
 } from "lucide-react";
 import { useToast } from "@/components/ui/Toast";
-import { ReportDialog } from "@/components/quran/ReportDialog";
 import { plainTranslation } from "@/data/verses";
 import { isVerseRead } from "@/services/reader-window";
 import { useQuran } from "@/store/quran-store";
@@ -39,27 +35,19 @@ export const VerseCard = memo(function VerseCard({
   showTranslation,
   showFootnotes,
   focusMode,
-  isSpeaking,
-  onListen,
 }: {
   verse: Verse;
   surahName: string;
   showTranslation: boolean;
   showFootnotes: boolean;
   focusMode?: boolean;
-  /** Terjemahan ayat ini sedang dibacakan TTS. */
-  isSpeaking?: boolean;
-  /** Mulai Dengarkan Terjemahan dari ayat ini. */
-  onListen?: (verseNumber: number) => void;
 }) {
   const { preferences, isBookmarked, toggleBookmark, getNote, saveNote, markRead, setLastRead } = useQuran();
   const { showToast } = useToast();
   const cardRef = useRef<HTMLElement | null>(null);
-  const [notesOpen, setNotesOpen] = useState(false);
   const [editingNote, setEditingNote] = useState(false);
   const [draft, setDraft] = useState("");
   const [copied, setCopied] = useState(false);
-  const [reportOpen, setReportOpen] = useState(false);
 
   const saved = isBookmarked(verse.surah, verse.number);
   const personal = getNote(verse.surah, verse.number);
@@ -129,12 +117,10 @@ export const VerseCard = memo(function VerseCard({
       ref={cardRef}
       id={`ayat-${verse.number}`}
       data-ayat={verse.number}
-      aria-current={isSpeaking ? "true" : undefined}
       style={{ contentVisibility: "auto", containIntrinsicSize: "auto 420px" }}
       className={cn(
         "group relative scroll-mt-32 overflow-hidden rounded-2xl border border-line/80 bg-surface transition-colors duration-300 hover:border-gold/35",
-        "px-4 py-4 sm:px-7 sm:py-6",
-        isSpeaking && "border-brand shadow-[0_0_0_3px] shadow-brand/30"
+        "px-4 py-4 sm:px-7 sm:py-6"
       )}
     >
       <div className="mb-3 flex items-start justify-between gap-2">
@@ -144,14 +130,6 @@ export const VerseCard = memo(function VerseCard({
         >
           {verse.number}
         </span>
-        {isSpeaking ? (
-          <span
-            role="status"
-            className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1.5 text-[13.5px] font-bold text-brand"
-          >
-            <Volume2 size={16} aria-hidden="true" /> Sedang dibacakan
-          </span>
-        ) : null}
       </div>
 
       <div
@@ -189,8 +167,8 @@ export const VerseCard = memo(function VerseCard({
                 )}
               />
               {verse.translationSource === "kemenag-ri"
-                ? "Terjemahan Kemenag RI (pengganti kekosongan TAMSURA)"
-                : "Terjemahan TAMSURA"}
+                ? "Terjemahan Kemenag RI (pengganti kekosongan)"
+                : "Terjemahan"}
             </span>
             {personal ? (
               <span className="ml-auto inline-flex items-center gap-1 text-[13.5px] text-brand">
@@ -204,41 +182,23 @@ export const VerseCard = memo(function VerseCard({
           </div>
 
           {showFootnotes && notes.length > 0 ? (
-            <div className="mt-3">
-              <button
-                type="button"
-                onClick={() => setNotesOpen((open) => !open)}
-                aria-expanded={notesOpen}
-                className="flex min-h-14 w-full items-center gap-2 rounded-xl border border-gold/25 bg-gold-soft/25 px-3 py-2 text-left transition-colors hover:border-gold/45 hover:bg-gold-soft/40"
-              >
-                <Sparkles size={18} aria-hidden="true" className="shrink-0 text-gold" />
-                <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium text-ink">
-                  <span className="font-semibold text-gold">{notes.length} catatan kaki:</span> nomor{" "}
-                  {notes.map((note) => note.marker).join(", ")}
-                </span>
-                <ChevronDown
-                  size={20}
-                  aria-hidden="true"
-                  className={cn("shrink-0 text-gold transition-transform", notesOpen && "rotate-180")}
-                />
-              </button>
-
-              {notesOpen ? (
-                <div className="mt-2 space-y-2 rounded-xl border border-gold/25 bg-gold-soft/30 p-3.5">
-                  {notes.map((note, index) => (
-                    <div key={`${note.groupId}-${note.marker}-${index}`} className="flex gap-2.5">
-                      <span className="mt-0.5 flex min-h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-full bg-gold/15 px-1 font-mono text-[13.5px] font-bold text-gold">
-                        {note.marker}
-                      </span>
-                      <p className="text-[13.5px] leading-relaxed text-muted">
-                        {note.body.trim()
-                          ? note.body
-                          : `Catatan kaki nomor ${note.marker} belum tersedia di sumber APK TAMSURA.`}
-                      </p>
-                    </div>
-                  ))}
+            <div className="mt-3 space-y-2 rounded-xl border border-gold/25 bg-gold-soft/30 p-3.5">
+              <div className="flex items-center gap-2 text-[13.5px] font-semibold text-gold">
+                <FileText size={16} aria-hidden="true" className="shrink-0" />
+                <span>Catatan kaki</span>
+              </div>
+              {notes.map((note, index) => (
+                <div key={`${note.groupId}-${note.marker}-${index}`} className="flex gap-2.5">
+                  <span className="mt-0.5 flex min-h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-full bg-gold/15 px-1 font-mono text-[13.5px] font-bold text-gold">
+                    {note.marker}
+                  </span>
+                  <p className="text-[13.5px] leading-relaxed text-muted">
+                    {note.body.trim()
+                      ? note.body
+                      : `Catatan kaki nomor ${note.marker} belum tersedia di sumber APK TAMSURA.`}
+                  </p>
                 </div>
-              ) : null}
+              ))}
             </div>
           ) : null}
 
@@ -324,22 +284,10 @@ export const VerseCard = memo(function VerseCard({
       ) : null}
 
       <div
-        className="mt-5 grid grid-cols-2 gap-2 border-t border-line pt-4 sm:grid-cols-3"
+        className="mt-5 grid grid-cols-2 gap-2 border-t border-line pt-4 sm:grid-cols-4"
         role="group"
         aria-label={`Aksi untuk ayat ${verse.number}`}
       >
-        {onListen ? (
-          <button
-            type="button"
-            onClick={() => onListen(verse.number)}
-            aria-label={`Dengarkan terjemahan mulai ayat ${verse.number}`}
-            aria-pressed={isSpeaking || undefined}
-            className={cn(ACTION, isSpeaking && "border-brand/50 bg-brand-soft text-brand")}
-          >
-            <Volume2 size={20} aria-hidden="true" />
-            Dengarkan
-          </button>
-        ) : null}
         <button
           type="button"
           onClick={handleBookmark}
@@ -388,30 +336,14 @@ export const VerseCard = memo(function VerseCard({
           <Quote size={20} aria-hidden="true" />
           Tandai
         </button>
-        <button
-          type="button"
-          onClick={() => setReportOpen(true)}
-          aria-label={`Laporkan kesalahan teks atau terjemahan ayat ${verse.number}`}
-          className={ACTION}
-        >
-          <Flag size={20} aria-hidden="true" />
-          Laporkan
-        </button>
       </div>
-      <ReportDialog
-        open={reportOpen}
-        onClose={() => setReportOpen(false)}
-        surah={verse.surah}
-        surahName={surahName}
-        verse={verse.number}
-      />
 
       {focusMode ? null : (
         <div className="mt-4 flex items-center justify-between text-[13.5px] uppercase tracking-[0.1em] text-faint">
           <span>
             {surahName} · {verse.number}
           </span>
-          <span className="hidden sm:inline">beta · belum terverifikasi</span>
+          <span className="hidden sm:inline">beta</span>
         </div>
       )}
     </article>

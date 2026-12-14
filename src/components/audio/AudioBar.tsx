@@ -14,11 +14,8 @@ export function AudioBar() {
 
   if (audio.kind === null || audio.status === "idle") return null;
 
-  const isMurottal = audio.kind === "murottal";
-  const title = isMurottal
-    ? `Murottal ${audio.surahName ?? ""}`
-    : `Terjemahan ${audio.surahName ?? ""}${audio.verse ? ` ayat ${audio.verse}` : ""}`;
-  const subtitle = isMurottal ? `Qari ${QARI_NAME}` : "Dibacakan suara perangkat";
+  const title = `Murottal ${audio.surahName ?? ""}`;
+  const subtitle = `Qari ${QARI_NAME}`;
   const statusText =
     audio.status === "loading"
       ? "Memuat audio…"
@@ -29,8 +26,7 @@ export function AudioBar() {
           : audio.status === "ended"
             ? "Selesai"
             : "Terjadi masalah";
-  const progress =
-    isMurottal && audio.duration > 0 ? Math.min(100, (audio.currentTime / audio.duration) * 100) : 0;
+  const progress = audio.duration > 0 ? Math.min(100, (audio.currentTime / audio.duration) * 100) : 0;
 
   return (
     <div
@@ -39,7 +35,7 @@ export function AudioBar() {
       aria-label="Kontrol audio"
     >
       <div className="mx-auto max-w-[1260px] rounded-2xl border border-line bg-surface/97 shadow-xl backdrop-blur-md">
-        {isMurottal && audio.duration > 0 ? (
+        {audio.duration > 0 ? (
           <div
             className="h-1.5 overflow-hidden rounded-t-2xl bg-sunken"
             role="progressbar"
@@ -61,7 +57,7 @@ export function AudioBar() {
             <p className="text-[15.5px] font-bold leading-snug text-ink">{title}</p>
             <p className="text-[13.5px] leading-snug text-muted">
               {subtitle}
-              {isMurottal && audio.duration > 0
+              {audio.duration > 0
                 ? ` · ${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`
                 : ""}
             </p>
@@ -73,16 +69,16 @@ export function AudioBar() {
           {audio.status === "error" ? (
             <button
               type="button"
-              onClick={() => (isMurottal ? controller.retryMurottal() : controller.stopAll())}
+              onClick={() => controller.retryMurottal()}
               className="touch-target-lg inline-flex items-center gap-2 rounded-xl bg-brand px-4 text-[15px] font-bold text-brand-ink hover:opacity-90"
             >
-              <RotateCcw size={20} aria-hidden="true" /> {isMurottal ? "Coba lagi" : "Tutup"}
+              <RotateCcw size={20} aria-hidden="true" /> Coba lagi
             </button>
           ) : audio.status === "playing" || audio.status === "loading" ? (
             <button
               type="button"
               onClick={() => controller.pause()}
-              aria-label={isMurottal ? "Jeda murottal" : "Jeda pembacaan terjemahan"}
+              aria-label="Jeda murottal"
               className="touch-target-lg inline-flex items-center gap-2 rounded-xl bg-brand px-4 text-[15px] font-bold text-brand-ink hover:opacity-90"
             >
               {audio.status === "loading" ? (
@@ -96,7 +92,7 @@ export function AudioBar() {
             <button
               type="button"
               onClick={() => controller.resume()}
-              aria-label={isMurottal ? "Putar murottal" : "Lanjutkan pembacaan terjemahan"}
+              aria-label="Putar murottal"
               className="touch-target-lg inline-flex items-center gap-2 rounded-xl bg-brand px-4 text-[15px] font-bold text-brand-ink hover:opacity-90"
             >
               <Play size={20} aria-hidden="true" /> Putar

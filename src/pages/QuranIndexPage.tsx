@@ -1,19 +1,17 @@
 import { useMemo, useState } from "react";
-import { BookOpen, Search, SlidersHorizontal, Wifi, X } from "lucide-react";
+import { BookOpen, Search, SlidersHorizontal, X } from "lucide-react";
 import { SurahCard } from "@/components/quran/SurahCard";
-import { Badge } from "@/components/ui/primitives";
 import { CORPUS_STATS } from "@/data/corpus-index";
-import { SURAHS, isSurahAvailable } from "@/data/surahs";
+import { SURAHS } from "@/data/surahs";
 import { normalizeLatin } from "@/data/verses";
 import { navigate } from "@/hooks/use-hash-route";
 import { useQuran } from "@/store/quran-store";
 import { cn } from "@/utils/cn";
 
-type Filter = "all" | "Makkiyah" | "Madaniyah" | "offline";
+type Filter = "all" | "Makkiyah" | "Madaniyah";
 
 const FILTERS: Array<{ id: Filter; label: string }> = [
   { id: "all", label: "Semua" },
-  { id: "offline", label: "Tersedia di beta" },
   { id: "Makkiyah", label: "Makkiyah" },
   { id: "Madaniyah", label: "Madaniyah" },
 ];
@@ -28,7 +26,6 @@ export function QuranIndexPage() {
     return SURAHS.filter((surah) => {
       if (filter === "Makkiyah" && surah.revelation !== "Makkiyah") return false;
       if (filter === "Madaniyah" && surah.revelation !== "Madaniyah") return false;
-      if (filter === "offline" && !isSurahAvailable(surah.number)) return false;
       if (!normalized) return true;
       const haystack = normalizeLatin(
         `${surah.number} ${surah.name} ${surah.meaning} ${surah.arabicName} ${surah.revelation}`
@@ -42,29 +39,16 @@ export function QuranIndexPage() {
   return (
     <div className="space-y-5 lg:space-y-6">
       <header>
-        <div className="mb-2 flex items-center gap-2 text-[13.5px] font-bold uppercase tracking-[0.2em] text-gold">
-          <span className="h-px w-6 bg-gold/50" />
+        <div className="mb-2 text-[13.5px] font-bold uppercase tracking-[0.2em] text-gold">
           Mushaf digital
         </div>
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 className="font-serif text-[28px] font-semibold leading-tight tracking-tight text-ink sm:text-[32px]">
-              Al-Qur'an
-            </h1>
-            <p className="mt-1.5 max-w-xl text-[14.5px] leading-relaxed text-muted">
-              Daftar 114 surah tersedia. {CORPUS_STATS.betaSurahs} surah yang terjemahannya lengkap dapat
-              dibaca di beta (belum terverifikasi); surah lain ditandai terjemahannya belum lengkap.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Badge tone="brand">
-              <BookOpen size={10} /> {SURAHS.length} surah
-            </Badge>
-            <Badge tone="success">
-              <Wifi size={10} /> {CORPUS_STATS.betaSurahs} surah beta
-            </Badge>
-            <Badge tone="outline">{CORPUS_STATS.betaVerses} ayat beta</Badge>
-          </div>
+        <div>
+          <h1 className="font-serif text-[28px] font-semibold leading-tight tracking-tight text-ink sm:text-[32px]">
+            Al-Qur'an
+          </h1>
+          <p className="mt-1.5 max-w-xl text-[14.5px] leading-relaxed text-muted">
+            Daftar {SURAHS.length} surah lengkap edisi beta siap dibaca.
+          </p>
         </div>
       </header>
 
@@ -158,19 +142,10 @@ export function QuranIndexPage() {
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-sunken/40 px-4 py-3 text-[13.5px] text-muted">
-        <span>
-          Metadata 114 surah tersedia. Korpus beta berisi {CORPUS_STATS.betaSurahs} surah lengkap dan belum
-          terverifikasi; {CORPUS_STATS.incompleteSurahs} surah belum lengkap dan Al-A'raf ditahan menunggu
-          keputusan catatan kaki.
-        </span>
-        <button
-          type="button"
-          onClick={() => navigate("/terjemahan")}
-          className="font-semibold text-brand hover:opacity-75"
-        >
-          Status terjemahan TAMSURA →
-        </button>
+      <div className="rounded-xl border border-line bg-sunken/40 px-4 py-3 text-[13.5px] text-muted">
+        Seluruh {SURAHS.length} surah ({CORPUS_STATS.betaVerses} ayat) tersedia pada edisi beta. Teks Arab
+        menggunakan Mushaf Standar Indonesia (Kemenag RI); terjemahan utama &amp; catatan kaki dari APK
+        TAMSURA, dan kekosongan dilengkapi dari Kemenag RI dengan keterangan per ayat.
       </div>
     </div>
   );

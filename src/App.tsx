@@ -4,7 +4,7 @@ import { ToastProvider } from "@/components/ui/Toast";
 import { useHashRoute } from "@/hooks/use-hash-route";
 import { registerServiceWorker } from "@/services/pwa";
 import { QuranProvider } from "@/store/quran-store";
-import { AudioProvider, useAudioController } from "@/store/audio-store";
+import { AudioProvider } from "@/store/audio-store";
 import { HomePage } from "@/pages/HomePage";
 
 // Fase 5: halaman selain beranda dimuat malas agar kunjungan pertama
@@ -16,9 +16,6 @@ const QuranIndexPage = lazy(() =>
 const ReaderPage = lazy(() => import("@/pages/ReaderPage").then((m) => ({ default: m.ReaderPage })));
 const BookmarksPage = lazy(() => import("@/pages/BookmarksPage").then((m) => ({ default: m.BookmarksPage })));
 const NotesPage = lazy(() => import("@/pages/NotesPage").then((m) => ({ default: m.NotesPage })));
-const TranslationPage = lazy(() =>
-  import("@/pages/TranslationPage").then((m) => ({ default: m.TranslationPage }))
-);
 const SettingsPage = lazy(() => import("@/pages/SettingsPage").then((m) => ({ default: m.SettingsPage })));
 const AboutPage = lazy(() => import("@/pages/AboutPage").then((m) => ({ default: m.AboutPage })));
 const PrivacyPage = lazy(() => import("@/pages/PrivacyPage").then((m) => ({ default: m.PrivacyPage })));
@@ -26,32 +23,24 @@ const NotFoundPage = lazy(() => import("@/pages/NotFoundPage").then((m) => ({ de
 import type { Route } from "@/types/quran";
 
 const TITLES: Record<Route["page"], string> = {
-  home: "TAMSURA — Terjemahan Alquran Menurut Sunnah Rasul",
-  surah: "Al-Qur'an — TAMSURA",
-  reader: "Baca — TAMSURA",
-  bookmark: "Ayat tersimpan — TAMSURA",
-  notes: "Catatan — TAMSURA",
-  translation: "Terjemahan TAMSURA — TAMSURA",
-  settings: "Pengaturan — TAMSURA",
+  home: "TAMSURA: Terjemahan Alquran Menurut Sunnah Rasul",
+  surah: "Al-Qur'an - TAMSURA",
+  reader: "Baca - TAMSURA",
+  bookmark: "Ayat tersimpan - TAMSURA",
+  notes: "Catatan - TAMSURA",
+  settings: "Pengaturan - TAMSURA",
   about: "Tentang TAMSURA",
-  privacy: "Privasi — TAMSURA",
-  notfound: "Halaman tidak ditemukan — TAMSURA",
+  privacy: "Privasi - TAMSURA",
+  notfound: "Halaman tidak ditemukan - TAMSURA",
 };
 
 function RoutedApp() {
   const route = useHashRoute();
-  const audioController = useAudioController();
 
   useEffect(() => {
     document.title =
       route.page === "reader" && route.surah ? `Surah ${route.surah} — TAMSURA` : TITLES[route.page];
   }, [route.page, route.surah]);
-
-  // Berpindah surah/halaman menghentikan TTS; murottal tetap berjalan
-  // dengan kontrol bawah yang terlihat.
-  useEffect(() => {
-    audioController.handleNavigation(route.page === "reader" ? (route.surah ?? null) : null);
-  }, [audioController, route.page, route.surah]);
 
   let page: React.ReactNode;
   switch (route.page) {
@@ -69,9 +58,6 @@ function RoutedApp() {
       break;
     case "notes":
       page = <NotesPage />;
-      break;
-    case "translation":
-      page = <TranslationPage />;
       break;
     case "settings":
       page = <SettingsPage />;

@@ -1,9 +1,5 @@
-import { useCallback, useState } from "react";
-import { Coffee, Moon, Search, Settings2, SlidersHorizontal, Sun } from "lucide-react";
+import { Coffee, Moon, Search, Sun } from "lucide-react";
 import { LogoMark } from "@/components/ui/Logo";
-import { Drawer } from "@/components/ui/overlays";
-import { ReadingSettings } from "@/components/quran/ReadingSettings";
-import { IconButton } from "@/components/ui/primitives";
 import { navigate, titleForRoute } from "@/hooks/use-hash-route";
 import { useQuran } from "@/store/quran-store";
 import type { Route, ThemeMode } from "@/types/quran";
@@ -25,8 +21,6 @@ const dateFormatter = new Intl.DateTimeFormat("id-ID", {
 
 export function Topbar({ route, onOpenSearch }: { route: Route; onOpenSearch: () => void }) {
   const { preferences, setTheme } = useQuran();
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  const closeSettings = useCallback(() => setSettingsOpen(false), []);
   const now = new Date();
   const title =
     route.page === "reader" && route.surah
@@ -91,22 +85,11 @@ export function Topbar({ route, onOpenSearch }: { route: Route; onOpenSearch: ()
               className="flex min-h-[52px] items-center gap-2 rounded-lg border border-line bg-surface/80 px-3 text-muted transition-colors hover:border-gold/50 hover:text-ink md:w-[220px] xl:w-[260px]"
               aria-label="Cari surah atau ayat"
             >
-              <Search size={14.5} className="shrink-0" />
+              <Search size={16} className="shrink-0" />
               <span className="hidden flex-1 truncate text-left text-[15px] font-medium text-ink md:block">
                 Cari surah atau ayat…
               </span>
-              <kbd className="hidden rounded border border-line bg-canvas px-1.5 py-0.5 font-mono text-[13.5px] text-faint lg:block">
-                ⌘K
-              </kbd>
             </button>
-
-            <IconButton
-              label="Atur ukuran huruf dan tampilan baca"
-              onClick={() => setSettingsOpen(true)}
-              className="border border-line bg-surface/80"
-            >
-              <SlidersHorizontal size={21} aria-hidden="true" />
-            </IconButton>
 
             <span className="hidden h-5 w-px bg-line lg:block" aria-hidden="true" />
             <div className="hidden text-right lg:block">
@@ -120,28 +103,6 @@ export function Topbar({ route, onOpenSearch }: { route: Route; onOpenSearch: ()
           </div>
         </div>
       </header>
-
-      <Drawer
-        open={settingsOpen}
-        onClose={closeSettings}
-        title="Kenyamanan membaca"
-        eyebrow="Preferensi baca"
-        description="Semua perubahan tersimpan otomatis di perangkat ini."
-        footer={
-          <button
-            type="button"
-            onClick={() => {
-              closeSettings();
-              navigate("/pengaturan");
-            }}
-            className="touch-target-lg flex w-full items-center justify-center gap-2 rounded-lg border border-line text-[15px] font-semibold text-ink transition-colors hover:border-gold/50"
-          >
-            <Settings2 size={14} /> Buka pengaturan lengkap
-          </button>
-        }
-      >
-        <ReadingSettings />
-      </Drawer>
     </>
   );
 }

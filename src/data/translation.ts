@@ -6,7 +6,7 @@ import { CORPUS_STATS, CORPUS_VERSION } from "@/data/corpus-index";
  */
 export const TRANSLATION_EDITION = {
   name: "Terjemahan TAMSURA",
-  edition: "Korpus lengkap 114 surah — TAMSURA + Kemenag RI",
+  edition: "Korpus lengkap 114 surah · TAMSURA + Kemenag RI",
   version: CORPUS_VERSION,
   provenance:
     "Terjemahan & catatan kaki utama dari database APK TAMSURA (docs/main.apk → assets/Hery.sqlite); teks Arab dan pelengkap kekosongan berasal dari Kemenag RI (eQuran.id v2)",
@@ -25,13 +25,13 @@ export const TRANSLATION_EDITION = {
   sourceRows: [
     {
       label: "Sumber terjemahan utama",
-      value: "Database APK TAMSURA (assets/Hery.sqlite) — 4.405 ayat + catatan kaki",
+      value: "Database APK TAMSURA (assets/Hery.sqlite): 4.405 ayat + catatan kaki",
     },
     {
       label: "Pelengkap kekosongan",
-      value: "Kemenag RI (eQuran.id v2) — 1.831 ayat dengan keterangan sumber per ayat",
+      value: "Kemenag RI (eQuran.id v2): 1.831 ayat dengan keterangan sumber per ayat",
     },
-    { label: "Sumber teks Arab", value: "Mushaf Standar Indonesia — Kemenag RI (eQuran.id v2)" },
+    { label: "Sumber teks Arab", value: "Mushaf Standar Indonesia (Kemenag RI, eQuran.id v2)" },
     { label: "Versi korpus", value: CORPUS_VERSION },
     {
       label: "Status verifikasi",

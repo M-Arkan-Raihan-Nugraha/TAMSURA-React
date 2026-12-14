@@ -3,7 +3,6 @@ import {
   BookOpen,
   ChevronRight,
   Info,
-  Languages,
   LayoutDashboard,
   NotebookPen,
   Settings,
@@ -31,7 +30,6 @@ const GROUPS: Array<{ title: string; items: NavItem[] }> = [
     items: [
       { label: "Beranda", path: "/", icon: LayoutDashboard, match: ["home"] },
       { label: "Al-Qur'an", path: "/surah", icon: BookOpen, match: ["surah", "reader"] },
-      { label: "Terjemahan TAMSURA", path: "/terjemahan", icon: Languages, match: ["translation"] },
     ],
   },
   {
@@ -175,7 +173,7 @@ export function Sidebar({ route }: { route: Route }) {
               </div>
               <p className="mt-0.5 text-[13.5px] leading-relaxed text-sidebar-muted">
                 {online
-                  ? "78 surah beta tersedia; surah yang pernah dibuka tersimpan di perangkat."
+                  ? "114 surah tersedia; surah yang pernah dibuka tersimpan di perangkat."
                   : "Bacaan dari perangkat tetap tersedia. Data tidak dikirim ke mana pun."}
               </p>
             </div>
@@ -195,7 +193,7 @@ export function Sidebar({ route }: { route: Route }) {
           ) : null}
         </div>
         <div className="mt-4 px-1 text-[13.5px] leading-relaxed text-sidebar-muted">
-          Korpus beta · belum terverifikasi
+          Edisi beta · 114 surah
         </div>
       </div>
     </aside>

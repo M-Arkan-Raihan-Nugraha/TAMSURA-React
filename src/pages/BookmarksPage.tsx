@@ -49,8 +49,8 @@ export function BookmarksPage() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-[13.5px] font-bold uppercase tracking-[0.2em] text-gold">
-            <span className="h-px w-6 bg-gold/50" /> Koleksi pribadi
+          <div className="mb-2 text-[13.5px] font-bold uppercase tracking-[0.2em] text-gold">
+            Koleksi pribadi
           </div>
           <h1 className="font-serif text-[28px] font-semibold tracking-tight text-ink sm:text-[32px]">
             Ayat tersimpan

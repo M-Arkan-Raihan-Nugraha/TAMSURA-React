@@ -295,24 +295,18 @@ export function Toggle({
         aria-checked={checked}
         aria-label={`${label}: ${checked ? "aktif" : "nonaktif"}`}
         onClick={() => onChange(!checked)}
-        className="touch-target-lg -my-1 flex shrink-0 items-center justify-center rounded-full"
+        className={cn(
+          "inline-flex min-h-[44px] min-w-[104px] shrink-0 items-center justify-between gap-2 rounded-xl border px-3.5 text-[14.5px] font-semibold transition-colors",
+          checked
+            ? "border-brand bg-brand text-brand-ink"
+            : "border-line bg-sunken text-muted hover:border-gold/50 hover:text-ink"
+        )}
       >
         <span
           aria-hidden="true"
-          className={cn(
-            "relative h-8 w-14 rounded-full transition-colors duration-200",
-            checked ? "bg-brand" : "bg-line"
-          )}
-        >
-          <span
-            className={cn(
-              "absolute top-1 h-6 w-6 rounded-full shadow-sm transition-transform duration-200",
-              checked ? "translate-x-7 bg-brand-ink" : "translate-x-1"
-            )}
-            style={!checked ? { background: "var(--c-surface)" } : undefined}
-          />
-        </span>
-        <span className="sr-only">{checked ? "Aktif" : "Nonaktif"}</span>
+          className={cn("h-2.5 w-2.5 rounded-full", checked ? "bg-brand-ink" : "bg-faint")}
+        />
+        <span>{checked ? "Aktif" : "Mati"}</span>
       </button>
     </div>
   );

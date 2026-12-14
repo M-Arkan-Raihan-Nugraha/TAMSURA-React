@@ -20,7 +20,12 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
-  const dialogRef = useOverlayBehaviour(open, onClose);
+  const skipRestoreFocusRef = useRef(false);
+  const dialogRef = useOverlayBehaviour(open, onClose, () => {
+    const shouldRestore = !skipRestoreFocusRef.current;
+    skipRestoreFocusRef.current = false;
+    return shouldRestore;
+  });
   const titleId = useId();
 
   const [records, setRecords] = useState<VerseSearchRecord[]>([]);
@@ -62,11 +67,13 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
 
   const openHit = (hit: (typeof results)[number]) => {
     if (hit.disabled) return;
+    skipRestoreFocusRef.current = true;
     navigate(hit.verse !== undefined ? `/baca/${hit.surah}/${hit.verse}` : `/baca/${hit.surah}`);
     onClose();
   };
 
   const openSurah = (number: number) => {
+    skipRestoreFocusRef.current = true;
     navigate(`/baca/${number}`);
     onClose();
   };
@@ -103,7 +110,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="animate-sheet-in relative max-h-[86dvh] w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
+        className="animate-sheet-in relative max-h-[86dvh] w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl outline-none focus:outline-none focus-visible:outline-none"
         onKeyDown={onKeyDown}
       >
         <h2 id={titleId} className="sr-only">
@@ -118,7 +125,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             onChange={(event) => updateQuery(event.target.value)}
             placeholder="Cari surah atau ayat…"
             aria-label="Kata kunci pencarian"
-            className="min-h-12 min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-faint focus:outline-none"
+            className="min-h-12 min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-faint outline-none focus:outline-none focus-visible:outline-none"
           />
           {query ? (
             <button
@@ -159,23 +166,20 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                 ))}
               </div>
               <div className="mt-5 rounded-xl border border-line bg-canvas/60 p-3.5 text-[14px] leading-relaxed text-muted">
-                <span className="font-semibold text-ink">Pencarian korpus beta.</span> Indeks mencakup nama
-                114 surah dan isi {CORPUS_STATS.betaSurahs} surah beta yang terjemahannya lengkap. Surah yang
-                belum lengkap belum ikut dicari isinya. Untuk ayat tertentu, tulis misalnya{" "}
+                Ketik nama surah, kata dalam terjemahan, atau nomor ayat seperti{" "}
                 <span className="font-semibold text-ink">2:255</span> atau{" "}
                 <span className="font-semibold text-ink">Al-Baqarah 255</span>.
               </div>
             </div>
           ) : indexState === "loading" ? (
             <div className="px-4 py-10 text-center" role="status">
-              <p className="text-[15px] font-semibold text-ink">Memuat indeks pencarian beta…</p>
+              <p className="text-[15px] font-semibold text-ink">Memuat daftar pencarian…</p>
             </div>
           ) : results.length === 0 ? (
             <div className="px-4 py-10 text-center">
               <p className="font-serif text-[15px] font-semibold text-ink">Belum ada hasil untuk “{query}”</p>
               <p className="mx-auto mt-1.5 max-w-sm text-[14px] leading-relaxed text-muted">
-                Coba kata lain atau nama surah. Pencarian isi hanya mencakup {CORPUS_STATS.betaSurahs} surah
-                beta; surah yang terjemahannya belum lengkap belum ikut dicari.
+                Coba kata lain atau nama surah.
               </p>
             </div>
           ) : (
@@ -263,10 +267,10 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
           </span>
           <span className="hidden sm:inline">
             {indexState === "loading"
-              ? "Memuat indeks beta…"
+              ? "Memuat pencarian…"
               : indexState === "error"
-                ? "Indeks beta gagal dimuat"
-                : `Korpus beta ${CORPUS_STATS.betaSurahs} surah · belum terverifikasi`}
+                ? "Pencarian gagal dimuat"
+                : `${CORPUS_STATS.betaSurahs} surah · Edisi beta`}
           </span>
         </div>
       </div>

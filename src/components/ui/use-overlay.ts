@@ -12,8 +12,12 @@ import { focusableElements, nextFocusIndex } from "@/components/ui/focus-trap";
  *
  * Pasang ref yang dikembalikan pada elemen dialog.
  */
-export function useOverlayBehaviour(open: boolean, onClose: () => void) {
+export function useOverlayBehaviour(open: boolean, onClose: () => void, shouldRestoreFocus?: () => boolean) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const restoreRef = useRef(shouldRestoreFocus);
+  useEffect(() => {
+    restoreRef.current = shouldRestoreFocus;
+  });
 
   useEffect(() => {
     if (!open) return;
@@ -53,7 +57,9 @@ export function useOverlayBehaviour(open: boolean, onClose: () => void) {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown, true);
-      if (previouslyFocused?.isConnected) previouslyFocused.focus();
+      if ((!restoreRef.current || restoreRef.current()) && previouslyFocused?.isConnected) {
+        previouslyFocused.focus();
+      }
     };
   }, [open, onClose]);
 

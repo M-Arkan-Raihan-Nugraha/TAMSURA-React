@@ -8,7 +8,6 @@ import {
   Languages,
   NotebookPen,
   Play,
-  Sparkles,
   Target,
 } from "lucide-react";
 import { Badge, ProgressRing, SectionHeading, SurahStar } from "@/components/ui/primitives";
@@ -58,17 +57,15 @@ export function HomePage() {
     <div className="space-y-6 lg:space-y-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-[13.5px] font-bold uppercase tracking-[0.2em] text-gold">
-            <span className="h-px w-6 bg-gold/50" />
+          <div className="mb-2 text-[13.5px] font-bold uppercase tracking-[0.2em] text-gold">
             {greeting()}, sahabat
           </div>
           <h1 className="max-w-2xl font-serif text-[27px] font-semibold leading-[1.2] tracking-tight text-ink sm:text-[32px]">
             Tenangkan hati, mulai dari satu ayat.
           </h1>
           <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-muted">
-            TAMSURA (Terjemahan Alquran Menurut Sunnah Rasul) untuk pembaca 40+ dan lansia. Beta ini
-            menampilkan {CORPUS_STATS.betaSurahs} surah yang terjemahannya lengkap dari database legacy;
-            statusnya masih belum terverifikasi.
+            TAMSURA (Terjemahan Alquran Menurut Sunnah Rasul), edisi beta {CORPUS_STATS.betaSurahs} surah
+            lengkap.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -236,11 +233,11 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="grid gap-4 lg:grid-cols-3">
+      <section className="grid items-start gap-4 lg:grid-cols-3">
         <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-5 lg:col-span-2 sm:p-6">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-2">
-              <Sparkles size={14} className="text-gold" />
+              <BookOpen size={14} className="text-gold" />
               <span className="text-[13.5px] font-bold uppercase tracking-[0.16em] text-gold">
                 Ayat hari ini
               </span>
@@ -307,9 +304,9 @@ export function HomePage() {
           </p>
           <ul className="mt-4 space-y-2">
             {[
-              "Catatan kaki legacy bernomor",
-              "Surah belum lengkap tidak ditampilkan",
-              "Status belum terverifikasi dinyatakan terbuka",
+              "Catatan kaki TAMSURA bernomor",
+              "114 surah lengkap tersedia",
+              "Edisi beta dengan keterangan sumber per ayat",
             ].map((item) => (
               <li key={item} className="flex items-center gap-2 text-[13.5px] text-ink/80">
                 <span className="h-1 w-1 rounded-full bg-gold" />
@@ -317,13 +314,6 @@ export function HomePage() {
               </li>
             ))}
           </ul>
-          <button
-            type="button"
-            onClick={() => navigate("/terjemahan")}
-            className="touch-target mt-3 inline-flex items-center gap-1.5 rounded-lg px-2 text-[15px] font-semibold text-gold hover:opacity-80"
-          >
-            Lihat status terjemahan <ArrowRight size={12} />
-          </button>
         </div>
       </section>
 
@@ -366,8 +356,8 @@ export function HomePage() {
           <div>
             <div className="text-[14px] font-semibold text-ink">Datamu tetap milikmu.</div>
             <p className="mt-0.5 text-[13.5px] leading-relaxed text-muted">
-              Ayat tersimpan, catatan, dan terakhir dibaca disimpan di perangkat ini — tidak ada akun, tidak
-              ada pelacakan.
+              Ayat tersimpan, catatan, dan terakhir dibaca disimpan di perangkat ini, tanpa akun dan tanpa
+              pelacakan.
             </p>
           </div>
         </div>

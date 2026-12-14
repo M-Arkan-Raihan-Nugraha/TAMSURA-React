@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen, WifiOff } from "lucide-react";
+import { ArrowUpRight, WifiOff } from "lucide-react";
 import { SurahStar } from "@/components/ui/primitives";
 import { getSurahCorpusStatus, isSurahAvailable } from "@/data/surahs";
 import { navigate } from "@/hooks/use-hash-route";
@@ -68,14 +68,6 @@ export function SurahCard({
       />
       <div className="relative flex items-start justify-between">
         <SurahStar number={surah.number} size={40} tone={available ? "brand" : "gold"} />
-        <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-line/80 bg-canvas/80 px-2.5 py-1 text-[12.5px] font-semibold uppercase tracking-[0.04em] text-muted">
-          {available ? (
-            <BookOpen size={9} className="text-emerald-600 dark:text-emerald-400" />
-          ) : (
-            <WifiOff size={9} className="text-gold" />
-          )}
-          {statusLabel}
-        </span>
       </div>
 
       <div className="relative mt-4 flex items-end justify-between gap-2">
