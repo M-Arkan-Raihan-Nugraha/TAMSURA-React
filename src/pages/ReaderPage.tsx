@@ -514,9 +514,10 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
       <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-gold/30 bg-gold-soft/40 px-3.5 py-3">
         <WifiOff size={14} className="mt-0.5 shrink-0 text-gold" />
         <p className="text-[13.5px] leading-relaxed text-ink/85">
-          <span className="font-semibold">Korpus beta:</span> surah ini termasuk {CORPUS_STATS.betaSurahs}{" "}
-          surah yang terjemahannya lengkap dari database legacy. Teks Arab dan terjemahan masih{" "}
-          <span className="font-semibold">belum terverifikasi</span> dan menunggu peninjauan Kan/keluarga.
+          <span className="font-semibold">Korpus lengkap ({CORPUS_STATS.betaSurahs} surah):</span> teks Arab
+          mengacu pada Mushaf Standar Indonesia (Kemenag RI). Terjemahan dan catatan kaki utama berasal dari
+          APK TAMSURA, sedangkan ayat yang kosong di APK dilengkapi dari Kemenag RI dengan keterangan pada
+          tiap ayat.
         </p>
       </div>
 

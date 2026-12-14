@@ -2,27 +2,17 @@ import { cn } from "@/utils/cn";
 
 export function LogoMark({ className, size = 40 }: { className?: string; size?: number }) {
   return (
-    <svg
+    <img
+      src="./icons/logo-mark.png"
+      alt=""
       width={size}
       height={size}
-      viewBox="0 0 48 48"
-      fill="none"
       aria-hidden="true"
-      className={cn("shrink-0", className)}
-    >
-      <rect width="48" height="48" rx="14" fill="currentColor" />
-      <g stroke="#D9B77F" strokeWidth="1.1" opacity="0.92">
-        <rect x="10.5" y="10.5" width="27" height="27" rx="3" />
-        <rect x="10.5" y="10.5" width="27" height="27" rx="3" transform="rotate(45 24 24)" />
-      </g>
-      <path d="M28.6 18.8a6.6 6.6 0 1 0 0 10.4 6.9 6.9 0 0 1-1.5-5.2 6.9 6.9 0 0 1 1.5-5.2Z" fill="#F6F1E4" />
-      <path
-        d="M17.2 30.6h13.6M20.4 26.6c0-2.1 1.6-3.8 3.6-3.8s3.6 1.7 3.6 3.8"
-        stroke="#D9B77F"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-      />
-    </svg>
+      className={cn(
+        "shrink-0 rounded-xl border border-gold/25 bg-white object-contain p-0.5 shadow-xs",
+        className
+      )}
+    />
   );
 }
 

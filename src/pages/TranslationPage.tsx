@@ -63,10 +63,10 @@ export function TranslationPage() {
           </div>
           <div className="mt-7 grid grid-cols-2 gap-2.5 border-t border-line/80 pt-5 sm:grid-cols-4">
             {[
-              { value: `${CORPUS_STATS.betaSurahs}`, label: "surah di beta" },
-              { value: `${CORPUS_STATS.betaVerses}`, label: "ayat berterjemahan" },
+              { value: `${CORPUS_STATS.betaSurahs}`, label: "surah lengkap" },
+              { value: `${CORPUS_STATS.tamsuraVerses}`, label: "ayat TAMSURA" },
+              { value: `${CORPUS_STATS.kemenagFallbackVerses}`, label: "ayat Kemenag RI" },
               { value: `${CORPUS_STATS.betaFootnoteEntries}`, label: "catatan kaki" },
-              { value: `${CORPUS_STATS.emptyTranslationRefs}`, label: "ayat menunggu pelengkapan" },
             ].map((stat) => (
               <div key={stat.label}>
                 <div className="font-serif text-[24px] font-semibold leading-none text-ink">{stat.value}</div>
@@ -121,15 +121,17 @@ export function TranslationPage() {
       </section>
 
       <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
-        <h2 className="font-serif text-[19px] font-semibold text-ink">Pekerjaan yang masih tersisa</h2>
+        <h2 className="font-serif text-[19px] font-semibold text-ink">Catatan peninjauan korpus</h2>
         <ul className="mt-3 space-y-2.5 text-[14.5px] leading-relaxed text-muted">
           <li>
-            Melengkapi {CORPUS_STATS.emptyTranslationRefs} referensi terjemahan kosong pada{" "}
-            {CORPUS_STATS.incompleteSurahs} surah, oleh Kan/keluarga dari sumber TAMSURA yang sah.
+            {CORPUS_STATS.kemenagFallbackVerses} ayat yang kosong di APK legacy telah dilengkapi dengan
+            terjemahan Kemenag RI dan diberi keterangan sumber pada tiap ayat.
           </li>
-          <li>Memutuskan catatan kaki yang hilang pada Al-A'raf ayat 135.</li>
-          <li>Mencocokkan teks Arab legacy dengan mushaf standar Indonesia dan mencatat perbedaannya.</li>
-          <li>Memverifikasi teks Arab, terjemahan, dan catatan kaki sebelum rilis publik lengkap.</li>
+          <li>
+            Catatan kaki yang hilang atau kosong di APK (7:135, 3:66, dan 3:142) ditampilkan dengan keterangan
+            belum tersedia di sumber APK TAMSURA.
+          </li>
+          <li>Seluruh 6.236 ayat telah memakai teks Arab Mushaf Standar Indonesia (Kemenag RI).</li>
         </ul>
       </section>
     </div>

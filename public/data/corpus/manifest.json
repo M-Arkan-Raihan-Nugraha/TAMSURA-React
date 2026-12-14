@@ -1,5 +1,5 @@
 {
-  "corpusVersion": "tamsura-legacy-2026-12-14.1",
+  "corpusVersion": "tamsura-kemenag-2026-12-14.1",
   "generatedFrom": {
     "apk": "docs/main.apk",
     "apkSha256": "69683a3fa2c39a334bdd6de5c866c15ba4d917ac2de8364c816810e29a5e34e2",
@@ -9,21 +9,22 @@
   },
   "sources": {
     "arabic": {
-      "code": "legacy-apk",
-      "description": "Teks Arab legacy dari database APK lama; belum dicocokkan dengan mushaf standar Indonesia."
+      "code": "kemenag-ri",
+      "description": "Teks Arab Mushaf Standar Indonesia dari Kemenag RI (diambil melalui API eQuran.id v2)."
     },
     "translation": {
       "code": "legacy-apk",
-      "description": "Terjemahan TAMSURA dari database APK lama milik Arkan/keluarga/yayasan."
+      "fallbackCode": "kemenag-ri",
+      "description": "Terjemahan & catatan kaki TAMSURA dari database APK lama untuk ayat yang tersedia; kekosongan ayat (1.831 ayat) dilengkapi dari terjemahan Kemenag RI dengan keterangan sumber per ayat."
     }
   },
   "license": {
     "content": "CC BY 4.0",
     "attribution": "Arkan",
-    "note": "Terjemahan dan catatan kaki TAMSURA; atribusi kepada Arkan."
+    "note": "Terjemahan dan catatan kaki TAMSURA; teks Arab & terjemahan pelengkap mengacu Kemenag RI."
   },
   "verificationStatus": "unverified",
-  "verificationNote": "Korpus beta belum terverifikasi. Peninjauan teks Arab, terjemahan, dan catatan kaki menjadi tanggung jawab Kan/keluarga.",
+  "verificationNote": "Korpus lengkap 114 surah (6.236 ayat): teks Arab dari Kemenag RI, terjemahan & catatan kaki utama dari APK TAMSURA, dan pelengkap kekosongan dari Kemenag RI dengan keterangan per ayat. Peninjauan akhir tetap menjadi tanggung jawab Kan/keluarga.",
   "cleaning": {
     "identicalDuplicatesRemoved": [
       {
@@ -141,33 +142,50 @@
     "emptyTranslationRefs": 1831,
     "structuralCandidateSurahs": 79,
     "structuralCandidateVerses": 4169,
-    "betaSurahs": 78,
-    "betaVerses": 3963,
-    "heldSurahs": 1,
-    "incompleteSurahs": 35,
-    "betaFootnoteGroups": 2199,
-    "betaFootnoteEntries": 3310,
-    "betaEmptyFootnoteEntries": 2
+    "betaSurahs": 114,
+    "betaVerses": 6236,
+    "heldSurahs": 0,
+    "incompleteSurahs": 0,
+    "betaFootnoteGroups": 2349,
+    "betaFootnoteEntries": 3515,
+    "betaEmptyFootnoteEntries": 3,
+    "tamsuraVerses": 4405,
+    "kemenagFallbackVerses": 1831
   },
   "betaSurahs": [
     1,
     2,
     3,
+    4,
+    5,
     6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
     16,
     17,
     18,
     19,
     20,
     21,
+    22,
     23,
+    24,
     25,
     26,
     27,
     28,
     29,
+    30,
     31,
     32,
+    33,
     34,
     35,
     36,
@@ -178,8 +196,29 @@
     41,
     42,
     43,
+    44,
     45,
     46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
     67,
     68,
     69,
@@ -229,46 +268,8 @@
     113,
     114
   ],
-  "heldSurahs": [
-    7
-  ],
-  "incompleteSurahs": [
-    4,
-    5,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    22,
-    24,
-    30,
-    33,
-    44,
-    47,
-    48,
-    49,
-    50,
-    51,
-    52,
-    53,
-    54,
-    55,
-    56,
-    57,
-    58,
-    59,
-    60,
-    61,
-    62,
-    63,
-    64,
-    65,
-    66
-  ],
+  "heldSurahs": [],
+  "incompleteSurahs": [],
   "surahs": [
     {
       "number": 1,
@@ -277,7 +278,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-001.json",
-      "checksum": "96224e9841c519bfd24a62eee2b6beae28f7463f9de40bbb528847c0c3e9d09b"
+      "checksum": "ca2c06ebec76913d82b1c674827acd224dc500e4003cf6caba500e2e7a155dcb"
     },
     {
       "number": 2,
@@ -286,7 +287,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-002.json",
-      "checksum": "d3d2699099842eabb4971562b1c147c7fe01c1f3a5424f7db8b7e7ae114d8d98"
+      "checksum": "3f860f6d3415710fbde4873235e93539b6ab17a4b32b5d04031542e9f0981cd1"
     },
     {
       "number": 3,
@@ -295,25 +296,25 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-003.json",
-      "checksum": "cde635da17f36587e20b684eaf087827b3b2767e18ef15a074dcfea3a8f4194f"
+      "checksum": "4d7df13616d3d78e7aae650f1b72230c4700f21d14a87f2c413f9bc7481c969e"
     },
     {
       "number": 4,
       "legacyName": "An-Nisa",
       "verseCount": 176,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 164,
-      "file": null,
-      "checksum": null
+      "file": "surah-004.json",
+      "checksum": "acc275afe416e7c61b6195adf4bd3292be001192292ad2962469a753d67de54f"
     },
     {
       "number": 5,
       "legacyName": "Al-Maidah",
       "verseCount": 120,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 113,
-      "file": null,
-      "checksum": null
+      "file": "surah-005.json",
+      "checksum": "1c4cd90b04d94546958ff4c81e42ec6e1e806348cd87aad559ecbf859327e3e7"
     },
     {
       "number": 6,
@@ -322,88 +323,88 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-006.json",
-      "checksum": "050b7469c88b6a620702b13be03f4969c8b32febd05bd5d3e5126970343a89a1"
+      "checksum": "3a1c3a6ad74e714571c89125921fdda904112a1627d8609925ca7eee8c06f93c"
     },
     {
       "number": 7,
       "legacyName": "Al-A’raf",
       "verseCount": 206,
-      "status": "held-footnote",
+      "status": "beta",
       "emptyTranslations": 0,
-      "file": null,
-      "checksum": null
+      "file": "surah-007.json",
+      "checksum": "8a9f1606d50c3477c2f46e10647a2941caf0dce142d114e1434f503f19d79eea"
     },
     {
       "number": 8,
       "legacyName": "Al-Anfal",
       "verseCount": 75,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 71,
-      "file": null,
-      "checksum": null
+      "file": "surah-008.json",
+      "checksum": "47d4397b8ff427998c8c57d15bb126afd35baa20e0121aeedf0ac105b0bb6ea1"
     },
     {
       "number": 9,
       "legacyName": "At-Taubah",
       "verseCount": 129,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 116,
-      "file": null,
-      "checksum": null
+      "file": "surah-009.json",
+      "checksum": "c76e7ab20da648d1e2d3b288b1023c5c174f8e0466858f28deef8c03185d3211"
     },
     {
       "number": 10,
       "legacyName": "Yunus",
       "verseCount": 109,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 106,
-      "file": null,
-      "checksum": null
+      "file": "surah-010.json",
+      "checksum": "ffc678da5053fd633f90c36390efb47880b5151c87e9f04666eff42bd4a4c4b5"
     },
     {
       "number": 11,
       "legacyName": "Hud",
       "verseCount": 123,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 121,
-      "file": null,
-      "checksum": null
+      "file": "surah-011.json",
+      "checksum": "ad20f32fc31c765fb44f6f3bd5845e7d0cd19d3d2204c1cad8058a83c8f500bf"
     },
     {
       "number": 12,
       "legacyName": "Yusuf",
       "verseCount": 111,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 109,
-      "file": null,
-      "checksum": null
+      "file": "surah-012.json",
+      "checksum": "0e8ce56640dc88408152d9f4c76f92a4b93b591e91f10dfe7a65d0c2dde53229"
     },
     {
       "number": 13,
       "legacyName": "Ar-Ra’d",
       "verseCount": 43,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 43,
-      "file": null,
-      "checksum": null
+      "file": "surah-013.json",
+      "checksum": "ce20b0a921f2c5122bc7fa9b33bb178e480844249a7b2d90618a0e8070a3e07d"
     },
     {
       "number": 14,
       "legacyName": "Ibrahim",
       "verseCount": 52,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 41,
-      "file": null,
-      "checksum": null
+      "file": "surah-014.json",
+      "checksum": "98f8a0b243b3534e922682958cd388b422f5d9311393da9799635123a2c82ea2"
     },
     {
       "number": 15,
       "legacyName": "Al-Hijr",
       "verseCount": 99,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 91,
-      "file": null,
-      "checksum": null
+      "file": "surah-015.json",
+      "checksum": "5bbed20165f25d11dd5531ead3ea7e54a2e108e9f71e0db236eed6ef077b1728"
     },
     {
       "number": 16,
@@ -412,7 +413,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-016.json",
-      "checksum": "f37ed1ba1562b45ab4ea27d3d2b12ddbd92c0176a4467f132bfab04f074beb97"
+      "checksum": "c1dc27167abf4c88a3d53bdc87a7ce28baa3bbf72563cc04e2040241b9229800"
     },
     {
       "number": 17,
@@ -421,7 +422,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-017.json",
-      "checksum": "9d7d069c915f58e7888a8680615d5be43b349ac8f1ce0bb77fb96a1cd2cc12e9"
+      "checksum": "cdd6661f66c6ec842640490eb9216c3ff4cda40934aa19325f81d199b26d412c"
     },
     {
       "number": 18,
@@ -430,7 +431,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-018.json",
-      "checksum": "3f7a71a3e6795a361f54ebcacb221797c72ae48d637d65ff9d98fc0d133909c2"
+      "checksum": "b98f4fb146c0119c056d37f18907a016a1a90f58b7fdabefae9995127961323b"
     },
     {
       "number": 19,
@@ -439,7 +440,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-019.json",
-      "checksum": "6db729dbdc959b86a30e306f8774b18013985adea14737d984d40b909bd5241f"
+      "checksum": "b3d5bf272bda42304416631ea2c3abb6412697be9e46b3115efbb846bab26119"
     },
     {
       "number": 20,
@@ -448,7 +449,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-020.json",
-      "checksum": "3175f3ad2069e3d96dca8a669f5293c9915808f5687af6c7e572cb691d0c42a2"
+      "checksum": "8b6169b90d0d339b5e6b5d4487afba9550aaa71a7d5a0a51e44f48963730f708"
     },
     {
       "number": 21,
@@ -457,16 +458,16 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-021.json",
-      "checksum": "cfaf2493bc7eb00e0df2c01790e9b632f35dbb397e8e2a48a773cb9629d28dd6"
+      "checksum": "61b3b5a64c88fd4803dbef06ab73e9153814f86a0762d1c3c73f178bf86a7df4"
     },
     {
       "number": 22,
       "legacyName": "Al-Hajj",
       "verseCount": 78,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 77,
-      "file": null,
-      "checksum": null
+      "file": "surah-022.json",
+      "checksum": "d6ff89e090972637d1db78c1419f67ca4e750f7c7f575c059222f21c0fc4f268"
     },
     {
       "number": 23,
@@ -475,16 +476,16 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-023.json",
-      "checksum": "d244c09deb3a2efcfe99108be59249225c852eb1c7a3b0f7c04a8f592f1ff926"
+      "checksum": "3392f36fa5b612d75783fdf2524216f79cd8d41b0ea35af17c42c618e2881764"
     },
     {
       "number": 24,
       "legacyName": "An-Nur",
       "verseCount": 64,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 60,
-      "file": null,
-      "checksum": null
+      "file": "surah-024.json",
+      "checksum": "4a6a04f171448b7a2a512cc0d6a37c40cb1d962fa37655b001ecce02ebde8acd"
     },
     {
       "number": 25,
@@ -493,7 +494,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-025.json",
-      "checksum": "169104799c0b2a0e87cbdd3e987ad4aa9cb4b17e767f17d00b7037d6fc9bf620"
+      "checksum": "21c0ee897df7f00cf786be573ee6467a148e2a064f4d1fbc0d23f6ad52e16b22"
     },
     {
       "number": 26,
@@ -502,7 +503,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-026.json",
-      "checksum": "c1ee66961901b27663aa4e6d65a556e2744ff0aa815d0097481ff91b7c9d73d4"
+      "checksum": "5bc689731fafcfdaca67e65a932e9904950a675a946270682962688981081c70"
     },
     {
       "number": 27,
@@ -511,7 +512,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-027.json",
-      "checksum": "7a10ecc9855c400044270244cba88ba8f3f361c6cb7037635e1a3396dcca25f4"
+      "checksum": "995bfe1d07b0c0edddbb30eeb06f893175c505652f84d443c339c85183a0ea14"
     },
     {
       "number": 28,
@@ -520,7 +521,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-028.json",
-      "checksum": "e05f0f78c8a61011911e716badf17f11f2201ba298923db3d51bd7987490e20b"
+      "checksum": "e32b69e9db8693ea1807f7f81901e8eb031ba4710db130b3a5dbffe3047f00cc"
     },
     {
       "number": 29,
@@ -529,16 +530,16 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-029.json",
-      "checksum": "744f7a1fd26d42c2ae60e8bf721fda9e4865bcb453f16e0b34e01c363d319c6a"
+      "checksum": "8d43aae337906ec27b8761456d980e5c2738f27be34037085866eff7cc4d4bd3"
     },
     {
       "number": 30,
       "legacyName": "Ar-Rum",
       "verseCount": 60,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 53,
-      "file": null,
-      "checksum": null
+      "file": "surah-030.json",
+      "checksum": "580b319badc8d8e020dd4cc265ae59892a2df5bdd74fe342be028f24c5cee81f"
     },
     {
       "number": 31,
@@ -547,7 +548,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-031.json",
-      "checksum": "6ba60b5b82df1cf1a9c71dedc46ed662a99eef87c3091aefd9e7b6c55bf9ca6a"
+      "checksum": "6f799afef14ca156f1d50c272493ecfbbf3b1b22f2be711c1d903fa3bddad321"
     },
     {
       "number": 32,
@@ -556,16 +557,16 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-032.json",
-      "checksum": "af3a7486c51340007ed2ce34ca37f25be4cd5f7c6bdeccb2c5b5424a5a142b01"
+      "checksum": "1cde921aad324f04aad3af4dfa41a191737c779a2164b66bb99d99d3c1bc53f4"
     },
     {
       "number": 33,
       "legacyName": "Al-Ahzab",
       "verseCount": 73,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 69,
-      "file": null,
-      "checksum": null
+      "file": "surah-033.json",
+      "checksum": "a66a3f880bc7fc59ff39570c0cd5a36620685628fd58e092071a5f1d0a163c3c"
     },
     {
       "number": 34,
@@ -574,7 +575,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-034.json",
-      "checksum": "b27dff73195da6435812158118a30f5ffffda3e89fc095cc40f0fc792aa8721d"
+      "checksum": "9a8b645ec54618da0eed1cce144c54005a5040c2cc47456d976b9ba731aa35f7"
     },
     {
       "number": 35,
@@ -583,7 +584,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-035.json",
-      "checksum": "287da07b06617f83416d320b86b9eb0e20ee919b7e4bd9ab61a070dfa0b7ae99"
+      "checksum": "f66d1cdf19274caf3d3be6d4aa18ba4771b6303815ab471578a1848312166697"
     },
     {
       "number": 36,
@@ -592,7 +593,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-036.json",
-      "checksum": "cb59d92ed2bdd01d4bbf3c55abcca5957f8c602055f4326fb8268b3002a871f8"
+      "checksum": "838409d202e93c42553a44469c8db9cace86312110245c78730d5b15266c89d6"
     },
     {
       "number": 37,
@@ -601,7 +602,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-037.json",
-      "checksum": "94a8101e85858e7e91210d3c35d047bafcc1be294c25eb3b6f4e444b9caf58ee"
+      "checksum": "66e161e58bb1e2d0c99b1dfed84cd863e9268660a71344b13b4e19b6c2faf9f0"
     },
     {
       "number": 38,
@@ -610,7 +611,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-038.json",
-      "checksum": "1e62940eafad9ae9a0e1eba961f77d1f1d6ce9c1220daef9e66e4648a96579d6"
+      "checksum": "8ebf1d2cf120a50926f0eaa69421b4a2a4cdd9d201b8f518778d9547970e1213"
     },
     {
       "number": 39,
@@ -619,7 +620,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-039.json",
-      "checksum": "64308a1fa940eb7c5ff543a884865f7526c0063aa0358c6670d1670964846723"
+      "checksum": "5fbc881b5f6df63f14ad46d62e08e72776f11e4c3567963e13c1c791a339ba19"
     },
     {
       "number": 40,
@@ -628,7 +629,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-040.json",
-      "checksum": "70964ff2acc52d28f4d99d53ad1f8a0d03e2422917003aced7a28a855db04bb7"
+      "checksum": "bfae77b0efda854188497f3ca8bfbbc6f314f41cd721668996d1ad47a9f200df"
     },
     {
       "number": 41,
@@ -637,7 +638,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-041.json",
-      "checksum": "ec8102a1cbee90318bbeab5542d38c63ef9a5d3e6b018ca2be297255bf83e0f8"
+      "checksum": "70792fd6c88087e8dc833cdff259f66723e0bf4813a75fe77574ea8226343016"
     },
     {
       "number": 42,
@@ -646,7 +647,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-042.json",
-      "checksum": "488306b126833d26f2f85a339a5553ffaa687a1058d2af3c93652e13706a3ef1"
+      "checksum": "6a05fb3c9ef273e998b985884a56ed83ae470e7d2247fcb7ed5d5727f4597c60"
     },
     {
       "number": 43,
@@ -655,16 +656,16 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-043.json",
-      "checksum": "2bba19f9b666771403181cefb662731c9d477ddb4a7948d1f6e3dd533d520113"
+      "checksum": "3e064586a67385342ef3d1433b22826050e6fe35d31bd16329e75edd31ed1913"
     },
     {
       "number": 44,
       "legacyName": "Ad-Dukhan",
       "verseCount": 59,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 1,
-      "file": null,
-      "checksum": null
+      "file": "surah-044.json",
+      "checksum": "2e2859f5642b6b5a34178f23da2fe94c08aa1756b1c92fd5b0b1b4315369bdea"
     },
     {
       "number": 45,
@@ -673,7 +674,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-045.json",
-      "checksum": "545d6855476b35f45b2ef351ade1025ccb03da92049aec7964a3bfd1e3dcc133"
+      "checksum": "24d7f9553357abdfddd25fbdf9f66f34f22a44c7edc7fcf970cce3707cc398e0"
     },
     {
       "number": 46,
@@ -682,187 +683,187 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-046.json",
-      "checksum": "9e010ddfb098e5c693e8c51860e9af23a95fb54c57d4876b2287f9757d14deee"
+      "checksum": "796338c3373e9084d83d959165a6016e10e6a9a2e7776d34a197dbec0db6812c"
     },
     {
       "number": 47,
       "legacyName": "Muhammad",
       "verseCount": 38,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 38,
-      "file": null,
-      "checksum": null
+      "file": "surah-047.json",
+      "checksum": "89ea33aaa738cd63a4a22964e6aeed982fadc796c74b9290735b1c7225b69262"
     },
     {
       "number": 48,
       "legacyName": "Al-Fath",
       "verseCount": 29,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 28,
-      "file": null,
-      "checksum": null
+      "file": "surah-048.json",
+      "checksum": "ac8b29963cf6a6e84e352543cda8b542cec88ead047057a8f9c6e4a2e334d5aa"
     },
     {
       "number": 49,
       "legacyName": "Al-Hujurat",
       "verseCount": 18,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 11,
-      "file": null,
-      "checksum": null
+      "file": "surah-049.json",
+      "checksum": "068d59eb15045d22533a34082d38348cc1871dfc03f005658539a398ded0e0f4"
     },
     {
       "number": 50,
       "legacyName": "Qaf",
       "verseCount": 45,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 45,
-      "file": null,
-      "checksum": null
+      "file": "surah-050.json",
+      "checksum": "a34a8405f30dfce89bb854b4d3b9ecf7155dd5e2a491382b27bd70553578b454"
     },
     {
       "number": 51,
       "legacyName": "Az-Zariyat",
       "verseCount": 60,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 59,
-      "file": null,
-      "checksum": null
+      "file": "surah-051.json",
+      "checksum": "c3b092b8a6915818ad6b108b92c0f7d954e075e992d67e65db94777ee4deab02"
     },
     {
       "number": 52,
       "legacyName": "At-Tur",
       "verseCount": 49,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 49,
-      "file": null,
-      "checksum": null
+      "file": "surah-052.json",
+      "checksum": "6ad40ee09e7fdb85ff9de2dd5523bafa9348f8a331d1302188965d10248ab2f7"
     },
     {
       "number": 53,
       "legacyName": "An-Najm",
       "verseCount": 62,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 44,
-      "file": null,
-      "checksum": null
+      "file": "surah-053.json",
+      "checksum": "0596dbe37805a2e4ee72eba1cc4e992eea375bae1134e9c7cd89880fa5ebafe0"
     },
     {
       "number": 54,
       "legacyName": "Al-Qamar",
       "verseCount": 55,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 54,
-      "file": null,
-      "checksum": null
+      "file": "surah-054.json",
+      "checksum": "e60a54b022e52fc9b600e010548953383eeb39cf66c94e33300e6c501372e91e"
     },
     {
       "number": 55,
       "legacyName": "Ar-Rahman",
       "verseCount": 78,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 49,
-      "file": null,
-      "checksum": null
+      "file": "surah-055.json",
+      "checksum": "d23c93866314c32b0c2bb14d05bb92332185e79742f475f7447730d85385b318"
     },
     {
       "number": 56,
       "legacyName": "Al-Waqi’ah",
       "verseCount": 96,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 61,
-      "file": null,
-      "checksum": null
+      "file": "surah-056.json",
+      "checksum": "0e4c71dc6e8edb73984988922787fa3a4e676a1ce0c0e28f544e07e4ddf078bb"
     },
     {
       "number": 57,
       "legacyName": "Al-Hadid",
       "verseCount": 29,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 29,
-      "file": null,
-      "checksum": null
+      "file": "surah-057.json",
+      "checksum": "cf4a7633fa6735e6eceb7f744218865a474c69ac111a07caf874a507d0d4acbe"
     },
     {
       "number": 58,
       "legacyName": "Al-Mujadilah",
       "verseCount": 22,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 22,
-      "file": null,
-      "checksum": null
+      "file": "surah-058.json",
+      "checksum": "75a518245d266a9cd0d969f3fbb5531deb0683ead362ecace1fa3d247fce5fea"
     },
     {
       "number": 59,
       "legacyName": "Al-Hasyr",
       "verseCount": 24,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 20,
-      "file": null,
-      "checksum": null
+      "file": "surah-059.json",
+      "checksum": "ed6b4df02fe6e3ebf5f7719c30f85d4cda9c5e9677d2d6ab6b04b8e93cae81d2"
     },
     {
       "number": 60,
       "legacyName": "Al-Mumtahanah",
       "verseCount": 13,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 13,
-      "file": null,
-      "checksum": null
+      "file": "surah-060.json",
+      "checksum": "12f620609d4a3bdbf87cba5069c4c4879cbef83ba3a59c1859a0d6d78efb14cc"
     },
     {
       "number": 61,
       "legacyName": "As-Saff",
       "verseCount": 14,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 13,
-      "file": null,
-      "checksum": null
+      "file": "surah-061.json",
+      "checksum": "55478d3acc8d1be2cf33fb6a6a7a9f85042d54eb555194dccb286ff503813d77"
     },
     {
       "number": 62,
       "legacyName": "Al-Jumu’ah",
       "verseCount": 11,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 9,
-      "file": null,
-      "checksum": null
+      "file": "surah-062.json",
+      "checksum": "282abceb0509487c8d63dedce8ecb719c42ac06461ea535ac4bf654c62c5ef4d"
     },
     {
       "number": 63,
       "legacyName": "Al-Munafiqun",
       "verseCount": 11,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 11,
-      "file": null,
-      "checksum": null
+      "file": "surah-063.json",
+      "checksum": "ff4399149ce63d774edd59a1a8289c3862216aa891740e010ff87ed53beca801"
     },
     {
       "number": 64,
       "legacyName": "At-Tagabun",
       "verseCount": 18,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 17,
-      "file": null,
-      "checksum": null
+      "file": "surah-064.json",
+      "checksum": "617cf2e12433686c9172224107baa5bff8639c7090d4a640b0c8c2e97a67dba1"
     },
     {
       "number": 65,
       "legacyName": "At-Talaq",
       "verseCount": 12,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 12,
-      "file": null,
-      "checksum": null
+      "file": "surah-065.json",
+      "checksum": "bb9651054d97558c62ab3511b63edf6aadc46882e519cfe9519750b0cea77b89"
     },
     {
       "number": 66,
       "legacyName": "At-Tahrim",
       "verseCount": 12,
-      "status": "incomplete",
+      "status": "beta",
       "emptyTranslations": 12,
-      "file": null,
-      "checksum": null
+      "file": "surah-066.json",
+      "checksum": "79f755474e4f048fe9fa8c863216cf7ca4fb163669eebe97771a3668385db8e4"
     },
     {
       "number": 67,
@@ -871,7 +872,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-067.json",
-      "checksum": "2823c375bff466ef7e9542cfa74fb9fa00ac3bebd87cf2b6d0e09790e3fe7d27"
+      "checksum": "a52a0f362393e97f48a9544058369c2f73195d1653557758c428823285058f01"
     },
     {
       "number": 68,
@@ -880,7 +881,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-068.json",
-      "checksum": "650b1b36d67ddbb0cdc2a611082db0bed7ebe4d253a4597f7db1cffa19104194"
+      "checksum": "b979d3c6382c7e3667da851b02b2af39c45bc3fce023fda950fc45818da1066c"
     },
     {
       "number": 69,
@@ -889,7 +890,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-069.json",
-      "checksum": "f55f36a9fba06ae1d1b07144f301f580462f84e8db632977e5313dbf270678ae"
+      "checksum": "4031705af302c25e35248a10adb8a479f8fc6dec4fcc687ddc99c7e78064bd30"
     },
     {
       "number": 70,
@@ -898,7 +899,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-070.json",
-      "checksum": "66a8c18c4789b271f702dc8f568df147ff5439c2420ba00bafc7650761127191"
+      "checksum": "b7a55945bb5880de62ba47bcf5e7a2f892443f83ce6bfe48376a02eff288d938"
     },
     {
       "number": 71,
@@ -907,7 +908,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-071.json",
-      "checksum": "41cd86a4d4659eb39195c8b2225a1c7f278ad8cc0e9901642c3b49c3a3b5922b"
+      "checksum": "2eea06ec48b731e9bf9e97e48a590e77a0208d9ec04592422d32a8f906ecdabe"
     },
     {
       "number": 72,
@@ -916,7 +917,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-072.json",
-      "checksum": "402629a1706eacda8253a8ab19bbe10b64c5abef5101cb09b6f7d370afd7b932"
+      "checksum": "961536e4ce57b74c9f1387c6b0dc968221f5ea2266b06eef627f2bada4fcedfa"
     },
     {
       "number": 73,
@@ -925,7 +926,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-073.json",
-      "checksum": "88b9678d3603807549459dbc8e2554cea84cb32198f2639a0575479bfffcbab8"
+      "checksum": "f1ba28603adf01fdf583fbcc5284203ae615ee013636e29b2bf8c547c89f02e5"
     },
     {
       "number": 74,
@@ -934,7 +935,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-074.json",
-      "checksum": "c9700f6c0d1ee2729baaaf6659799c844f0ce30878430cfa777d6b7b0d034f3a"
+      "checksum": "7135ea83d666287e004deeeccc3a69b37587cae08ebad8db91961c83a8c2140d"
     },
     {
       "number": 75,
@@ -943,7 +944,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-075.json",
-      "checksum": "f98ba922618873c35eedba067a607747584e073e2e50f29fd164551becf83c3c"
+      "checksum": "bca246b3bdc0482bb025e4c51f411ae271eefb456701de13f1e65e046dd5ec5d"
     },
     {
       "number": 76,
@@ -952,7 +953,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-076.json",
-      "checksum": "73b0744e9f0eb199cdc9df6c29f98c3d51e5f520d9e3c6d0388faca3f838d2c6"
+      "checksum": "6b76f623d4e99df4043bdf96e33cb37dc9317327baa4e213748e70498dff687c"
     },
     {
       "number": 77,
@@ -961,7 +962,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-077.json",
-      "checksum": "ecd181d4191ccb7800be4335d575bca7de46828c28fe8347c94bd65a7dc82044"
+      "checksum": "64f4daa31b459a1ab12e712a1aeb31ddc79b4f599832bd4a9d3105493bf9098e"
     },
     {
       "number": 78,
@@ -970,7 +971,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-078.json",
-      "checksum": "bf13a94358e1dde4d4d1e5d086f1c2632dbcc82a900b372f7a996e9deab2110f"
+      "checksum": "d39a281a2c91cec0324ea8f2b270b171da1377ec04cf6426f13c690192d6d544"
     },
     {
       "number": 79,
@@ -979,7 +980,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-079.json",
-      "checksum": "f411f7dd7ac9c249ad5ade70cefdfa3a84ac5d7c9aeaa02ff58687f851914d50"
+      "checksum": "1ebabcaad39314c3bdc7eee1b1a0b1df3f11dfe23fda4f2ed823074880599fb6"
     },
     {
       "number": 80,
@@ -988,7 +989,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-080.json",
-      "checksum": "816a0c314e51bf700b2be02d302d659cfe3101f3e8965e4ce5812fca33eab903"
+      "checksum": "050ae3d013e051dfb82fcd82dbd45de121b9590080626cf9ee741f948cc998c9"
     },
     {
       "number": 81,
@@ -997,7 +998,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-081.json",
-      "checksum": "a2f25ca090d9ec326d78c57ac25fcea8432bc30558fd4d23083d2e629c73138c"
+      "checksum": "0ee460ce9622f8a8704d49030678701d3bf2e2447c1f3c673c15827f6013fc71"
     },
     {
       "number": 82,
@@ -1006,7 +1007,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-082.json",
-      "checksum": "cf3b8b13f9c996f4207d9fb8db195e5c7d0e29f1db3096fadfa5a8ad12bd3393"
+      "checksum": "0d0f5dd267c049fa1cb2f6b86c9da23e9a11ad7f0eda69781e44601eebd2c9ae"
     },
     {
       "number": 83,
@@ -1015,7 +1016,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-083.json",
-      "checksum": "c7440d2f5c03ca8208630bd4fde9b7c9c03fb5e45d0d46ac302ee92b6bba9ca8"
+      "checksum": "13887e1b1e565071758e3d0f7358099ef44c78ef5de171619b1c7943b27ad9ea"
     },
     {
       "number": 84,
@@ -1024,7 +1025,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-084.json",
-      "checksum": "166c98e0cb342682eec9187038e8ca474bfc313e867e7108561aab4d6d9e8336"
+      "checksum": "2cdc741f352f794a3e0955331f77b1555d45ed518639fd433a8bb13a8c8b3e37"
     },
     {
       "number": 85,
@@ -1033,7 +1034,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-085.json",
-      "checksum": "3141a27a0cf09b756eb6d292144b247d164a7d7f29a2ad0dd7d858642ae11429"
+      "checksum": "5935eb1d56b56a2f6cdf640b83bcb3396c46a065325c49d43a44cd3c286a6557"
     },
     {
       "number": 86,
@@ -1042,7 +1043,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-086.json",
-      "checksum": "76813700bd40468ae3a978077ba95782e517c3f965007c0e0d12ec871cdeaeef"
+      "checksum": "467a96af4cd7f962b26f90d011efdedcb5c4a9c4cd098282ed2d2e532415bd3c"
     },
     {
       "number": 87,
@@ -1051,7 +1052,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-087.json",
-      "checksum": "7258910f094b9816b51c384a0183d6f8c051d5a24a9f851de6f099a01da47eb3"
+      "checksum": "8e59c7a0199573969900575f0462ca336424fabc8ce19a5924e10374f52f2a05"
     },
     {
       "number": 88,
@@ -1060,7 +1061,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-088.json",
-      "checksum": "2e5290cde8c4bf07c15d191ea3ce6ef69570dfe0f186158c496a670ab9414392"
+      "checksum": "e6ceccc09e8ea344d6f3a65fd93fdeb64e492318e02435f15d93a5283627d14b"
     },
     {
       "number": 89,
@@ -1069,7 +1070,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-089.json",
-      "checksum": "c61368f10b0a8191ccf0ede7d6a31474e34ba1f4d96b2a8b5cae0757b010bea4"
+      "checksum": "3412215c0eb494ea853dfe66e471d3f369b64a8527225311cf6300d3d2c6b387"
     },
     {
       "number": 90,
@@ -1078,7 +1079,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-090.json",
-      "checksum": "86676cf2c9062d414febd8a8eb457f3de1d4eb9e349d4eae4df8afa9a0bac406"
+      "checksum": "d3d582b8332f92ef22846a1831cf7c1d9232b9757e67d34daad4ed6946ab34e2"
     },
     {
       "number": 91,
@@ -1087,7 +1088,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-091.json",
-      "checksum": "45f7dc6a567854627101f6ec0fd96519329853d0145d4d86107b9a4435d8d456"
+      "checksum": "a708fb268151f6e7d798f0bf505937cc96731088c677a12a883ccfdbc05bea01"
     },
     {
       "number": 92,
@@ -1096,7 +1097,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-092.json",
-      "checksum": "a2a5eb1bad55c6fbda799742e327368a260aaad29df3327b41befd84d54334ed"
+      "checksum": "9664a384a45bc3a50fc9a1f84555750670bb34915ba440f5ec0c0bee1d8b5c98"
     },
     {
       "number": 93,
@@ -1105,7 +1106,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-093.json",
-      "checksum": "a163a999722345d37bb4fb7baa7b14d18d9c34744bee96f097bd796380a1e84f"
+      "checksum": "9db339b1d8a645ed7b4c0292a29949ce20981c2b00c64eb81b38c5c792cbb7d8"
     },
     {
       "number": 94,
@@ -1114,7 +1115,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-094.json",
-      "checksum": "ee3e46dd8b01e2dd9bca26d662e88e7820a34004ac3ed9de99cea6545e2bfaa5"
+      "checksum": "181d97bc950e3b765883ec08d514853c7f9a26b2ded3ca502bb4b0db0ba2d4f3"
     },
     {
       "number": 95,
@@ -1123,7 +1124,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-095.json",
-      "checksum": "8fe261ed1c3c19c46f15c60738d6b13717be1c7acdda4c0010c5b62074301001"
+      "checksum": "b928708e3fea083edf29f353e527d78c3c9509a30dffbeaed8769d5a1e0fd363"
     },
     {
       "number": 96,
@@ -1132,7 +1133,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-096.json",
-      "checksum": "c2e4e9492a7cf9a02ab5158dea4469abb5045af1307934a63ae26edbaf96340d"
+      "checksum": "ec11224a79a1fe9aaa315ccc78d3d36dafbe2b4cf974109c88c2393ac00820df"
     },
     {
       "number": 97,
@@ -1141,7 +1142,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-097.json",
-      "checksum": "e80c86534eaf47c52d94a9fe8ce183486a8dd78abaa1c1a2a0fe5c583e29baf6"
+      "checksum": "29295ae260d7e5c1e4d825e12b4fb609573d5c2f51a20300f59388da99309097"
     },
     {
       "number": 98,
@@ -1150,7 +1151,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-098.json",
-      "checksum": "76991f6146803ff521c8eaefd9df3a145838879a1558dfe858614114f4215f16"
+      "checksum": "d22c80095c95dfce2db99578af98ed149bb91b2eac545368f8edd394e3dada78"
     },
     {
       "number": 99,
@@ -1159,7 +1160,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-099.json",
-      "checksum": "6cf849caf488f73ba3749bfa7286160852625be5784236b3f4d6949271e4f4d0"
+      "checksum": "9f190144da7c4e586068fdf1b525e9ea37ac6634cac1cbf0820f5e9d7f1a6b97"
     },
     {
       "number": 100,
@@ -1168,7 +1169,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-100.json",
-      "checksum": "e8a507d21ddf58f5b52746e794181d5259682cfcf1ef286ab9563cc296a2b7d6"
+      "checksum": "47f9ebc43406ca4f000cd1fca64075c0f74e51490bbaad3ad359d3ad4507e57e"
     },
     {
       "number": 101,
@@ -1177,7 +1178,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-101.json",
-      "checksum": "cb989329f1649c863b4ace4b9e52427ac2fef0991654761588b025fb701eceef"
+      "checksum": "907658fcfdef416fe805b116c3d301924f1d92d7c5922d9326a66d70aee687d2"
     },
     {
       "number": 102,
@@ -1186,7 +1187,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-102.json",
-      "checksum": "40f04c46da253a09a2482ec860d8558ac6c2c4e3f3de9170bad31f927d129c1b"
+      "checksum": "e76917f84ffe1993fde4ac24baf065fb2863464aa85679dd132037fb28344d93"
     },
     {
       "number": 103,
@@ -1195,7 +1196,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-103.json",
-      "checksum": "2bd7add159f47de34275766c05fe4663ec7673bca3e138fcf75d968ac1648cfe"
+      "checksum": "93fd262cdcdb733f8581a56be465f0402700b047709901793aa1e9f577ccc6a3"
     },
     {
       "number": 104,
@@ -1204,7 +1205,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-104.json",
-      "checksum": "82aac8b0f781e2640aae53eecfc2458a8535f98ee20b8c19080b4902c6a46f59"
+      "checksum": "410277fd93fd2da3cc8d0602980ffb287242177ff45a49545c398b51cc8ef3ae"
     },
     {
       "number": 105,
@@ -1213,7 +1214,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-105.json",
-      "checksum": "1174146f1a1a3cabc380fde8ef9ab87d0a1f0a4531b7cfcd06b5588b92dee0b2"
+      "checksum": "5a9f9a5b3ccc6a977e7c64557cf474ecb6cbd347f92a5e74ed1cb16c3946494e"
     },
     {
       "number": 106,
@@ -1222,7 +1223,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-106.json",
-      "checksum": "3b9d7e51d418ff360225347983df7c60a4fd1f730b265bfb4453c7a493174694"
+      "checksum": "eafcca13a42518e922744af09092a18c21ce238ce1893d0b7fbb33c5723ca637"
     },
     {
       "number": 107,
@@ -1231,7 +1232,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-107.json",
-      "checksum": "4ae452af868211130067e91991dead83a68dde37deaf3880f0d76b34da4106cd"
+      "checksum": "5619e71d454ee6a768f29f4d72e413cdba972f149b544b26a86a3c1dd092f66f"
     },
     {
       "number": 108,
@@ -1240,7 +1241,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-108.json",
-      "checksum": "0061b334c90846a2678bb3ea155eb69d624d579f03d4b0e7c848f3e75551e5f7"
+      "checksum": "13e8b3c1add9bbaf7b819dfdce8029f1e6a7b74f1de799b985c947e7b070ec62"
     },
     {
       "number": 109,
@@ -1249,7 +1250,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-109.json",
-      "checksum": "2c9ad0062c42fe78015e5f4a78f9dc8d1a31b503276c35392e54b1775fad11c6"
+      "checksum": "229cad9dcb3dd47bef6299993d8455f65e7785e0941f3dee5b947ca2f2c514d9"
     },
     {
       "number": 110,
@@ -1258,7 +1259,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-110.json",
-      "checksum": "bb6c20265a4ae4f2bdff1bb239358ebc8997b110998e0bd5591c026a05c7a02e"
+      "checksum": "a76869f8174f4b5bb5031be9b015b0a662176ce298e2b775b76a5efa839a670d"
     },
     {
       "number": 111,
@@ -1267,7 +1268,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-111.json",
-      "checksum": "034d20fad2bbe49912ecaf1282e92298772856b9cf2af4b54b2b641872576881"
+      "checksum": "4bc76345e4c4a4ce288afddffac158ca06cb1e392614fac7b9280db254659244"
     },
     {
       "number": 112,
@@ -1276,7 +1277,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-112.json",
-      "checksum": "c25fe9b463bc5be9172f055c5dd94e3b72d610d031394558fabb0f9dbd8569eb"
+      "checksum": "5cdc1005f98b8f81669079a484f96414dd4823d6db12b1f211ef23f4fbb22521"
     },
     {
       "number": 113,
@@ -1285,7 +1286,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-113.json",
-      "checksum": "9dc8fc3805a874843c948c4fc363b1d4c1895330b58932f3c1247912660906ab"
+      "checksum": "05c46ea4dfd679c81978e19e589d43867b8da68a57d801b367737e45be881a81"
     },
     {
       "number": 114,
@@ -1294,7 +1295,7 @@
       "status": "beta",
       "emptyTranslations": 0,
       "file": "surah-114.json",
-      "checksum": "7fecacb02b45d68be47179e30caf3cd79a8c76ee59b55a7d2c1c5f4173bc9be5"
+      "checksum": "1e5a1c76c4504cbe3fa70657884a1907e2cf122f90044e93b24bff8894095ff6"
     }
   ]
 }

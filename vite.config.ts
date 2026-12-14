@@ -52,6 +52,7 @@ function tamsuraServiceWorker(): Plugin {
         "./index.html",
         "./manifest.webmanifest",
         "./icons/icon-192.png",
+        "./icons/logo-mark.png",
         "./icons/apple-touch-icon.png",
         ...assetFiles.map((file) => `./${file}`),
       ];

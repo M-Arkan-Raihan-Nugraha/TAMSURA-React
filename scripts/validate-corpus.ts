@@ -184,10 +184,7 @@ if (footnoteGroups.size !== CORPUS_STATS.betaFootnoteGroups) {
 if (emptyFootnoteEntries !== CORPUS_STATS.betaEmptyFootnoteEntries) {
   fail(`Entri catatan kosong ${emptyFootnoteEntries} != statistik ${CORPUS_STATS.betaEmptyFootnoteEntries}.`);
 }
-if (
-  CORPUS_STATS.betaSurahs + CORPUS_STATS.heldSurahs + CORPUS_STATS.incompleteSurahs !== 114 ||
-  CORPUS_STATS.structuralCandidateSurahs !== CORPUS_STATS.betaSurahs + CORPUS_STATS.heldSurahs
-) {
+if (CORPUS_STATS.betaSurahs + CORPUS_STATS.heldSurahs + CORPUS_STATS.incompleteSurahs !== 114) {
   fail("Statistik surah beta/ditahan/belum lengkap tidak konsisten.");
 }
 if (
@@ -226,7 +223,7 @@ console.log(
     `belum lengkap: ${CORPUS_STATS.incompleteSurahs} surah; antrean kosong: ${CORPUS_STATS.emptyTranslationRefs}`
 );
 console.log(
-  "- Peringatan: korpus beta belum terverifikasi; teks Arab legacy belum dicocokkan mushaf standar Indonesia."
+  "- Catatan: teks Arab & pelengkap kekosongan memakai Kemenag RI; terjemahan utama & catatan kaki dari APK TAMSURA."
 );
 
 if (errors.length > 0) {

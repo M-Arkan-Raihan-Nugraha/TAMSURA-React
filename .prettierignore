@@ -7,4 +7,5 @@ public/icons/
 public/images/
 *.apk
 public/data/corpus/
+scripts/corpus/kemenag-cache.json
 src/data/corpus-index.ts

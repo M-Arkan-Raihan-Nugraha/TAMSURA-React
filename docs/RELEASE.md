@@ -18,6 +18,18 @@ Apa pun pilihannya: HTTPS wajib (service worker dan instalasi PWA
 membutuhkannya), dan domain sebaiknya tetap agar cache serta data lokal
 pengguna tidak berpindah origin.
 
+## Deploy ke Vercel (siap pakai lewat `vercel.json`)
+
+Konfigurasi Vercel sudah tersedia di [`vercel.json`](../vercel.json):
+- Build command: `npm run build` (`typecheck` + `vite build` + `check:bundle`)
+- Output directory: `dist`
+- Node.js: mengikuti `.nvmrc` (Node 24)
+- Cache header PWA: `sw.js` dan `index.html` disetel `no-cache`, `manifest.webmanifest` memakai `application/manifest+json`, dan aset ber-hash `/assets/*` di-cache `immutable`.
+
+Cara deploy:
+1. **Via Git (disarankan):** Hubungkan repository ke dashboard Vercel → pilih framework **Vite** (otomatis terbaca dari `vercel.json`) → klik **Deploy**.
+2. **Via CLI:** Jalankan `npx vercel` (untuk preview) atau `npx vercel --prod` (untuk produksi) dari root project.
+
 ## Sebelum rilis
 
 - [ ] Gerbang yang relevan di `docs/BETA-AUDIT.md` ditinjau; klaim rilis

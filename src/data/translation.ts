@@ -6,28 +6,38 @@ import { CORPUS_STATS, CORPUS_VERSION } from "@/data/corpus-index";
  */
 export const TRANSLATION_EDITION = {
   name: "Terjemahan TAMSURA",
-  edition: "Korpus beta — belum terverifikasi",
+  edition: "Korpus lengkap 114 surah — TAMSURA + Kemenag RI",
   version: CORPUS_VERSION,
   provenance:
-    "Database APK lama (docs/main.apk → assets/Hery.sqlite) milik Arkan/keluarga/yayasan, dibersihkan secara deterministik sesuai persetujuan Kan",
-  updated: "11 Desember 2026",
+    "Terjemahan & catatan kaki utama dari database APK TAMSURA (docs/main.apk → assets/Hery.sqlite); teks Arab dan pelengkap kekosongan berasal dari Kemenag RI (eQuran.id v2)",
+  updated: "14 Desember 2026",
   tagline:
-    "Beta ini menampilkan surah yang terjemahannya lengkap dari database legacy TAMSURA. Surah yang belum lengkap tidak ditampilkan dan kekosongannya tidak diisi terjemahan umum atau buatan AI.",
+    "Seluruh 114 surah (6.236 ayat) tersedia lengkap. Terjemahan dan catatan kaki menggunakan naskah TAMSURA dari APK, sementara teks Arab serta ayat/catatan kaki yang kosong di APK dilengkapi dari Kemenag RI dengan keterangan jelas pada tiap ayat.",
   notes:
-    "Catatan kaki legacy dipertahankan dalam struktur grupnya: satu ayat dapat menunjuk beberapa catatan bernomor. Entri yang kosong di sumber ditandai belum tersedia, bukan dikarang.",
+    "Catatan kaki TAMSURA dipertahankan dalam struktur grupnya: satu ayat dapat menunjuk beberapa catatan bernomor. Catatan kaki yang kosong atau hilang di APK (termasuk 7:135, 3:66, dan 3:142) ditandai belum tersedia di sumber APK TAMSURA.",
   characteristics: [
-    `${CORPUS_STATS.betaSurahs} surah (${CORPUS_STATS.betaVerses} ayat) tampil di beta karena terjemahannya terisi penuh setelah pembersihan deterministik.`,
-    "Al-A'raf terisi penuh tetapi ditahan dari beta karena satu grup catatan kaki (ayat 135) hilang dari database legacy.",
-    `${CORPUS_STATS.incompleteSurahs} surah belum lengkap; antrean pelengkapannya ${CORPUS_STATS.emptyTranslationRefs} referensi ayat.`,
-    "Teks Arab yang tampil adalah teks legacy APK dan belum dicocokkan dengan mushaf standar Indonesia.",
-    "Seluruh korpus berstatus belum terverifikasi sampai peninjauan Kan/keluarga selesai.",
+    `${CORPUS_STATS.betaSurahs} surah (${CORPUS_STATS.betaVerses} ayat) tersedia lengkap 100%.`,
+    `${CORPUS_STATS.tamsuraVerses} ayat memakai terjemahan asli TAMSURA dari APK legacy beserta ${CORPUS_STATS.betaFootnoteEntries} catatan kaki.`,
+    `${CORPUS_STATS.kemenagFallbackVerses} ayat yang kosong di APK dilengkapi dengan terjemahan Kemenag RI dan diberi label sumber per ayat.`,
+    "Seluruh 6.236 ayat memakai teks Arab Mushaf Standar Indonesia (Kemenag RI).",
+    "Peninjauan akhir terjemahan tetap menjadi tanggung jawab Kan/keluarga.",
   ],
   sourceRows: [
-    { label: "Sumber terjemahan", value: "Database APK lama TAMSURA (assets/Hery.sqlite)" },
-    { label: "Sumber teks Arab", value: "Teks Arab legacy dari database yang sama" },
+    {
+      label: "Sumber terjemahan utama",
+      value: "Database APK TAMSURA (assets/Hery.sqlite) — 4.405 ayat + catatan kaki",
+    },
+    {
+      label: "Pelengkap kekosongan",
+      value: "Kemenag RI (eQuran.id v2) — 1.831 ayat dengan keterangan sumber per ayat",
+    },
+    { label: "Sumber teks Arab", value: "Mushaf Standar Indonesia — Kemenag RI (eQuran.id v2)" },
     { label: "Versi korpus", value: CORPUS_VERSION },
-    { label: "Status verifikasi", value: "Belum terverifikasi — peninjauan Kan/keluarga" },
-    { label: "Lisensi isi", value: "CC BY 4.0 dengan atribusi kepada Arkan" },
+    {
+      label: "Status verifikasi",
+      value: "Teks Arab valid Kemenag; terjemahan TAMSURA menunggu tinjauan akhir",
+    },
+    { label: "Lisensi isi", value: "CC BY 4.0 dengan atribusi kepada Arkan (terjemahan TAMSURA)" },
     {
       label: "Audio murottal",
       value:

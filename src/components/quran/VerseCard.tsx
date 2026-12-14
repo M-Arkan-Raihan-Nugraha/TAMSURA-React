@@ -100,7 +100,11 @@ export const VerseCard = memo(function VerseCard({
   };
 
   const handleCopy = async () => {
-    const payload = `${verse.arabic}\n\n${plainTranslation(verse.translation)}\n\n— ${surahName} ${verse.number} · Terjemahan TAMSURA beta, belum terverifikasi · Isi CC BY 4.0, atribusi Arkan`;
+    const sourceLabel =
+      verse.translationSource === "kemenag-ri"
+        ? "Terjemahan Kemenag RI (pengganti kekosongan TAMSURA)"
+        : "Terjemahan TAMSURA · Isi CC BY 4.0, atribusi Arkan";
+    const payload = `${verse.arabic}\n\n${plainTranslation(verse.translation)}\n\n— ${surahName} ${verse.number} · ${sourceLabel}`;
     try {
       await navigator.clipboard.writeText(payload);
       setCopied(true);
@@ -172,9 +176,21 @@ export const VerseCard = memo(function VerseCard({
       {showTranslation ? (
         <div className="mt-4 border-t border-dashed border-line pt-4">
           <div className="mb-2 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[13.5px] font-bold uppercase tracking-[0.14em] text-gold">
-              <span className="h-1 w-1 rounded-full bg-gold" />
-              Terjemahan TAMSURA (beta)
+            <span
+              className={cn(
+                "inline-flex items-center gap-1.5 text-[13.5px] font-bold uppercase tracking-[0.12em]",
+                verse.translationSource === "kemenag-ri" ? "text-brand" : "text-gold"
+              )}
+            >
+              <span
+                className={cn(
+                  "h-1 w-1 rounded-full",
+                  verse.translationSource === "kemenag-ri" ? "bg-brand" : "bg-gold"
+                )}
+              />
+              {verse.translationSource === "kemenag-ri"
+                ? "Terjemahan Kemenag RI (pengganti kekosongan TAMSURA)"
+                : "Terjemahan TAMSURA"}
             </span>
             {personal ? (
               <span className="ml-auto inline-flex items-center gap-1 text-[13.5px] text-brand">
@@ -217,7 +233,7 @@ export const VerseCard = memo(function VerseCard({
                       <p className="text-[13.5px] leading-relaxed text-muted">
                         {note.body.trim()
                           ? note.body
-                          : `Catatan kaki nomor ${note.marker} belum tersedia di sumber legacy.`}
+                          : `Catatan kaki nomor ${note.marker} belum tersedia di sumber APK TAMSURA.`}
                       </p>
                     </div>
                   ))}

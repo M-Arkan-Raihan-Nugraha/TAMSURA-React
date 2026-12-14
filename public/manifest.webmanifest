@@ -1,7 +1,7 @@
 {
   "name": "TAMSURA — Terjemahan Alquran Menurut Sunnah Rasul",
   "short_name": "TAMSURA",
-  "description": "Ruang baca Al-Qur'an dengan terjemahan TAMSURA beta (belum terverifikasi): tiga tema, tipografi nyaman, ayat tersimpan, dan catatan.",
+  "description": "Ruang baca Al-Qur'an 114 surah lengkap dengan terjemahan TAMSURA dan teks Arab Kemenag RI: tiga tema, tipografi nyaman, ayat tersimpan, dan catatan.",
   "lang": "id",
   "dir": "ltr",
   "start_url": "./",
@@ -26,7 +26,7 @@
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "icons/icon-512-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

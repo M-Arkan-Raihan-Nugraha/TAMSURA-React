@@ -103,16 +103,14 @@ describe("alias nama surah", () => {
   });
 });
 
-describe("referensi ke surah belum tersedia", () => {
-  it("menyatakan status jujur, bukan hasil kosong", () => {
-    const incomplete = searchQuran("4:1", records);
-    expect(incomplete).toHaveLength(1);
-    expect(incomplete[0]).toMatchObject({ kind: "unavailable", surah: 4, verse: 1 });
-    expect(incomplete[0].snippet).toContain("belum lengkap");
+describe("referensi ke surah tersedia dan batas ayat", () => {
+  it("referensi ke surah pelengkap dan Al-A'raf kini tersedia", () => {
+    const anNisa = searchQuran("4:1", records);
+    expect(anNisa).toHaveLength(1);
+    expect(anNisa[0]).toMatchObject({ kind: "verse", surah: 4, verse: 1 });
 
-    const held = searchQuran("7:135", records);
-    expect(held[0]).toMatchObject({ kind: "unavailable", surah: 7 });
-    expect(held[0].snippet).toContain("catatan kaki");
+    const alAraf = searchQuran("7:135", records);
+    expect(alAraf[0]).toMatchObject({ kind: "verse", surah: 7, verse: 135 });
   });
 
   it("menjelaskan ayat melebihi jumlah ayat dan surah tidak ada", () => {

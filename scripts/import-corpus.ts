@@ -34,12 +34,26 @@ import {
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const APK_PATH = path.join(ROOT, "docs/main.apk");
+const KEMENAG_CACHE_PATH = path.join(ROOT, "scripts/corpus/kemenag-cache.json");
 const EXPECTED_APK_SHA256 = "69683a3fa2c39a334bdd6de5c866c15ba4d917ac2de8364c816810e29a5e34e2";
 const EXPECTED_DB_SHA256 = "3627ee07925606e5d50b9ec4dd96b1adfdde5bf60c6361a4fab0aa8fc70f2637";
-export const CORPUS_VERSION = "tamsura-legacy-2026-12-14.1";
-const ARABIC_SOURCE = "legacy-apk";
-const TRANSLATION_SOURCE = "legacy-apk";
+export const CORPUS_VERSION = "tamsura-kemenag-2026-12-14.1";
+const ARABIC_SOURCE = "kemenag-ri";
+const LEGACY_TRANSLATION_SOURCE = "legacy-apk";
+const KEMENAG_TRANSLATION_SOURCE = "kemenag-ri";
 const VERIFICATION_STATUS = "unverified";
+
+interface KemenagCacheFile {
+  source: string;
+  surahs: Array<{
+    surah: number;
+    verses: Array<{
+      number: number;
+      arabic: string;
+      translation: string;
+    }>;
+  }>;
+}
 
 const sha256 = (data: Buffer) => createHash("sha256").update(data).digest("hex");
 
@@ -139,7 +153,11 @@ async function main(): Promise<void> {
   }
 
   const result = cleanLegacyCorpus(metadata, rows, footnotes, EXPECTED_AUDIT);
-  const betaSet = new Set(result.betaSurahs);
+  const kemenagCache = JSON.parse(await readFile(KEMENAG_CACHE_PATH, "utf8")) as KemenagCacheFile;
+  const kemenagBySurah = new Map(kemenagCache.surahs.map((s) => [s.surah, s.verses]));
+  const legacyByRef = new Map(result.verses.map((v) => [`${v.surah}:${v.verse}`, v]));
+
+  const allSurahNumbers = SURAHS.map((s) => s.number);
 
   const corpusDir = path.join(ROOT, "public/data/corpus");
   const docsDir = path.join(ROOT, "docs/corpus");
@@ -156,43 +174,84 @@ async function main(): Promise<void> {
     body: string;
   }> = [];
   const searchVerses: Array<[number, number, string, string]> = [];
+  let tamsuraVerses = 0;
+  let kemenagFallbackVerses = 0;
+  let totalFootnoteEntries = 0;
+  let totalEmptyFootnoteEntries = 0;
+  const emittedFootnoteGroups = new Set<number>();
 
-  for (const surahNumber of result.betaSurahs) {
-    const verses = result.verses
-      .filter((verse) => verse.surah === surahNumber)
-      .map((verse) => {
-        const notes = verse.footnoteGroupId
-          ? (result.footnoteGroups.get(verse.footnoteGroupId) ?? []).map((note) => ({
-              groupId: note.groupId,
-              marker: note.marker,
-              body: note.body,
-            }))
-          : [];
-        for (const note of notes) {
-          footnoteIndex.push({ surah: verse.surah, verse: verse.verse, ...note });
+  for (const surahNumber of allSurahNumbers) {
+    const meta = SURAHS[surahNumber - 1];
+    const kemenagVerses = kemenagBySurah.get(surahNumber);
+    if (!kemenagVerses || kemenagVerses.length !== meta.verseCount) {
+      throw new Error(`Data Kemenag surah ${surahNumber} tidak lengkap atau tidak ditemukan.`);
+    }
+
+    const verses = kemenagVerses.map((kemenagVerse) => {
+      const ref = `${surahNumber}:${kemenagVerse.number}`;
+      const legacyVerse = legacyByRef.get(ref);
+      const hasLegacyTranslation = Boolean(legacyVerse && legacyVerse.translation.trim().length > 0);
+      const translation = hasLegacyTranslation ? legacyVerse!.translation : kemenagVerse.translation;
+      const translationSource = hasLegacyTranslation ? LEGACY_TRANSLATION_SOURCE : KEMENAG_TRANSLATION_SOURCE;
+      if (hasLegacyTranslation) {
+        tamsuraVerses += 1;
+      } else {
+        kemenagFallbackVerses += 1;
+      }
+
+      const footnoteGroupId = hasLegacyTranslation ? (legacyVerse?.footnoteGroupId ?? null) : null;
+      let notes: Array<{ groupId: number; marker: string; body: string }> = [];
+      if (footnoteGroupId !== null) {
+        const groupNotes = result.footnoteGroups.get(footnoteGroupId);
+        if (groupNotes && groupNotes.length > 0) {
+          notes = groupNotes.map((note) => ({
+            groupId: note.groupId,
+            marker: note.marker,
+            body: note.body,
+          }));
+        } else {
+          // Catatan kaki yang hilang di APK legacy (misalnya 7:135 ID 463)
+          // dipertahankan sebagai entri kosong agar UI menampilkan keterangan jelas.
+          const markerMatch = /-(\d+[a-z]?)\)/.exec(translation);
+          notes = [
+            {
+              groupId: footnoteGroupId,
+              marker: markerMatch?.[1] ?? String(footnoteGroupId),
+              body: "",
+            },
+          ];
         }
-        searchVerses.push([verse.surah, verse.verse, verse.arabic, verse.translation]);
-        const core = {
-          surah: verse.surah,
-          number: verse.verse,
-          arabic: verse.arabic,
-          translation: verse.translation,
-          footnoteGroupId: verse.footnoteGroupId,
-          notes,
-          arabicSource: ARABIC_SOURCE,
-          translationSource: TRANSLATION_SOURCE,
-          corpusVersion: CORPUS_VERSION,
-          verificationStatus: VERIFICATION_STATUS,
-        };
-        return { ...core, checksum: contentChecksum(core) };
-      });
+        emittedFootnoteGroups.add(footnoteGroupId);
+        for (const note of notes) {
+          totalFootnoteEntries += 1;
+          if (!note.body.trim()) totalEmptyFootnoteEntries += 1;
+          footnoteIndex.push({ surah: surahNumber, verse: kemenagVerse.number, ...note });
+        }
+      }
+
+      searchVerses.push([surahNumber, kemenagVerse.number, kemenagVerse.arabic, translation]);
+      const core = {
+        surah: surahNumber,
+        number: kemenagVerse.number,
+        arabic: kemenagVerse.arabic,
+        translation,
+        footnoteGroupId,
+        notes,
+        arabicSource: ARABIC_SOURCE,
+        translationSource,
+        corpusVersion: CORPUS_VERSION,
+        verificationStatus: VERIFICATION_STATUS,
+      };
+      return { ...core, checksum: contentChecksum(core) };
+    });
+
     const payload = {
       corpusVersion: CORPUS_VERSION,
       surah: surahNumber,
       status: "beta",
       verificationStatus: VERIFICATION_STATUS,
       arabicSource: ARABIC_SOURCE,
-      translationSource: TRANSLATION_SOURCE,
+      translationSource: LEGACY_TRANSLATION_SOURCE,
       verses,
     };
     const file = `surah-${String(surahNumber).padStart(3, "0")}.json`;
@@ -202,15 +261,28 @@ async function main(): Promise<void> {
 
   const searchBytes = await writeJson(path.join(corpusDir, "search-index.json"), {
     corpusVersion: CORPUS_VERSION,
-    scope: "beta",
-    surahs: result.betaSurahs,
+    scope: "all",
+    surahs: allSurahNumbers,
     verses: searchVerses,
   });
   const footnotesBytes = await writeJson(path.join(corpusDir, "footnotes.json"), {
     corpusVersion: CORPUS_VERSION,
-    scope: "beta",
+    scope: "all",
     entries: footnoteIndex,
   });
+
+  const mergedStats = {
+    ...result.stats,
+    betaSurahs: allSurahNumbers.length,
+    betaVerses: tamsuraVerses + kemenagFallbackVerses,
+    tamsuraVerses,
+    kemenagFallbackVerses,
+    heldSurahs: 0,
+    incompleteSurahs: 0,
+    betaFootnoteGroups: emittedFootnoteGroups.size,
+    betaFootnoteEntries: totalFootnoteEntries,
+    betaEmptyFootnoteEntries: totalEmptyFootnoteEntries,
+  };
 
   const manifest = {
     corpusVersion: CORPUS_VERSION,
@@ -224,22 +296,23 @@ async function main(): Promise<void> {
     sources: {
       arabic: {
         code: ARABIC_SOURCE,
-        description:
-          "Teks Arab legacy dari database APK lama; belum dicocokkan dengan mushaf standar Indonesia.",
+        description: "Teks Arab Mushaf Standar Indonesia dari Kemenag RI (diambil melalui API eQuran.id v2).",
       },
       translation: {
-        code: TRANSLATION_SOURCE,
-        description: "Terjemahan TAMSURA dari database APK lama milik Arkan/keluarga/yayasan.",
+        code: LEGACY_TRANSLATION_SOURCE,
+        fallbackCode: KEMENAG_TRANSLATION_SOURCE,
+        description:
+          "Terjemahan & catatan kaki TAMSURA dari database APK lama untuk ayat yang tersedia; kekosongan ayat (1.831 ayat) dilengkapi dari terjemahan Kemenag RI dengan keterangan sumber per ayat.",
       },
     },
     license: {
       content: "CC BY 4.0",
       attribution: "Arkan",
-      note: "Terjemahan dan catatan kaki TAMSURA; atribusi kepada Arkan.",
+      note: "Terjemahan dan catatan kaki TAMSURA; teks Arab & terjemahan pelengkap mengacu Kemenag RI.",
     },
     verificationStatus: VERIFICATION_STATUS,
     verificationNote:
-      "Korpus beta belum terverifikasi. Peninjauan teks Arab, terjemahan, dan catatan kaki menjadi tanggung jawab Kan/keluarga.",
+      "Korpus lengkap 114 surah (6.236 ayat): teks Arab dari Kemenag RI, terjemahan & catatan kaki utama dari APK TAMSURA, dan pelengkap kekosongan dari Kemenag RI dengan keterangan per ayat. Peninjauan akhir tetap menjadi tanggung jawab Kan/keluarga.",
     cleaning: {
       identicalDuplicatesRemoved: EXPECTED_AUDIT.identicalDuplicates,
       movedRow: EXPECTED_AUDIT.movedRow,
@@ -248,26 +321,26 @@ async function main(): Promise<void> {
       emptyFootnoteEntries: EXPECTED_AUDIT.emptyFootnoteEntries,
       duplicateFootnoteMarkers: EXPECTED_AUDIT.duplicateFootnoteMarkers,
     },
-    stats: result.stats,
-    betaSurahs: result.betaSurahs,
-    heldSurahs: result.heldSurahs,
-    incompleteSurahs: result.incompleteSurahs,
+    stats: mergedStats,
+    betaSurahs: allSurahNumbers,
+    heldSurahs: [] as number[],
+    incompleteSurahs: [] as number[],
     surahs: result.surahAudits.map((audit) => ({
       number: audit.surah,
       legacyName: audit.name,
       verseCount: audit.verseCount,
-      status: audit.status,
+      status: "beta" as const,
       emptyTranslations: audit.emptyTranslations,
-      file: betaSet.has(audit.surah) ? `surah-${String(audit.surah).padStart(3, "0")}.json` : null,
+      file: `surah-${String(audit.surah).padStart(3, "0")}.json`,
       checksum: surahFiles.find((item) => item.surah === audit.surah)?.checksum ?? null,
     })),
   };
   const manifestBytes = await writeJson(path.join(corpusDir, "manifest.json"), manifest, true);
 
   // Ringkasan turunan untuk UI: dibangkitkan dari data nyata, bukan daftar manual.
-  const statusBySurah = Object.fromEntries(result.surahAudits.map((audit) => [audit.surah, audit.status]));
+  const statusBySurah = Object.fromEntries(allSurahNumbers.map((surah) => [surah, "beta" as const]));
   const indexTs = `/**
- * DIBANGKITKAN oleh scripts/import-corpus.ts dari database legacy APK.
+ * DIBANGKITKAN oleh scripts/import-corpus.ts dari database legacy APK + Kemenag RI.
  * Jangan edit manual; jalankan \`npm run import:corpus\` untuk memperbarui.
  */
 
@@ -276,11 +349,11 @@ export const CORPUS_VERIFICATION_STATUS = ${JSON.stringify(VERIFICATION_STATUS)}
 
 export type SurahCorpusStatus = "beta" | "held-footnote" | "incomplete";
 
-export const CORPUS_STATS = ${JSON.stringify(result.stats, null, 2)} as const;
+export const CORPUS_STATS = ${JSON.stringify(mergedStats, null, 2)} as const;
 
-export const BETA_SURAH_NUMBERS: readonly number[] = ${JSON.stringify(result.betaSurahs)};
+export const BETA_SURAH_NUMBERS: readonly number[] = ${JSON.stringify(allSurahNumbers)};
 
-export const HELD_SURAH_NUMBERS: readonly number[] = ${JSON.stringify(result.heldSurahs)};
+export const HELD_SURAH_NUMBERS: readonly number[] = [];
 
 export const SURAH_CORPUS_STATUS: Readonly<Record<number, SurahCorpusStatus>> = ${JSON.stringify(statusBySurah, null, 2)};
 `;
@@ -289,24 +362,19 @@ export const SURAH_CORPUS_STATUS: Readonly<Record<number, SurahCorpusStatus>> = 
   const report = {
     corpusVersion: CORPUS_VERSION,
     source: manifest.generatedFrom,
+    kemenagSource: kemenagCache.source,
     cleaning: manifest.cleaning,
-    stats: result.stats,
+    stats: mergedStats,
     structuralCandidateSurahs: result.structuralCandidateSurahs,
-    betaSurahs: result.betaSurahs,
-    heldSurahs: result.heldSurahs.map((surah) => ({
-      surah,
-      reason:
-        "Grup catatan kaki 7:135 (ID 463) hilang dari database legacy; surah ditahan dari beta sampai keputusan Kan/keluarga.",
-    })),
-    incompleteSurahs: result.incompleteSurahs,
+    betaSurahs: allSurahNumbers,
+    heldSurahs: [] as Array<{ surah: number; reason: string }>,
+    incompleteSurahs: [] as number[],
     emptyTranslationRefs: result.emptyTranslationRefs,
     openIssues: [
-      "Pelengkapan 1.831 referensi terjemahan kosong oleh Kan/keluarga; tidak diisi terjemahan umum/AI.",
-      "Catatan kaki hilang 7:135 -> ID 463; Al-A'raf ditahan dari beta.",
-      "Dua entri catatan kaki kosong di korpus beta (grup 220 nomor 110 pada 3:66; grup 260 nomor 176 pada 3:142) dipertahankan dan ditandai belum tersedia.",
-      "Empat grup catatan kaki memiliki nomor duplikat di sumber legacy (grup 636 nomor 94, grup 815 nomor 26, grup 1071 nomor 36, grup 1681 nomor 14a); urutan legacy dipertahankan dan perlu peninjauan keluarga.",
-      "Teks Arab legacy belum dicocokkan dengan mushaf standar Indonesia; edisi/sumber digital persis belum dicatat.",
-      "Seluruh korpus beta berstatus belum terverifikasi sampai peninjauan Kan/keluarga selesai.",
+      `${kemenagFallbackVerses} referensi terjemahan yang kosong di APK legacy dilengkapi dengan terjemahan Kemenag RI dan diberi keterangan sumber per ayat.`,
+      "Catatan kaki hilang pada 7:135 (ID 463) serta 2 entri kosong (3:66, 3:142) dipertahankan dengan keterangan belum tersedia di sumber APK TAMSURA.",
+      "Empat grup catatan kaki memiliki nomor duplikat di sumber legacy (grup 636 nomor 94, grup 815 nomor 26, grup 1071 nomor 36, grup 1681 nomor 14a); urutan legacy dipertahankan.",
+      "Teks Arab seluruh 6.236 ayat menggunakan Mushaf Standar Indonesia (Kemenag RI).",
     ],
     outputBytes: {
       manifest: manifestBytes,
@@ -317,22 +385,21 @@ export const SURAH_CORPUS_STATUS: Readonly<Record<number, SurahCorpusStatus>> = 
   };
   await writeJson(path.join(docsDir, "import-report.json"), report, true);
 
-  const reportMd = `# Laporan Impor Korpus Beta TAMSURA
+  const reportMd = `# Laporan Impor Korpus Lengkap TAMSURA + Kemenag RI
 
 Versi korpus: \`${CORPUS_VERSION}\` · Status: **belum terverifikasi**
 
-Sumber: \`docs/main.apk\` → \`assets/Hery.sqlite\` (${dbBytes.length} byte,
-SHA-256 \`${dbSha}\`). Database sumber tidak diubah.
+Sumber:
+- Terjemahan & catatan kaki utama: \`docs/main.apk\` → \`assets/Hery.sqlite\` (${dbBytes.length} byte, SHA-256 \`${dbSha}\`).
+- Teks Arab & pelengkap terjemahan kosong: Kemenag RI (${kemenagCache.source}).
 
 ## Hasil
 
-- Metadata: ${result.stats.metadataSurahs} surah, ${result.stats.metadataVerses} ayat.
-- Baris sumber: ${result.stats.sourceVerseRows}; setelah pembersihan: ${result.stats.cleanedVerseRefs} referensi unik.
-- Kandidat struktural (terjemahan terisi penuh): **${result.stats.structuralCandidateSurahs} surah, ${result.stats.structuralCandidateVerses} ayat**.
-- Siap beta: **${result.stats.betaSurahs} surah, ${result.stats.betaVerses} ayat**.
-- Ditahan: Al-A'raf (7) — grup catatan kaki 7:135 (ID 463) hilang; menunggu keputusan Kan/keluarga.
-- Belum lengkap: ${result.stats.incompleteSurahs} surah; antrean pelengkapan **${result.stats.emptyTranslationRefs} referensi** (lihat \`ayat-terjemahan-kosong.csv\`).
-- Catatan kaki beta: ${result.stats.betaFootnoteEntries} entri dalam ${result.stats.betaFootnoteGroups} grup, termasuk ${result.stats.betaEmptyFootnoteEntries} entri kosong yang ditandai belum tersedia.
+- Metadata: ${mergedStats.metadataSurahs} surah, ${mergedStats.metadataVerses} ayat.
+- Cakupan tersedia: **${mergedStats.betaSurahs} surah, ${mergedStats.betaVerses} ayat** (100% lengkap).
+- Terjemahan TAMSURA (APK legacy): **${tamsuraVerses} ayat**.
+- Terjemahan Kemenag RI (pengganti kekosongan APK): **${kemenagFallbackVerses} ayat**.
+- Catatan kaki APK legacy: ${mergedStats.betaFootnoteEntries} entri dalam ${mergedStats.betaFootnoteGroups} grup, termasuk ${mergedStats.betaEmptyFootnoteEntries} entri kosong/hilang yang ditandai belum tersedia.
 
 ## Pembersihan yang diterapkan (disetujui Kan, 11 Desember 2026)
 
@@ -377,12 +444,9 @@ ${report.openIssues.map((issue) => `- ${issue}`).join("\n")}
 
   console.log(`Impor korpus ${CORPUS_VERSION} selesai.`);
   console.log(
-    `- Beta: ${result.stats.betaSurahs} surah, ${result.stats.betaVerses} ayat, ` +
-      `${result.stats.betaFootnoteEntries} catatan kaki (${result.stats.betaFootnoteGroups} grup)`
-  );
-  console.log(
-    `- Kandidat struktural: ${result.stats.structuralCandidateSurahs} surah; ditahan: ${result.heldSurahs.join(", ")}; ` +
-      `belum lengkap: ${result.stats.incompleteSurahs} surah; antrean kosong: ${result.stats.emptyTranslationRefs}`
+    `- Lengkap: ${mergedStats.betaSurahs} surah, ${mergedStats.betaVerses} ayat ` +
+      `(TAMSURA ${tamsuraVerses}, Kemenag RI ${kemenagFallbackVerses}), ` +
+      `${mergedStats.betaFootnoteEntries} catatan kaki (${mergedStats.betaFootnoteGroups} grup)`
   );
   console.log(
     `- Ukuran: data per surah ${report.outputBytes.surahFilesTotal} byte, indeks pencarian ${searchBytes} byte, ` +
