@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useOverlayBehaviour } from "@/components/ui/use-overlay";
 import { cn } from "@/utils/cn";
@@ -23,10 +24,10 @@ export function Drawer({
   const dialogRef = useOverlayBehaviour(open, onClose);
   const titleId = useId();
   const descriptionId = useId();
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
-  return (
-    <div className="fixed inset-0 z-[80]">
+  return createPortal(
+    <div className="no-print fixed inset-0 z-[80]">
       <div
         className="animate-fade-in absolute inset-0 bg-[#06120e]/50 backdrop-blur-[2px]"
         onClick={onClose}
@@ -74,7 +75,8 @@ export function Drawer({
         </div>
         {footer ? <div className="border-t border-line px-5 py-4 sm:px-6">{footer}</div> : null}
       </aside>
-    </div>
+    </div>,
+    document.body
   );
 }
 
@@ -98,10 +100,10 @@ export function Modal({
   const dialogRef = useOverlayBehaviour(open, onClose);
   const titleId = useId();
   const descriptionId = useId();
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
-  return (
-    <div className="fixed inset-0 z-[85] flex items-end justify-center p-0 sm:items-center sm:p-6">
+  return createPortal(
+    <div className="no-print fixed inset-0 z-[85] flex items-end justify-center p-0 sm:items-center sm:p-6">
       <div
         className="animate-fade-in absolute inset-0 bg-[#06120e]/50 backdrop-blur-[2px]"
         onClick={onClose}
@@ -142,6 +144,7 @@ export function Modal({
         {children ? <div className="mt-5">{children}</div> : null}
         {footer ? <div className="mt-6 flex justify-end gap-2">{footer}</div> : null}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

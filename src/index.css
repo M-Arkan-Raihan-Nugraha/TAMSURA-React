@@ -287,7 +287,7 @@ html[data-theme="dark"] {
     transform: translateY(-3px);
   }
   .animate-fade-up {
-    animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
   .animate-fade-in {
     animation: fade-in 0.3s ease both;
@@ -375,7 +375,7 @@ html[data-theme="dark"] {
 
 @page {
   size: A4 portrait;
-  margin: 14mm 12mm;
+  margin: 0;
 }
 
 #tamsura-print-root {
@@ -413,6 +413,10 @@ html[data-theme="dark"] {
   .print-surah-section {
     color: #000000;
     background: #ffffff;
+    padding: 14mm 12mm;
+    box-sizing: border-box;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
 
   .print-surah-break {
