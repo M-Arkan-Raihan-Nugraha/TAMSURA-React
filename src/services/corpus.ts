@@ -100,6 +100,25 @@ export async function getCachedSurahNumbers(): Promise<Set<number> | null> {
   }
 }
 
+export interface CorpusManifestSurah {
+  number: number;
+  legacyName: string;
+  verseCount: number;
+  status: string;
+  emptyTranslations: number;
+  file: string | null;
+  checksum: string | null;
+}
+
+export interface CorpusManifestFile {
+  corpusVersion: string;
+  surahs: CorpusManifestSurah[];
+}
+
+export function loadCorpusManifest(): Promise<CorpusManifestFile> {
+  return loadJson<CorpusManifestFile>("manifest.json");
+}
+
 export function loadFootnotesIndex(): Promise<FootnoteEntry[]> {
   return loadJson<FootnotesFile>("footnotes.json").then((data) => data.entries);
 }

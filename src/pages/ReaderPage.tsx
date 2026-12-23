@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
   FileText,
+  Printer,
   Share2,
 } from "lucide-react";
 import { VerseCard } from "@/components/quran/VerseCard";
@@ -19,6 +20,7 @@ import {
   pickScrollSpyVerse,
   type VerseWindow,
 } from "@/services/reader-window";
+import { PrintDialog } from "@/components/quran/PrintDialog";
 import { UnavailableNotice } from "@/components/quran/SurahCard";
 import { Badge, OrnamentDivider, ProgressRing, SurahStar } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/Toast";
@@ -38,6 +40,7 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
   const content = available && loaded.status === "ready" ? { verses } : null;
   const { preferences, state, bookmarks, notes, markRead, setLastRead, surahProgress } = useQuran();
   const { showToast } = useToast();
+  const [printOpen, setPrintOpen] = useState(false);
   const lastReadRef = useRef<number | null>(null);
   const totalVerses = meta?.verseCount ?? 0;
 
@@ -330,6 +333,17 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
           <Share2 size={17} aria-hidden="true" className="shrink-0" />
           <span className="whitespace-nowrap">
             Salin<span className="hidden sm:inline"> tautan</span>
+          </span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setPrintOpen(true)}
+          aria-label="Cetak atau simpan PDF"
+          className="touch-target inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-2 text-[14.5px] font-semibold text-ink transition-colors hover:border-gold/50 sm:px-3"
+        >
+          <Printer size={17} aria-hidden="true" className="shrink-0" />
+          <span className="whitespace-nowrap">
+            Cetak<span className="hidden sm:inline"> / PDF</span>
           </span>
         </button>
       </div>
@@ -674,6 +688,8 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
           </aside>
         ) : null}
       </div>
+
+      <PrintDialog open={printOpen} onClose={() => setPrintOpen(false)} currentSurah={meta.number} />
     </div>
   );
 }

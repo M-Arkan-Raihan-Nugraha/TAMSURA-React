@@ -373,12 +373,74 @@ html[data-theme="dark"] {
   }
 }
 
+@page {
+  size: A4 portrait;
+  margin: 14mm 12mm;
+}
+
+#tamsura-print-root {
+  display: none;
+}
+
 @media print {
   .no-print {
     display: none !important;
   }
+
+  html,
   body {
-    background: white;
-    color: black;
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body.tamsura-printing > #root {
+    display: none !important;
+  }
+
+  body.tamsura-printing > #tamsura-print-root {
+    display: block !important;
+    width: 100%;
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .print-surah-section {
+    color: #000000;
+    background: #ffffff;
+  }
+
+  .print-surah-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-surah-header {
+    border-bottom: 1.5px solid #111111;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    text-align: center;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-verse-block {
+    border-bottom: 0.75px solid #cccccc;
+    padding: 10px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-verse-block:last-child {
+    border-bottom: none;
+  }
+
+  .print-footnotes {
+    border-left: 2px solid #888888;
+    padding-left: 10px;
+    margin-top: 8px;
   }
 }

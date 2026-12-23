@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { BookOpen, Search, SlidersHorizontal, X } from "lucide-react";
+import { BookOpen, Printer, Search, SlidersHorizontal, X } from "lucide-react";
+import { PrintDialog } from "@/components/quran/PrintDialog";
 import { SurahCard } from "@/components/quran/SurahCard";
 import { CORPUS_STATS } from "@/data/corpus-index";
 import { SURAHS } from "@/data/surahs";
@@ -19,6 +20,7 @@ const FILTERS: Array<{ id: Filter; label: string }> = [
 export function QuranIndexPage() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
+  const [printOpen, setPrintOpen] = useState(false);
   const { state } = useQuran();
 
   const results = useMemo(() => {
@@ -42,13 +44,23 @@ export function QuranIndexPage() {
         <div className="mb-2 text-[13.5px] font-bold uppercase tracking-[0.2em] text-gold">
           Mushaf digital
         </div>
-        <div>
-          <h1 className="font-serif text-[28px] font-semibold leading-tight tracking-tight text-ink sm:text-[32px]">
-            Al-Qur'an
-          </h1>
-          <p className="mt-1.5 max-w-xl text-[14.5px] leading-relaxed text-muted">
-            Daftar {SURAHS.length} surah lengkap edisi beta siap dibaca.
-          </p>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="font-serif text-[28px] font-semibold leading-tight tracking-tight text-ink sm:text-[32px]">
+              Al-Qur'an
+            </h1>
+            <p className="mt-1.5 max-w-xl text-[14.5px] leading-relaxed text-muted">
+              Daftar {SURAHS.length} surah lengkap edisi beta siap dibaca.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setPrintOpen(true)}
+            className="touch-target inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-4 text-[14.5px] font-semibold text-ink transition-colors hover:border-gold/50"
+          >
+            <Printer size={17} aria-hidden="true" className="shrink-0 text-gold" />
+            <span>Cetak / PDF</span>
+          </button>
         </div>
       </header>
 
@@ -147,6 +159,8 @@ export function QuranIndexPage() {
         menggunakan Mushaf Standar Indonesia (Kemenag RI); terjemahan utama &amp; catatan kaki dari APK
         TAMSURA, dan kekosongan dilengkapi dari Kemenag RI dengan keterangan per ayat.
       </div>
+
+      <PrintDialog open={printOpen} onClose={() => setPrintOpen(false)} />
     </div>
   );
 }
