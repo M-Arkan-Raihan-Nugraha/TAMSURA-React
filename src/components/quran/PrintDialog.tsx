@@ -258,6 +258,11 @@ export function PrintDialog({
       setPrintData(loaded);
       document.body.classList.add("tamsura-printing");
 
+      // Tutup panel terlebih dahulu agar body overflow:hidden dilepas sebelum
+      // pratinjau cetak browser dibuka dan halaman tetap dapat digulir.
+      onClose();
+      document.body.style.overflow = "";
+
       // Tunggu font Arab selesai dimuat dan browser sempat merender portal cetak.
       if (document.fonts?.ready) {
         await document.fonts.ready;
@@ -277,6 +282,7 @@ export function PrintDialog({
       window.print();
     } catch {
       document.body.classList.remove("tamsura-printing");
+      document.body.style.overflow = "";
       setPrintData([]);
       setPreparing(false);
       setProgress(null);

@@ -69,7 +69,7 @@ export function Drawer({
             <X size={22} aria-hidden="true" />
           </button>
         </div>
-        <div className="no-scrollbar flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
+        <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
           {children}
         </div>
         {footer ? <div className="border-t border-line px-5 py-4 sm:px-6">{footer}</div> : null}
