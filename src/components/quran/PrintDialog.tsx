@@ -167,7 +167,8 @@ export function PrintDialog({
     }
   }
 
-  // Muat daftar 79 surah DB APK dari manifest saat dialog dibuka.
+  // Muat daftar surah yang terjemahannya sepenuhnya dari DB APK TAMSURA
+  // berdasarkan manifest korpus saat dialog dibuka.
   useEffect(() => {
     if (!open || apkLoaded) return;
     let cancelled = false;
@@ -179,7 +180,10 @@ export function PrintDialog({
         }
       })
       .catch(() => {
-        if (!cancelled) setApkLoaded(true);
+        if (!cancelled) {
+          setApkSurahs([]);
+          setApkLoaded(true);
+        }
       });
     return () => {
       cancelled = true;
@@ -303,7 +307,7 @@ export function PrintDialog({
       : []),
     {
       id: "apk",
-      title: `DB APK (${apkSurahs.length > 0 ? apkSurahs.length : 79} surah)`,
+      title: apkLoaded ? `DB APK TAMSURA (${apkSurahs.length} surah)` : "DB APK TAMSURA (memuat…)",
       subtitle: "Surah yang seluruh terjemahannya ada di database APK TAMSURA",
     },
     {
@@ -396,6 +400,19 @@ export function PrintDialog({
               })}
             </div>
           </fieldset>
+
+          {scope === "apk" && apkLoaded && apkSurahs.length === 0 ? (
+            <p role="alert" className="text-[13.5px] font-medium text-red-700 dark:text-red-400">
+              Daftar surah DB APK gagal dimuat. Periksa koneksi internet lalu buka ulang panel ini.
+            </p>
+          ) : null}
+
+          {targetNumbers.length > 10 ? (
+            <p className="rounded-xl border border-gold/30 bg-gold-soft/35 px-3.5 py-2.5 text-[13.5px] leading-relaxed text-muted">
+              {targetNumbers.length} surah dipilih. Proses cetak dapat memakan waktu beberapa saat dan
+              menghasilkan berkas PDF yang banyak halaman. Gunakan Wi-Fi agar pemuatan data cepat.
+            </p>
+          ) : null}
 
           {scope === "custom" ? (
             <div className="rounded-xl border border-line bg-canvas/50 p-3">

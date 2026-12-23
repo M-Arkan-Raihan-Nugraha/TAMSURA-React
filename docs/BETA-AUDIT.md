@@ -1,51 +1,46 @@
-# Audit Kesiapan Beta dan Rilis TAMSURA (Fase 7)
+# Audit Kesiapan Beta dan Rilis TAMSURA
 
-Tanggal audit: 11 Desember 2026. Commit terakhir yang sudah di-push:
-`ee2dbe8` (Fase 6). Audit ini menilai gerbang di `docs/ROADMAP.md` Fase 7
-dengan bukti keadaan saat ini. **Kesimpulan: gerbang beta dan gerbang
-rilis publik belum terpenuhi.** Yang dapat disiapkan teknis sudah
-disiapkan; sisanya menunggu Kan/keluarga dan penguji nyata.
+Tanggal pembaruan audit: 23 Desember 2026 (setelah commit `619bff4` dan
+perbaikan cache data service worker).
 
-## Gerbang beta
+## Status saat ini
+
+- Korpus `tamsura-kemenag-2026-12-14.1` mencakup **114 surah dan 6.236 ayat**
+  (teks Arab dari Kemenag RI, 4.405 ayat terjemahan + 3.515 catatan kaki dari
+  APK TAMSURA, dan 1.831 ayat pelengkap dari Kemenag RI dengan keterangan
+  sumber per ayat).
+- Fitur **TTS terjemahan**, **tombol Laporkan per ayat**, dan **halaman
+  Terjemahan terpisah** sudah dihapus atas keputusan produk agar aplikasi
+  lebih sederhana.
+- Fitur **Cetak / Simpan PDF** (A4 hitam-putih, cakupan Surah ini / DB APK /
+  114 surah / pilih beberapa surah) sudah tersedia.
+- Service worker kini memberi versi pada cache data korpus
+  (`tamsura-data-<CORPUS_VERSION>`) sehingga pembaruan korpus otomatis
+  membuang cache lama.
+- Hosting **Vercel** sudah terkonfigurasi lewat `vercel.json`.
+
+## Gerbang kesiapan beta & rilis publik
 
 | Gerbang | Status | Bukti / alasan | Penanggung jawab |
 |---|---|---|---|
-| Korpus lengkap dan terverifikasi | **Belum** | Beta 78 surah/3.963 ayat belum terverifikasi; 1.831 referensi terjemahan kosong (35 surah); Al-A'raf ditahan karena grup catatan kaki 7:135 (ID 463) hilang; teks Arab legacy belum dicocokkan mushaf standar Indonesia | Kan/keluarga |
-| Audio MVP bekerja dan tidak tumpang tindih | **Teknis siap, belum terbukti di perangkat** | Satu pengelola audio, 75+ unit test Fase 4, uji HEAD CDN; pengujian browser/perangkat nyata (termasuk unduhan tanpa internet dan TTS Android/iOS) belum dilakukan | Penguji perangkat |
-| Aksesibilitas dasar lolos pemeriksaan manual | **Belum** | Target sentuh 48/56 px, kontras AA teruji programatis, focus trap teruji unit; pemeriksaan manual perangkat, zoom 200%, pembaca layar, dan pengguna lansia belum dilakukan | Penguji 40+/lansia |
-| Tidak ada bug kritis reader, audio, penyimpanan, offline | **Belum dapat diklaim** | Quality gate lokal dan simulasi service worker lulus; belum ada pengujian perangkat nyata dan mode pesawat | Penguji perangkat |
-| Cara mudah melaporkan kesalahan teks/terjemahan | **Terpenuhi (Fase 7)** | Tombol **Laporkan** per ayat menyusun laporan terstruktur (surah:ayat, versi korpus, jenis kesalahan); pengguna memeriksa isi lalu menyalin atau membuka GitHub Issues terisi awal. Tidak ada pengiriman diam-diam; konsekuensi publik GitHub dijelaskan di dialog | — |
+| Kelengkapan korpus 114 surah | **Terpenuhi (hybrid)** | 114 surah/6.236 ayat lengkap; 4.405 ayat TAMSURA + 1.831 ayat pelengkap Kemenag RI berlabel per ayat; teks Arab Kemenag RI | — |
+| Peninjauan akhir isi korpus | **Belum** | 3 entri catatan kaki kosong/hilang (`7:135`, `3:66`, `3:142`) dan 4 grup bernomor duplikat perlu peninjauan akhir Arkan/keluarga | Arkan/keluarga |
+| Audio murottal | **Teknis siap, perlu uji perangkat** | Satu pengelola audio murottal + unit test; pengujian perangkat nyata untuk unduhan surah besar belum dilakukan | Penguji perangkat |
+| Fitur Cetak / Simpan PDF | **Teknis siap, perlu uji perangkat** | Portal A4 hitam-putih, progres & batal, peringatan >10 surah, dan pelepasan scroll lock; belum diuji menyeluruh di HP Android/iOS nyata | Penguji perangkat |
+| Aksesibilitas & uji pengguna | **Belum** | Kontras AA dan focus trap teruji unit; pemeriksaan zoom 200%, pembaca layar, dan penguji nyata belum dilakukan | Penguji |
+| Offline & pembaruan cache SW | **Terpenuhi lokal** | Shell dan data korpus sama-sama berversi; perlu uji mode pesawat nyata pasca-deploy | Penguji perangkat |
+| Lisensi dan atribusi | **Sebagian** | Kode MIT, isi asli TAMSURA CC BY 4.0, pemisahan teks Kemenag RI sudah dicatat di `CONTENT-LICENSE.md`; kontak tertulis AlQuran Cloud sebelum skala publik besar belum dikirim | Arkan |
+| Kebijakan privasi | **Terpenuhi** | Halaman `#/privasi` dan `docs/PRIVACY.md` sudah selaras dengan perilaku aplikasi (tanpa TTS/Laporkan/akun/analitik) | — |
+| Quality gate lokal | **Terpenuhi lokal** | `npm run quality` (lint, format, typecheck, test, validate:data, build, check:bundle) dijalankan lokal | — |
+| Rencana rollback | **Terpenuhi sebagai dokumen** | `docs/RELEASE.md` + deployment Vercel | Arkan |
 
-## Gerbang rilis publik
+## Tindak lanjut yang masih terbuka
 
-| Gerbang | Status | Bukti / alasan | Penanggung jawab |
-|---|---|---|---|
-| Lisensi dan atribusi lengkap | **Sebagian** | Kode MIT, isi CC BY 4.0 atribusi Arkan, font OFL 1.1, atribusi qari/AlQuran Cloud tampil; kontak tertulis AlQuran Cloud sebelum skala publik besar belum dilakukan | Kan |
-| Peninjau ahli menyetujui versi korpus | **Belum** | Korpus berstatus belum terverifikasi; peninjauan Kan/keluarga belum selesai | Kan/keluarga |
-| Kebijakan privasi tersedia dan sesuai perilaku | **Terpenuhi (Fase 7)** | Halaman `#/privasi` di aplikasi + `docs/PRIVACY.md`, ditulis dari pemeriksaan kode: tanpa akun/analitik, data lokal, CDN audio pihak ketiga dinyatakan | — |
-| Quality gate lokal, test, validasi, build rilis lolos | **Terpenuhi lokal** | `npm run quality` dijalankan tiap fase; hasil Fase 7 dicatat di laporan pengerjaan | — |
-| Rencana rollback | **Terpenuhi sebagai dokumen (Fase 7)** | `docs/RELEASE.md`: checklist rilis deployment statis dan cara kembali ke versi sebelumnya. Belum pernah dipraktikkan di hosting nyata | Kan (hosting) |
-| Nama dan klaim konsisten | **Sebagian** | UI/README/manifest memakai TAMSURA dan status beta jujur; materi promosi belum ada dan belum boleh mengklaim lengkap/final | Kan |
-
-## Yang sudah disiapkan teknis di Fase 7
-
-- Laporan kesalahan per ayat (salin / GitHub Issues terisi awal).
-- Kebijakan privasi di aplikasi dan repo.
-- Panduan pengujian pengguna 40+/lansia: `docs/USER-TESTING.md`.
-- Checklist rilis dan rollback: `docs/RELEASE.md`.
-- Draf kontak tertulis AlQuran Cloud (belum dikirim):
-  `docs/ALQURAN-CLOUD-CONTACT.md`.
-
-## Keputusan yang dibutuhkan Kan
-
-1. **Hosting dan domain** untuk beta (pilihan di `docs/RELEASE.md`).
-2. **Penguji beta**: rekrut 5–10 pengguna 40+, termasuk lansia dan
-   penglihatan terbatas, beserta perangkatnya.
-3. **Tanggal beta** dan batasnya (beta tertutup 78 surah belum
-   terverifikasi, atau menunggu verifikasi).
-4. **Kontak AlQuran Cloud**: setujui dan kirim draf, tentukan alamat
-   pengirim dan skala penggunaan yang dinyatakan.
-5. **Keputusan catatan kaki 7:135** agar Al-A'raf dapat masuk beta,
-   plus peninjauan 2 entri kosong dan 4 grup bernomor duplikat.
-6. **Tenggat pelengkapan korpus** 1.831 referensi dan verifikasi
-   Kan/keluarga, termasuk pencocokan mushaf standar Indonesia.
+1. Uji perangkat nyata (Android/iOS, mode pesawat, unduhan murottal, dan
+   cetak/PDF multi-surah).
+2. Tinjau ulang dan kirim draf kontak AlQuran Cloud
+   (`docs/ALQURAN-CLOUD-CONTACT.md`) bila skala pengguna publik membesar.
+3. Putuskan tindak lanjut 3 entri catatan kaki kosong/hilang (`7:135`, `3:66`,
+   `3:142`) dan 4 grup bernomor duplikat.
+4. Putuskan apakah arsip besar (`docs/main.apk`,
+   `scripts/corpus/kemenag-cache.json`) tetap disimpan di repository publik.

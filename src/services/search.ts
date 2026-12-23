@@ -310,7 +310,7 @@ export function scoreVerseMatch(haystack: string, query: string): number {
   if (terms.length === 1) return 0;
 
   // Jalur banyak kata tidak menghitung frekuensi tiap kata: pada indeks
-  // beta nyata (3.963 ayat) itu membuat satu query puluhan milidetik.
+  // korpus lengkap (6.236 ayat) itu membuat satu query puluhan milidetik.
   let matched = 0;
   for (const term of terms) {
     const index = haystack.indexOf(term);
@@ -477,9 +477,8 @@ function referenceHit(
 
 /**
  * Pencarian referensi, metadata 114 surah, dan isi korpus beta
- * (78 surah/3.963 ayat) yang indeksnya sudah dimuat. Surah yang
- * terjemahannya belum lengkap tidak ikut dicari isinya dan statusnya
- * dinyatakan jujur; hasil diurutkan berdasarkan relevansi.
+ * (114 surah/6.236 ayat) yang indeksnya sudah dimuat. Hasil diurutkan
+ * berdasarkan relevansi.
  */
 export function searchQuran(
   query: string,

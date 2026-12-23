@@ -62,8 +62,8 @@ export function expandWindowDown(
 }
 
 /**
- * Pastikan ayat tertentu masuk jendela (lompat ayat, sorotan TTS,
- * tautan langsung). Bila ayat jauh di luar jendela, jendela dipindah
+ * Pastikan ayat tertentu masuk jendela (lompat ayat, tautan langsung).
+ * Bila ayat jauh di luar jendela, jendela dipindah
  * ke sekitar ayat itu agar jumlah kartu tetap terbatas.
  */
 export function ensureVerseInWindow(

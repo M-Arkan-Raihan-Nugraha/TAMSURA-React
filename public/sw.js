@@ -19,12 +19,15 @@
  *   tidak ikut terhapus saat shell diperbarui; streaming tidak di-cache.
  */
 const CACHE_VERSION = "__TAMSURA_CACHE_VERSION__";
+// Versi korpus juga menjadi bagian nama cache data, agar perubahan isi
+// korpus membuang cache data lama dan pengguna tidak terjebak surah/indeks
+// pencarian versi sebelumnya.
+const CORPUS_VERSION = "__TAMSURA_CORPUS_VERSION__";
 const SHELL_CACHE = `tamsura-shell-${CACHE_VERSION}`;
-const DATA_CACHE = "tamsura-data-v1";
+const DATA_CACHE = `tamsura-data-${CORPUS_VERSION}`;
 const AUDIO_CACHE = "tamsura-audio-v1";
-// Cache sebelum penggantian nama TAMSR -> TAMSURA (14 Desember 2026):
+// Cache audio sebelum penggantian nama TAMSR -> TAMSURA (14 Desember 2026):
 // isinya disalin ke cache baru saat aktivasi, tidak dibuang.
-const LEGACY_DATA_CACHE = "tamsr-data-v1";
 const LEGACY_AUDIO_CACHE = "tamsr-audio-v1";
 // eslint-disable-next-line no-undef -- placeholder diganti plugin build
 const PRECACHE = __TAMSURA_PRECACHE__;
@@ -54,21 +57,20 @@ self.addEventListener("message", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
-      // Selamatkan data korpus dari cache shell versi lama (sebelum Fase 5
-      // data surah tinggal di cache shell) agar surah yang pernah dibuka
-      // tidak hilang dari perangkat hanya karena aplikasi diperbarui.
-      const dataCache = await caches.open(DATA_CACHE);
+      // Buang shell lama dan cache data korpus versi lama. Data korpus
+      // sengaja tidak disalin karena versi korpusnya berbeda; pengguna akan
+      // memuat ulang surah yang dibuka saat online. Unduhan audio pengguna
+      // tetap diselamatkan, termasuk dari cache nama lama.
       const audioCache = await caches.open(AUDIO_CACHE);
       for (const key of await caches.keys()) {
         if ([SHELL_CACHE, DATA_CACHE, AUDIO_CACHE].includes(key)) continue;
-        const oldCache = await caches.open(key);
-        for (const request of await oldCache.keys()) {
-          const response = await oldCache.match(request);
-          if (!response) continue;
-          if (key === LEGACY_AUDIO_CACHE) {
-            if (!(await audioCache.match(request))) await audioCache.put(request, response);
-          } else if (key === LEGACY_DATA_CACHE || new URL(request.url).pathname.includes("/data/corpus/")) {
-            if (!(await dataCache.match(request))) await dataCache.put(request, response);
+        if (key === LEGACY_AUDIO_CACHE) {
+          const oldCache = await caches.open(key);
+          for (const request of await oldCache.keys()) {
+            const response = await oldCache.match(request);
+            if (response && !(await audioCache.match(request))) {
+              await audioCache.put(request, response);
+            }
           }
         }
         await caches.delete(key);

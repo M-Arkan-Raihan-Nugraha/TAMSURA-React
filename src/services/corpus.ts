@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { CORPUS_VERSION } from "@/data/corpus-index";
 import { isSurahAvailable } from "@/data/surahs";
 import type { FootnoteEntry } from "@/data/verses";
 import type { Verse } from "@/types/quran";
@@ -69,10 +70,12 @@ export function loadSearchIndex(): Promise<SearchIndexFile> {
   return loadJson<SearchIndexFile>("search-index.json");
 }
 
-/** Nama cache data korpus; harus sama dengan DATA_CACHE di public/sw.js. */
-export const DATA_CACHE_NAME = "tamsura-data-v1";
-/** Cache data sebelum penggantian nama TAMSR -> TAMSURA (14 Desember 2026). */
-export const LEGACY_DATA_CACHE_NAME = "tamsr-data-v1";
+/**
+ * Nama cache data korpus; harus sama dengan DATA_CACHE di public/sw.js.
+ * Bagian versi mengikuti CORPUS_VERSION agar pergantian korpus membuang
+ * cache data lama dan pengguna tidak membaca surah/indeks pencarian basi.
+ */
+export const DATA_CACHE_NAME = `tamsura-data-${CORPUS_VERSION}`;
 
 /**
  * Nomor surah yang data korpusnya benar-benar tersimpan di cache
@@ -85,10 +88,6 @@ export async function getCachedSurahNumbers(): Promise<Set<number> | null> {
   try {
     const cache = await caches.open(DATA_CACHE_NAME);
     const keys = [...(await cache.keys())];
-    if (await caches.has(LEGACY_DATA_CACHE_NAME)) {
-      const legacyCache = await caches.open(LEGACY_DATA_CACHE_NAME);
-      keys.push(...(await legacyCache.keys()));
-    }
     const numbers = new Set<number>();
     for (const request of keys) {
       const match = new URL(request.url).pathname.match(/surah-(\d{3})\.json$/);

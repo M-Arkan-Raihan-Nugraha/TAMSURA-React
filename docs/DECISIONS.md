@@ -390,3 +390,35 @@ Repository GitHub juga diganti namanya oleh Kan pada 14 Desember 2026 dari
 `M-Arkan-Raihan-Nugraha/TAMSURA-React`; tautan laporan kesalahan dan
 atribusi lisensi kini menunjuk ke alamat baru. Yang belum diganti hanya nama
 folder lokal project.
+
+---
+
+## Addendum keputusan 14–23 Desember 2026
+
+Keputusan lanjutan yang ditetapkan Arkan setelah rilis fondasi awal:
+
+1. **Korpus lengkap 114 surah (`tamsura-kemenag-2026-12-14.1`)**
+   - Teks Arab seluruh 6.236 ayat diambil dari Mushaf Standar Indonesia
+     (Kemenag RI melalui `eQuran.id` v2) dan di-cache di
+     `scripts/corpus/kemenag-cache.json`.
+   - Terjemahan utama (4.405 ayat) dan catatan kaki (3.515 entri) tetap dari
+     database APK legacy (`docs/main.apk` → `assets/Hery.sqlite`).
+   - 1.831 ayat yang kosong di APK dilengkapi dari terjemahan Kemenag RI
+     dengan label sumber per ayat (`translationSource: "kemenag-ri"`).
+   - Al-A'raf (7) ikut tersedia; catatan kaki `7:135` (ID 463), `3:66`, dan
+     `3:142` yang kosong/hilang diberi keterangan belum tersedia di sumber APK.
+2. **Penyederhanaan aplikasi**
+   - Menghapus fitur TTS terjemahan, halaman Terjemahan terpisah, tombol
+     Laporkan per ayat, kontrol inline halaman baca, dan modal Preferensi baca
+     (seluruh pengaturan tampilan dipusatkan di halaman Pengaturan).
+   - Menghapus frasa "belum terverifikasi", "40+ dan lansia", dan em dash di
+     tampilan antarmuka; catatan kaki ditampilkan langsung tanpa dropdown.
+3. **Logo, PWA, Vercel, dan Cetak / Simpan PDF**
+   - Ikon PWA dan `LogoMark` dibangkitkan dari `docs/brand/logo.png`.
+   - Hosting diarahkan ke Vercel melalui `vercel.json`.
+   - Menambahkan fitur Cetak / Simpan PDF A4 hitam-putih berbasis
+     `window.print()` dengan pilihan cakupan: Surah ini, DB APK (dinamis dari
+     manifest), Seluruh Al-Qur'an (114 surah), dan pilih beberapa surah.
+4. **Versi cache data korpus**
+   - Cache data service worker diubah menjadi `tamsura-data-<CORPUS_VERSION>`
+     agar perubahan korpus otomatis membersihkan cache lama pada pengguna.

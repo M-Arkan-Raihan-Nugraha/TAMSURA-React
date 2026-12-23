@@ -85,7 +85,7 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
   );
 
   // Setelah jendela berubah, selesaikan guliran tertunda (lompat jauh /
-  // tautan langsung / sorotan TTS) dan jaga posisi saat memperluas ke atas.
+  // tautan langsung) dan jaga posisi saat memperluas ke atas.
   useLayoutEffect(() => {
     if (expandAdjustRef.current) {
       const { verse, top } = expandAdjustRef.current;
@@ -136,7 +136,7 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
   }, [surahNumber, verseNumber, loaded.status, revealVerse]);
 
   // Scroll-spy: ayat yang memuat garis baca. Hanya setelah pengguna
-  // benar-benar menggulir, agar membuka tautan/TTS tidak memindah posisi.
+  // benar-benar menggulir, agar membuka tautan tidak memindah posisi.
   useEffect(() => {
     const markUserScroll = () => {
       userScrolledRef.current = true;

@@ -66,14 +66,20 @@ function tamsuraServiceWorker(): Plugin {
       const cacheVersion = `${pkg.version}-${corpusVersion}-${hash.digest("hex").slice(0, 10)}`;
 
       const template = readFileSync(path.join(distDir, "sw.js"), "utf8");
-      if (!template.includes("__TAMSURA_CACHE_VERSION__") || !template.includes("__TAMSURA_PRECACHE__")) {
-        throw new Error("Template public/sw.js kehilangan placeholder versi/precache Fase 5.");
+      if (
+        !template.includes("__TAMSURA_CACHE_VERSION__") ||
+        !template.includes("__TAMSURA_CORPUS_VERSION__") ||
+        !template.includes("__TAMSURA_PRECACHE__")
+      ) {
+        throw new Error("Template public/sw.js kehilangan placeholder versi korpus/precache.");
       }
       writeFileSync(
         path.join(distDir, "sw.js"),
         template
           .split("__TAMSURA_CACHE_VERSION__")
           .join(cacheVersion)
+          .split("__TAMSURA_CORPUS_VERSION__")
+          .join(corpusVersion)
           .split("__TAMSURA_PRECACHE__")
           .join(JSON.stringify(precache, null, 2))
       );

@@ -55,6 +55,7 @@ describe("validasi PWA manifest, ikon, dan service worker", () => {
   it("public/sw.js memiliki lifecycle install, activate, fetch, dan placeholder precache", () => {
     const sw = readFileSync(path.join(PUBLIC_DIR, "sw.js"), "utf8");
     expect(sw).toContain("__TAMSURA_CACHE_VERSION__");
+    expect(sw).toContain("__TAMSURA_CORPUS_VERSION__");
     expect(sw).toContain("__TAMSURA_PRECACHE__");
     expect(sw).toContain('addEventListener("install"');
     expect(sw).toContain('addEventListener("activate"');

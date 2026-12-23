@@ -4,7 +4,7 @@ import { useAudioController, useAudioState } from "@/store/audio-store";
 import { cn } from "@/utils/cn";
 
 /**
- * Kontrol bawah yang tetap terlihat selama murottal/TTS aktif, termasuk
+ * Kontrol bawah yang tetap terlihat selama murottal aktif, termasuk
  * saat pengguna berpindah halaman. Tombol utama 56px, label teks jelas,
  * status diumumkan pembaca layar.
  */
